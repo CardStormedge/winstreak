@@ -535,13 +535,14 @@ function analyze(g){
   b.cats=[...new Set(F.filter(f=>!f.i).filter(f=>b.type==='Total'?(f.tt&&(b.side==='Over'?f.tt>0:f.tt<0)):(f.p&&(homeSide?f.p>0:f.p<0))).map(f=>catOf(f.k)))];
   b.conf=b.cats.filter(c=>c!=='Model').length;
   b.ev=b.p*dec(b.odds)-1;b.edge=b.p-imp(b.odds);
+  if(b.type!=='ML'&&b.edge>.15){b.p=imp(b.odds);b.edge=0;b.ev=b.p*dec(b.odds)-1;b.bad=1}
   let t=b.edge>=.05?3:b.edge>=.03?2:b.edge>=.01?1:0;
   if(t===3&&b.conf<2)t=2; if(t===2&&b.conf<1)t=1; if(risk>1.2&&t>0)t--; if(b.type==='ML'&&b.odds<-400&&t>0)t--;
   b.tier=['Pass','Lean','Play','Strong'][t];b.vol=risk>1.2;
   b.label=b.type==='Spread'?`${b.side} ${fS(b.line)}`:b.type==='Total'?`${b.side} ${b.line}`:`${b.side} ML ${fA(b.odds)}`;
   b.game=`${g.a} @ ${g.h}`;b.wet=!g.indoor&&!!g.wx&&g.wx.pr>=70;{const dt=new Date(g.t),wd=dt.getDay(),hr=dt.getHours();b.prime=g.lg==='nfl'&&(wd===4||wd===1||(wd===0&&hr>=19));}b.dog=b.type==='Spread'?b.line>0:b.type==='ML'?b.odds>100:false;{const sd2=b.side===g.h?'h':b.side===g.a?'a':null,op=sd2==='h'?'a':'h';b.fade=!!sd2&&(g.inj||[]).some(x=>x.tm===op&&x.s!=='O'&&(x.v||0)>=2&&(x.po??PO[x.s]??.3)>=.15);b.restEdge=!!sd2&&g.rest?.[op]==='b2b';}b.mvm=(mkt!=null&&ext!=null)?Math.abs(ext-mkt):0;b.t=g.t;b.lg=g.lg;
   const bb=dec(b.odds)-1,k=(bb*b.p-(1-b.p))/bb;b.stake=Math.max(0,Math.min(.03,k*.25));
-  BETS[b.k]=b});
+  if(!b.bad)BETS[b.k]=b});
  const best=[...B].sort((x,y)=>y.edge-x.edge)[0]||null;
  const top=F.filter(f=>!f.i).sort((x,y)=>Math.abs(y.p||0)+Math.abs(y.tt||0)-Math.abs(x.p||0)-Math.abs(x.tt||0))[0];
  return {F,proj,pTot,pH,B,best,risk,why:top?top.t:(F.find(f=>f.k==='Model')?.t||'Small edge from the blended projection.')};
@@ -940,6 +941,9 @@ function parseEv(ev,lg){
  const hc=c.competitors?.find(x=>x.homeAway==='home'),ac=c.competitors?.find(x=>x.homeAway==='away');if(!hc||!ac)return null;
  const o=c.odds?.[0]||{},g={lg,id:lg+ev.id,eid:ev.id,t:ev.date,h:hc.team?.abbreviation,a:ac.team?.abbreviation,hn:hc.team?.shortDisplayName,an:ac.team?.shortDisplayName,hr:hc.records?.[0]?.summary||'',ar:ac.records?.[0]?.summary||'',venue:c.venue?.fullName||'',indoor:!!c.venue?.indoor,state:ev.status?.type?.state,st:ev.status?.type?.shortDetail,period:ev.status?.period,clock:ev.status?.displayClock,hsc:hc.score,asc:ac.score,inj:[],notes:[]};
  if(o.details){const m=/EVEN|PK/i.test(o.details)?['',g.h,'0']:o.details.match(/^(\S+)\s+([+-]?\d+(?:\.\d+)?)/);if(m){const v=+m[2];g.hs=m[1]===g.h?v:m[1]===g.a?-v:null}}
+ // Hockey/baseball: ESPN's "details" is often the moneyline (e.g. NYR -175), not the puck/run line. Only keep real spreads.
+ const MAXS={nhl:3.5,mlb:3.5,nba:30,nfl:30,ncaaf:60,ncaab:50};
+ if(g.hs!=null&&Math.abs(g.hs)>(MAXS[lg]??60)){const alt=[num(o.pointSpread?.home?.close?.line),num(o.spread)].find(x=>x!=null&&Math.abs(x)<=(MAXS[lg]??60));g.hs=alt??null}
  g.tot=num(o.overUnder);g.mlh=num(o.homeTeamOdds?.moneyLine??o.moneyline?.home?.close?.odds);g.mla=num(o.awayTeamOdds?.moneyLine??o.moneyline?.away?.close?.odds);
  g.open=num(o.total?.open?.line);if(o.provider?.name)g.notes.push(`Lines via ${o.provider.name}. Compare your book with the line-shop boxes.`);
  if(ev.weather&&!g.indoor)g.wx={tmp:num(ev.weather.temperature),c:ev.weather.displayValue,pr:0};
