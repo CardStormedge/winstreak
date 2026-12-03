@@ -731,6 +731,7 @@ const LV=[{k:'easy',n:'Easy',s:'★',d:'2 legs, hit a lot'},{k:'medium',n:'Mediu
 let tmode=store.get('eb-tmode','dk');
 const byT=(a,b)=>new Date(a.t)-new Date(b.t)||String(a.game).localeCompare(String(b.game));
 function toWin(b){
+ if(b.missing)return 'Open this game in your betting app to see the exact leg.';
  const g=games().find(x=>x.id===b.gid)||{},nm=c=>c===g.h?(g.hn||g.h):c===g.a?(g.an||g.a):c,u=g.lg==='nhl'?'goals':g.lg==='mlb'?'runs':'points';
  const pay=o=>o<0?`bet $${-o} to win $100`:`a $100 bet wins $${o}`,lo=x=>Math.floor(x),hi=x=>Math.floor(x)+1,push=x=>Number.isInteger(x);
  if(b.type==='ML')return `${nm(b.side)} just has to win the game. Margin doesn't matter. (${fA(b.odds)}: ${pay(b.odds)}.)`;
@@ -789,6 +790,7 @@ let curTk='My ticket';
 function tracked(){const t=store.get('eb-track',null);return t??(LIVE?[]:DEFTRACK.map(x=>({...x})))}
 function remFrac(g){if(g.state==='post')return 0;if(!g.period)return 1;const[n,len]=PER[g.lg]||[4,12],[m,s]=String(g.clock||'0:00').split(':').map(Number),left=(m||0)+(s||0)/60;if(g.period>n)return Math.max(.01,left/(n*len));return Math.max(0,((n-g.period)*len+left)/(n*len))}
 function legLive(b,g){
+ if(b.missing)return{st:'pre',p:.5,txt:`Couldn't load this leg's details. Check it in your Kalshi or DraftKings app.${g.hsc!=null?' Score: '+g.a+' '+g.asc+' – '+g.h+' '+g.hsc:''}`,clk:''};
  if(b.type==='Prop'){const x=propLive(b,g);return{st:x.st,p:x.p,txt:`#${x.jersey||'—'} ${b.prop.player}: ${x.txt}`,clk:g.state==='post'?'Final':g.state==='in'?`Q${g.period||''} ${g.clock||''}`:'',score:g.hsc!=null?`${g.a} ${g.asc} – ${g.h} ${g.hsc}`:''}}
  if(g.hsc==null||g.state==='pre'||!g.state)return{st:'pre',p:b.p,txt:`Starts ${when(g.t)}`,clk:''};
  const r=remFrac(g),home=b.side===g.h,ts=+(home?g.hsc:g.asc),os=+(home?g.asc:g.hsc),sd=SD[g.lg]||12,tsd=TSD[g.lg]||14;let p,txt;
@@ -805,7 +807,9 @@ function notify(m){toast(m);try{if(window.Notification&&Notification.permission=
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList?.contains('tdet')){d.open?OPENT.add(d.dataset.tn):OPENT.delete(d.dataset.tn)}},true);
 function renderTrack(){
  const T=tracked(),G=games();let live=0;
- const cards=T.map((t,i)=>{const legs=t.legs.map(k=>BETS[k]).filter(Boolean).sort(byT);if(!legs.length)return'';
+ let dirty=0;T.forEach(t=>{t.snap=t.snap||{};t.legs.forEach(k=>{if(BETS[k]&&!t.snap[k]){t.snap[k]=JSON.parse(JSON.stringify(BETS[k]));dirty=1}})});if(dirty&&store.get('eb-track',null))store.set('eb-track',T);
+ const stub=k=>{const g=G.find(x=>k.startsWith(x.id));const type=k.replace(g?.id||'','')||'Bet';return{k,gid:g?.id||'',t:g?.t||0,lg:g?.lg||'',type,side:'',line:0,odds:100,p:.5,game:g?`${g.a} @ ${g.h}`:'',label:`${g?g.a+' @ '+g.h:'Game'} ${type} (details no longer listed)`,missing:1}};
+ const cards=T.map((t,i)=>{const legs=t.legs.map(k=>BETS[k]||t.snap?.[k]||stub(k)).sort(byT);if(!legs.length)return'';
   const L=legs.map(b=>({b,...legLive(b,G.find(x=>x.id===b.gid)||{})}));
   if(L.some(x=>x.st!=='pre'))live++;
   const D=legs.reduce((m,b)=>m*dec(b.odds),1),P=L.reduce((m,x)=>m*x.p,1),dead=L.some(x=>x.st==='lost'),cash=L.every(x=>x.st==='won');
@@ -979,7 +983,7 @@ async function loadLive(){
  const now=new Date(),tm=new Date(now.getTime()+864e5),yd=new Date(now.getTime()-864e5),out=[],played={};
  await Promise.allSettled(Object.entries(LG).map(async([lg,path])=>{
   const grp=lg==='ncaab'?'&groups=50&limit=400':lg==='ncaaf'?'&groups=80&limit=300':'';
-  const days=lg==='nfl'?[null]:Array.from({length:lg==='ncaaf'?4:2},(_,i)=>ymd(new Date(now.getTime()+i*864e5)));
+  const days=lg==='nfl'?[null]:Array.from({length:lg==='ncaaf'?5:3},(_,i)=>ymd(new Date(now.getTime()+(i-1)*864e5)));
   const seenE=new Set();
   await Promise.allSettled(days.map(async dd=>{const d=await j(ESPN+path+'/scoreboard'+(dd?`?dates=${dd}${grp}`:''));(d.events||[]).forEach(ev=>{if(seenE.has(ev.id))return;seenE.add(ev.id);const g=parseEv(ev,lg);if(g)out.push(g)})}));
   if(lg==='nba'||lg==='nhl'){try{const y=await j(ESPN+path+'/scoreboard?dates='+ymd(yd));played[lg]=new Set((y.events||[]).flatMap(e=>e.competitions?.[0]?.competitors?.map(c=>c.team?.abbreviation)||[]))}catch(e){}}
@@ -1013,7 +1017,7 @@ document.addEventListener('click',e=>{
  else if(t.id==='kgo')kalGo();
  else if(t.id==='ticket'){curTk='My ticket';showTicket()}
  else if(t.dataset.tmode){tmode=t.dataset.tmode;store.set('eb-tmode',tmode);showTicket()}
- else if(t.id==='trackit'){const T=tracked();T.unshift({n:curTk,legs:[...slip],st:store.get('eb-stake',10)});store.set('eb-track',T);render();$('#km').classList.remove('on');toast('Tracking it. See Live tracker at the top.');scrollTo({top:0,behavior:'smooth'})}
+ else if(t.id==='trackit'){const T=tracked();T.unshift({n:curTk,legs:[...slip],st:store.get('eb-stake',10),snap:Object.fromEntries([...slip].filter(k=>BETS[k]).map(k=>[k,JSON.parse(JSON.stringify(BETS[k]))]))});store.set('eb-track',T);render();$('#km').classList.remove('on');toast('Tracking it. See Live tracker at the top.');scrollTo({top:0,behavior:'smooth'})}
  else if(t.id==='alerts'){try{if(!window.Notification){toast('This browser can\'t do pop-up alerts. You\'ll still see flashes and banners here.')}else Notification.requestPermission().then(r=>toast(r==='granted'?'Alerts on. You\'ll get a pop-up when a leg wins or loses.':'Alerts blocked. Flashes and banners still show on this page.'))}catch(e){}}
  else if(t.dataset.untrack){const T=tracked();T.splice(+t.dataset.untrack,1);store.set('eb-track',T);render()}
  else if(t.dataset.tk){curTk=PARL[+t.dataset.tk].n;slip=new Set(PARL[+t.dataset.tk].legs.map(b=>b.k));render();showTicket()}
