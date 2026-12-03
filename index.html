@@ -4,7 +4,7 @@
 <link rel="artifact-thumbnail" href="thumb.png">
 <meta property="og:title" content="WinStreak — Smarter bets. Every game."><meta property="og:image" content="thumb.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;1,800;1,900&family=Barlow+Condensed:ital,wght@0,600;0,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a sharp bettor's desk — confident, fast, every number earns its spot
    IDEA: the sportsbook ticket and the tote board
@@ -231,6 +231,66 @@ details[open] summary::after{content:"–"}
 .acts input{width:110px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font-size:16px}
 @media(max-width:600px){.bets{grid-template-columns:1fr 1fr 1fr;gap:4px;padding-inline:10px}.bt b{font-size:14px}.shop{grid-template-columns:1fr 1fr}.fx li{grid-template-columns:76px 1fr auto}.stat .lbl{display:none}}
 @media(prefers-reduced-motion:reduce){#slip{transition:none}}
+
+/* ===== SPACE THEME — deep space, nebula light, glowing tier "packs" ===== */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#04050d;--card:rgba(255,255,255,.045);--ink:#eef1ff;--mute:#9ba4c9;--line:rgba(255,255,255,.1);--soft:rgba(255,255,255,.07);--navy:#0b1033;--red:#ff5a1f;--gold:#ffc531;--pos:#67e8f9;--neg:#ff7a93}
+body{background-color:#04050d;background-image:
+ radial-gradient(1px 1px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1px 1px at 140px 90px,#ffffffb0 50%,transparent 51%),radial-gradient(1.5px 1.5px at 260px 40px,#cfe0ff 50%,transparent 51%),radial-gradient(1px 1px at 330px 160px,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 90px 200px,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 200px 250px,#e9d5ff 50%,transparent 51%),
+ radial-gradient(60% 40% at 85% 8%,rgba(139,92,246,.28),transparent 70%),radial-gradient(50% 35% at 5% 35%,rgba(37,99,235,.22),transparent 70%),radial-gradient(45% 30% at 70% 70%,rgba(236,72,153,.12),transparent 70%),linear-gradient(#04050d,#070a1c 60%,#04050d);
+ background-size:360px 280px,360px 280px,360px 280px,360px 280px,360px 280px,360px 280px,100% 100%,100% 100%,100% 100%,100% 100%;background-attachment:fixed;font-family:Inter,Barlow,system-ui,sans-serif}
+h1,h2,h3,.cd,.ltx,.ltn,.tk .pk,.tk .big,.big2 b,.rcs b,.sum b,.plf b,.kv b,.pc .goal,.jn,.day,.ppgh,.lvh{font-family:"Exo 2","Barlow Condensed",sans-serif;letter-spacing:.2px}
+h1,h2{font-weight:800;font-style:italic}
+.strip{background:rgba(6,8,22,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);position:sticky;top:0;z-index:15}
+.ctrl{background:rgba(4,5,13,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);top:60px}
+.g,.pl,.tc,.pc,.c65c,.rcs div,.rcg>div,.rc details,.tk,.chip,.btn,.ctrl input[type=search],.ctrl select{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.g,.pl,.tc,.pc,.c65c,.rcs div,.rcg>div,.rc details{border-color:rgba(255,255,255,.1);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.btn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
+.chip.on{background:linear-gradient(135deg,#6d28d9,#2563eb);border-color:transparent}
+.bt{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+.bt.t-strong{background:linear-gradient(135deg,#ff5a1f,#ff2d75)}
+.tk{background:linear-gradient(160deg,rgba(103,232,249,.12),rgba(10,12,32,.85));border:1px solid rgba(103,232,249,.35)}
+.stub{background:#0b1033}
+/* launch = the hero: nebula + earth horizon + beam */
+.launch{position:relative;overflow:hidden;background:transparent;padding:34px 0 120px}
+.launch::before{content:"";position:absolute;left:50%;top:-10%;width:220px;height:120%;transform:translateX(-50%);background:linear-gradient(180deg,transparent,rgba(167,139,250,.28) 35%,rgba(96,165,250,.35) 70%,rgba(255,255,255,.5) 92%,transparent);filter:blur(28px);pointer-events:none}
+.launch::after{content:"";position:absolute;left:-20%;right:-20%;bottom:-560px;height:640px;border-radius:50%;background:radial-gradient(60% 60% at 50% 30%,#10265e 0%,#071230 55%,#040814 100%);box-shadow:0 -6px 40px rgba(96,165,250,.55),0 -2px 0 rgba(191,219,254,.9),inset 0 18px 60px rgba(56,189,248,.35);pointer-events:none}
+.launch .wrap{position:relative;z-index:1}
+.launch h2{font-size:clamp(34px,5.4vw,56px);text-shadow:0 0 30px rgba(167,139,250,.45)}
+.lsub{color:#c4c9ea}
+.ltgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px}
+.ltc{--c:103,232,249;position:relative;border-radius:16px;padding:16px 16px 14px;border:1.5px solid rgba(var(--c),.85);
+ background:linear-gradient(165deg,rgba(var(--c),.26) 0%,rgba(12,14,36,.92) 55%,rgba(8,9,24,.96) 100%);
+ box-shadow:0 0 0 1px rgba(255,255,255,.04) inset,0 0 26px rgba(var(--c),.35),0 18px 40px rgba(0,0,0,.45);transition:transform .25s ease,box-shadow .25s ease}
+.ltc::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.10) 50%,transparent 60%);pointer-events:none}
+.ltc:hover{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(255,255,255,.06) inset,0 0 40px rgba(var(--c),.55),0 24px 50px rgba(0,0,0,.5)}
+.lt-liftoff{--c:103,232,249}.lt-overthemoon{--c:96,165,250}.lt-jackpot{--c:251,191,36}.lt-shootingstar{--c:192,132,252}.lt-moonshot{--c:244,114,182}
+.ltn{color:rgb(var(--c));font-weight:800;font-style:italic;text-transform:uppercase;font-size:19px;letter-spacing:1px}
+.ltn span{color:rgba(255,255,255,.7)}
+.ltx{font-weight:900;font-style:italic;font-size:clamp(30px,3.6vw,40px);text-shadow:0 0 18px rgba(var(--c),.55)}
+.ltx small{color:rgba(255,255,255,.55)}
+.ltm{color:#c8cdea}.ltk{font-size:13px;font-weight:600;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:1.2px;margin-top:4px}
+.ltx{white-space:nowrap;font-size:clamp(30px,2.9vw,40px)!important;line-height:1.05}
+.ltn{font-size:17px!important;line-height:1.15;min-height:40px;align-items:flex-start!important}.ltn span{font-size:13px;white-space:nowrap}
+.ltc details{border-top:1px solid rgba(255,255,255,.12)}
+/* fix: buttons never spill out of their bubbles */
+.duo{grid-template-columns:minmax(0,1fr);gap:8px}
+.duo .btn,.pl .duo .btn{width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;padding:0 12px}
+.ltc .btn[data-ltk]{background:linear-gradient(135deg,#ff5a1f,#ff2d75)!important;border:0!important;color:#fff!important}
+.bet{background:rgba(255,255,255,.08)!important;border:1px solid rgba(var(--c,255,197,49),.7)!important;color:#fff!important}
+.tk .row2{flex-wrap:wrap}.tk .btn{white-space:nowrap}.tk .bet{width:100%;margin-top:6px}
+@media(min-width:900px){.pl .duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.seg button{background:rgba(255,255,255,.04)}.seg button.on{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#2b1700}
+.plan{background:rgba(255,255,255,.05)}
+.kq{background:linear-gradient(180deg,rgba(13,148,136,.18),rgba(4,5,13,0));border-top:1px solid rgba(45,212,191,.25)}
+.how{background:linear-gradient(180deg,rgba(76,29,149,.35),rgba(4,5,13,.2))}
+.plh{background:linear-gradient(135deg,#1e1b4b,#0b1033)}
+.pl.hero{border:1.5px solid rgba(251,191,36,.8);box-shadow:0 0 24px rgba(251,191,36,.25)}
+.jn{background:linear-gradient(160deg,#312e81,#0b1033);box-shadow:0 0 14px rgba(129,140,248,.45)}
+.pbar,.bar,.meter{background:rgba(255,255,255,.08)}
+#slipbar{background:linear-gradient(90deg,#140f3a,#0b1033);border-top:1px solid rgba(167,139,250,.35)}
+#slip,#km .box{background:#0b0e24;border-color:rgba(167,139,250,.5)}
+.warn{background:rgba(255,90,31,.12)}
+@media(prefers-reduced-motion:reduce){.ltc{transition:none}.ltc:hover{transform:none}}
 </style></head><body>
 <div class="strip"><div class="wrap">
  <div class="logo"><svg width="40" height="48" viewBox="26 18 64 82" aria-hidden="true"><path d="M60 96 C34 96 28 70 42 52 C44 64 50 66 54 62 C48 46 58 30 70 22 C68 38 86 46 86 70 C86 86 76 96 60 96 Z" fill="#FF5A1F"/><path d="M60 96 C50 96 46 86 52 76 C54 82 58 82 60 78 C60 70 66 64 70 62 C70 72 76 76 74 86 C72 92 66 96 60 96 Z" fill="#FFC531"/></svg><span class="wm"><i>WIN</i><b>STREAK</b><small>Smarter bets. Every game.</small></span></div>
@@ -520,7 +580,7 @@ function buildParlays(){
  return defs.filter(x=>x.legs.length>=(x.lv==='moon'?5:2)).filter(x=>{const k=x.legs.map(b=>b.k).sort().join();if(seen.has(k))return false;seen.add(k);return true})
   .map(x=>{const D=x.legs.reduce((m,b)=>m*dec(b.odds),1),P=x.legs.reduce((m,b)=>m*b.p,1);return{...x,D,P,ev:P*D-1}});
 }
-const LAUNCH=[{n:'Liftoff',x:40,s:'★'},{n:'Over the Moon',x:100,s:'★★'},{n:'Jackpot',x:215,s:'$20 → $4,300',st:20},{n:'Shooting Star',x:500,s:'★★★'},{n:'Moonshot',x:1000,s:'☾'}];
+const LAUNCH=[{n:'Liftoff',x:40,s:'★'},{n:'Over the Moon',x:100,s:'★★'},{n:'Jackpot',x:215,s:'$20 ticket',st:20},{n:'Shooting Star',x:500,s:'★★★'},{n:'Moonshot',x:1000,s:'☾'}];
 let LT=[],planSel=store.get('eb-plan','medium');
 const money=v=>'$'+Math.round(v).toLocaleString();
 function buildTarget(T,me=0){
@@ -548,9 +608,9 @@ function buildPlans(){
 function renderLaunch(){
  LT=LAUNCH.map(t=>{const r=buildTarget(t.x);if(r)return{...t,...r};const s=buildTarget(t.x,-.025);return s&&{...t,...s,loose:1}}).filter(Boolean);
  $('#ltitle').innerHTML=`Today's the day: <b>${esc(new Date().toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'}))}</b>`;
- $('#lsub').textContent=LT.length?`Four $10 tickets built from ${OPENIDS.size} open games. Pick your size and go.`:'Not enough value on the board right now to build a launch card. Check back after the next refresh.';
- $('#lt').innerHTML=LT.map((t,i)=>`<div class="ltc ${i===LT.length-1?'top':''}"><div class="ltn">${esc(t.n)} <span>${t.s}</span></div>
-  <div class="ltx">$${t.st||10} <small>→</small> ${money((t.st||10)*t.D)}</div>${t.loose?'<div class="ltm" style="color:#ffc531">Big swing: includes fair-price legs, not just edges</div>':''}
+ $('#lsub').textContent=LT.length?`${LT.length} tickets built from ${OPENIDS.size} open games, from Liftoff to Moonshot. Pick your size and go.`:'Not enough value on the board right now to build a launch card. Check back after the next refresh.';
+ $('#lt').innerHTML=LT.map((t,i)=>`<div class="ltc lt-${t.n.toLowerCase().replace(/\s+/g,'')}"><div class="ltn">${esc(t.n)} <span>${t.s}</span></div>
+  <div class="ltk">Bet $${t.st||10} to win</div><div class="ltx">${money((t.st||10)*t.D)}</div>${t.loose?'<div class="ltm" style="color:#ffc531">Big swing: includes fair-price legs, not just edges</div>':''}
   <div class="ltm">${t.legs.length} legs · ${amer(t.D)} · hits about 1 in ${Math.max(1,Math.round(1/t.P)).toLocaleString()}</div>
   <details><summary>See the ${t.legs.length} legs</summary><ol>${t.legs.map(b=>`<li>${esc(b.label)}${b.type!=='ML'?' ('+fA(b.odds)+')':''} <small>· ${esc(b.game)} · ${when(b.t)}</small></li>`).join('')}</ol></details>
   <div class="duo"><button class="btn" data-ltk="${i}">Show ticket</button>${betLink(t.legs)}</div></div>`).join('');
@@ -568,7 +628,7 @@ const BOOKS={dk:{n:'DraftKings',home:'https://sportsbook.draftkings.com',nfl:'ht
 let book=store.get('eb-book','dk');if(!BOOKS[book])book='dk';
 function slipText(legs){const D=legs.reduce((m,b)=>m*dec(b.odds),1);return legs.map((b,i)=>`${i+1}. ${b.label}${b.type!=='ML'?' ('+fA(b.odds)+')':''} — ${b.game}, ${when(b.t)}`).join('\n')+(legs.length>1?`\n${legs.length}-leg parlay ${amer(D)} · $10 pays ${money(10*D)}`:'')+'\nvia WinStreak'}
 function betLink(legs){const B=BOOKS[book],lgs=[...new Set(legs.map(b=>b.lg))],url=lgs.length===1&&B[lgs[0]]?B[lgs[0]]:B.home;
- return `<a class="btn bet" href="${url}" target="_blank" rel="noopener" data-copy="${esc(slipText(legs))}">Bet it at ${esc(B.n)} ↗</a>`}
+ return `<a class="btn bet" href="${url}" target="_blank" rel="noopener" data-copy="${esc(slipText(legs))}">Bet on ${esc(B.n)} ↗</a>`}
 let tmr;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>t.classList.remove('on'),3500)}
 const KSER={nfl:1,nba:1,nhl:1,mlb:1,ncaaf:1,ncaab:1};
 let kState=null,kPin='';
