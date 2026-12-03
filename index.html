@@ -312,13 +312,14 @@ h1,h2{font-weight:800;font-style:italic}
 .tdet summary{cursor:pointer;font-weight:700;padding:8px 0;color:#a78bfa;list-style:none}.tdet summary::before{content:'▸ '}.tdet[open] summary::before{content:'▾ '}
 .tc.flash{animation:tflash 1.2s ease 3}@keyframes tflash{50%{box-shadow:0 0 0 3px #fbbf24,0 0 28px rgba(251,191,36,.6)}}@media(prefers-reduced-motion:reduce){.tc.flash{animation:none;outline:3px solid #fbbf24}}
 .win1{margin-top:5px;font-size:13.5px;line-height:1.35;color:#e6fff6;background:rgba(25,195,154,.10);border-left:3px solid #19c39a;padding:6px 9px;border-radius:6px}.win1 b{color:#19c39a}
+.trkb{margin-left:auto;display:flex;gap:8px}.trkb .btn{min-height:36px;font-size:14px;padding:0 12px}
 </style></head><body>
 <div class="strip"><div class="wrap">
  <div class="logo"><svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="lgP" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff1c1"/><stop offset=".35" stop-color="#fbbf24"/><stop offset=".7" stop-color="#ea580c"/><stop offset="1" stop-color="#431407"/></radialGradient><linearGradient id="lgR" x1="0" x2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient><radialGradient id="lgG"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><path d="M4 30 A21 8 -18 0 1 44 18" fill="none" stroke="url(#lgR)" stroke-width="2.2" opacity=".55"/><circle cx="24" cy="24" r="13" fill="url(#lgP)"/><path d="M44 18 A21 8 -18 0 1 4 30" fill="none" stroke="url(#lgR)" stroke-width="2.6"/><circle cx="41.5" cy="24.2" r="4" fill="url(#lgG)"/><circle cx="41.5" cy="24.2" r="1.4" fill="#fff"/></svg><span class="wm"><i>WIN</i><b>STREAK</b><small>Smarter bets. Every game.</small></span></div>
  <div class="stat"><span><span class="dot" id="dot"></span><span id="mode">Loading…</span></span><button class="btn" id="refresh">Refresh</button></div>
 </div></div>
 
-<section class="wrap trk" id="trks" hidden><h2><i aria-hidden="true"></i>Live tracker <button class="btn" id="alerts" style="min-height:36px;font-size:14px;margin-left:auto">🔔 Turn on alerts</button></h2><p id="trkn"></p><div class="trkg" id="trk"></div></section>
+<section class="wrap trk" id="trks" hidden><h2><i aria-hidden="true"></i>Live tracker <span class="trkb"><button class="btn" id="sendph">📲 Send to my phone</button><button class="btn" id="alerts">🔔 Alerts</button></span></h2><p id="trkn"></p><div class="trkg" id="trk"></div></section>
 <section class="launch" aria-labelledby="ltitle"><svg class="orbits" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.07)"><ellipse cx="980" cy="120" rx="520" ry="150"/><ellipse cx="980" cy="120" rx="360" ry="104"/><ellipse cx="980" cy="120" rx="210" ry="62"/></g><circle cx="980" cy="120" r="26" fill="#fbbf24" opacity=".22"/><circle cx="980" cy="120" r="12" fill="#ffe7a3" opacity=".55"/><circle cx="770" cy="132" r="5" fill="#60a5fa" opacity=".7"/><circle cx="1288" cy="60" r="7" fill="#f472b6" opacity=".6"/><circle cx="525" cy="190" r="4" fill="#a78bfa" opacity=".6"/></svg><div class="wrap">
  <div class="lhd"><svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><defs><radialGradient id="hsS" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#fff7d6"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#b45309"/></radialGradient></defs><ellipse cx="29" cy="29" rx="27" ry="11" fill="none" stroke="rgba(255,255,255,.22)"/><ellipse cx="29" cy="29" rx="18" ry="7" fill="none" stroke="rgba(255,255,255,.3)"/><circle cx="29" cy="29" r="7.5" fill="url(#hsS)"/><circle cx="29" cy="29" r="12" fill="#fbbf24" opacity=".12"/><circle cx="47" cy="25" r="3" fill="#60a5fa"/><circle cx="6" cy="31" r="2.4" fill="#f472b6"/></svg>
  <div><h2 id="ltitle">Today's launch card</h2><p class="lsub" id="lsub">Four $10 tickets, built fresh from today's board.</p></div></div>
@@ -1049,7 +1050,31 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#km').classList.r
 $('#q').addEventListener('input',e=>{fQ=e.target.value.trim().toLowerCase();render()});
 document.addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(e.key==='ArrowRight')$('#rail').scrollBy({left:300,behavior:'smooth'});if(e.key==='ArrowLeft')$('#rail').scrollBy({left:-300,behavior:'smooth'})});
 
+// ---- Sync tickets between devices with a link / QR code (no account needed)
+const b64u={to:u=>{let s='';u.forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},from:t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))};
+async function zip(str,inv){const data=inv?str:new TextEncoder().encode(str);if(!window.CompressionStream)return inv?new TextDecoder().decode(data):data;
+ const cs=inv?new DecompressionStream('deflate-raw'):new CompressionStream('deflate-raw');const out=new Response(new Blob([data]).stream().pipeThrough(cs));const buf=new Uint8Array(await out.arrayBuffer());return inv?new TextDecoder().decode(buf):buf}
+const slim=b=>{const o={};['k','gid','t','lg','type','side','line','odds','p','game','label','tier','edge'].forEach(f=>{if(b[f]!=null)o[f]=b[f]});if(b.prop){const{player,team,jersey,stat,line,side,odds,note,id}=b.prop;o.prop={player,team,jersey,stat,line,side,odds,note,id}}return o};
+async function syncLink(){const T=tracked().map(t=>({n:t.n,st:t.st,legs:t.legs,snap:Object.fromEntries(t.legs.map(k=>[k,BETS[k]||t.snap?.[k]]).filter(x=>x[1]).map(([k,b])=>[k,slim(b)]))}));
+ const z=window.CompressionStream?'z':'p';return `${location.origin}${location.pathname}#sync=${z}${b64u.to(await zip(JSON.stringify(T)))}`}
+async function importSync(){const m=location.hash.match(/^#sync=([zp])(.+)$/);if(!m)return;
+ try{const raw=b64u.from(m[2]),json=m[1]==='z'?await zip(raw,1):new TextDecoder().decode(raw),inc=JSON.parse(json),T=store.get('eb-track',null)||[];
+  let add=0;inc.forEach(t=>{const sig=t.n+'|'+t.legs.join(',');if(!T.some(x=>x.n+'|'+x.legs.join(',')===sig)){T.push(t);add++}});
+  store.set('eb-track',T);history.replaceState(null,'',location.pathname);render();toast(add?`Loaded ${add} ticket${add>1?'s':''} onto this device. They're in the Live tracker.`:'Those tickets are already on this device.');scrollTo({top:0,behavior:'smooth'})}
+ catch(e){toast('That sync link didn\'t open. Send it again from the other device.')}}
+async function showSync(){const T=tracked();if(!T.length){toast('Track a ticket first, then send it to your phone.');return}
+ const url=await syncLink();$('#kbox').innerHTML=`<h2>Send to my phone</h2><p class="gm" style="margin:0">Scan this with your phone's camera, or text yourself the link. Your ${T.length} tracked ticket${T.length>1?'s':''} will load there and keep updating live.</p>
+ <div id="qr" style="background:#fff;padding:14px;border-radius:14px;width:max-content;margin:10px auto"></div>
+ <div class="acts" style="display:grid;gap:10px"><button class="btn red" id="shlink" style="min-height:50px">Share or copy link</button><button class="btn" id="kclose">Close</button></div>
+ <p class="gm" style="font-size:13px;margin:0">Track something new later? Send it again. Tickets already on your phone won't be doubled.</p>`;$('#km').classList.add('on');
+ $('#shlink').onclick=async()=>{try{if(navigator.share){await navigator.share({title:'My WinStreak tickets',url});return}}catch(e){if(e.name==='AbortError')return}navigator.clipboard?.writeText(url).then(()=>toast('Link copied. Text it to yourself.'),()=>prompt('Copy this link:',url))};
+ const draw=()=>{try{new QRCode($('#qr'),{text:url,width:240,height:240,correctLevel:QRCode.CorrectLevel.L})}catch(e){$('#qr').outerHTML='<p class="gm">QR code too big for this many tickets. Use the share button instead.</p>'}};
+ if(window.QRCode)draw();else{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=draw;sc.onerror=()=>{$('#qr').outerHTML='<p class="gm">Use the share button to send the link.</p>'};document.head.appendChild(sc)}}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.id==='sendph')showSync();else if(t.id==='kclose')$('#km').classList.remove('on')});
+addEventListener('hashchange',importSync);
+
 render();
+importSync();
 goLive();
 let lastFull=Date.now();setInterval(()=>{if(!LIVE)return;const inPlay=BASE.some(g=>g.state==='in');if(inPlay||Date.now()-lastFull>180000){lastFull=Date.now();goLive()}},60*1000);
 }
