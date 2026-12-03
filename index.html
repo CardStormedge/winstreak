@@ -311,6 +311,7 @@ h1,h2{font-weight:800;font-style:italic}
 .tnext{font-size:13.5px;color:#c4c9ea;margin-bottom:6px}
 .tdet summary{cursor:pointer;font-weight:700;padding:8px 0;color:#a78bfa;list-style:none}.tdet summary::before{content:'▸ '}.tdet[open] summary::before{content:'▾ '}
 .tc.flash{animation:tflash 1.2s ease 3}@keyframes tflash{50%{box-shadow:0 0 0 3px #fbbf24,0 0 28px rgba(251,191,36,.6)}}@media(prefers-reduced-motion:reduce){.tc.flash{animation:none;outline:3px solid #fbbf24}}
+.win1{margin-top:5px;font-size:13.5px;line-height:1.35;color:#e6fff6;background:rgba(25,195,154,.10);border-left:3px solid #19c39a;padding:6px 9px;border-radius:6px}.win1 b{color:#19c39a}
 </style></head><body>
 <div class="strip"><div class="wrap">
  <div class="logo"><svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="lgP" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff1c1"/><stop offset=".35" stop-color="#fbbf24"/><stop offset=".7" stop-color="#ea580c"/><stop offset="1" stop-color="#431407"/></radialGradient><linearGradient id="lgR" x1="0" x2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient><radialGradient id="lgG"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><path d="M4 30 A21 8 -18 0 1 44 18" fill="none" stroke="url(#lgR)" stroke-width="2.2" opacity=".55"/><circle cx="24" cy="24" r="13" fill="url(#lgP)"/><path d="M44 18 A21 8 -18 0 1 4 30" fill="none" stroke="url(#lgR)" stroke-width="2.6"/><circle cx="41.5" cy="24.2" r="4" fill="url(#lgG)"/><circle cx="41.5" cy="24.2" r="1.4" fill="#fff"/></svg><span class="wm"><i>WIN</i><b>STREAK</b><small>Smarter bets. Every game.</small></span></div>
@@ -668,7 +669,7 @@ function renderLaunch(){
  $('#lt').innerHTML=LT.map((t,i)=>`<div class="ltc lt-${t.n.toLowerCase().replace(/\s+/g,'')}">${orb(t.n)}<div class="ltn">${esc(t.n)}</div>
   <div class="ltk">Bet $${t.st||10} to win</div><div class="ltx">${money((t.st||10)*t.D)}</div>${t.loose?'<div class="ltm" style="color:#ffc531">Big swing: includes fair-price legs, not just edges</div>':''}
   <div class="ltm">${esc([...new Set(t.legs.map(b=>({nfl:'NFL',nba:'NBA',ncaab:'College hoops',ncaaf:'College football',nhl:'NHL',mlb:'MLB'}[b.lg]||b.lg)))].join(' + '))}</div><div class="ltm">${t.sharedG?`⚠ Shares ${t.sharedG} game${t.sharedG>1?'s':''} with other tickets`:'✓ No games shared with the other tickets'}</div><div class="ltm">${t.legs.length} legs · ${amer(t.D)} · hits about 1 in ${Math.max(1,Math.round(1/t.P)).toLocaleString()}</div>
-  <details><summary>See the ${t.legs.length} legs</summary><ol>${t.legs.map(b=>`<li>${esc(b.label)}${b.type!=='ML'?' ('+fA(b.odds)+')':''} <small>· ${esc(b.game)} · ${when(b.t)}</small><div class="why1">${esc(whyLeg(b))}</div></li>`).join('')}</ol></details>
+  <details><summary>See the ${t.legs.length} legs</summary><ol>${t.legs.map(b=>`<li>${esc(b.label)}${b.type!=='ML'?' ('+fA(b.odds)+')':''} <small>· ${esc(b.game)} · ${when(b.t)}</small><div class="win1">${esc(toWin(b))}</div><div class="why1">${esc(whyLeg(b))}</div></li>`).join('')}</ol></details>
   <div class="duo"><button class="btn" data-ltk="${i}">Show ticket</button>${betLink(t.legs)}</div></div>`).join('');
  const P=buildPlans(ids)[planSel];
  document.querySelectorAll('[data-plan]').forEach(b=>{b.classList.toggle('on',b.dataset.plan===planSel);b.setAttribute('aria-pressed',b.dataset.plan===planSel)});
@@ -728,6 +729,19 @@ async function kalGo(){
 const LV=[{k:'easy',n:'Easy',s:'★',d:'2 legs, hit a lot'},{k:'medium',n:'Medium',s:'★★',d:'3 legs, solid payout'},{k:'hard',n:'Hard',s:'★★★',d:'4–5 legs, real money'},{k:'moon',n:'Moonshot',s:'☾',d:'5–10 legs, dream big'}];let labLv=store.get('eb-lablv','all');
 let tmode=store.get('eb-tmode','dk');
 const byT=(a,b)=>new Date(a.t)-new Date(b.t)||String(a.game).localeCompare(String(b.game));
+function toWin(b){
+ const g=games().find(x=>x.id===b.gid)||{},nm=c=>c===g.h?(g.hn||g.h):c===g.a?(g.an||g.a):c,u=g.lg==='nhl'?'goals':g.lg==='mlb'?'runs':'points';
+ const pay=o=>o<0?`bet $${-o} to win $100`:`a $100 bet wins $${o}`,lo=x=>Math.floor(x),hi=x=>Math.floor(x)+1,push=x=>Number.isInteger(x);
+ if(b.type==='ML')return `${nm(b.side)} just has to win the game. Margin doesn't matter. (${fA(b.odds)}: ${pay(b.odds)}.)`;
+ if(b.type==='Spread'){const N=Math.abs(b.line),t=nm(b.side);
+  if(b.line<0)return `${t} must win by ${hi(N)} or more ${u}.${push(N)?` Win by exactly ${N} = tie, money back.`:''}`;
+  if(b.line>0)return `${t} can lose by up to ${push(N)?N-1:lo(N)} ${u}, or win outright, and you still cash.${push(N)?` Lose by exactly ${N} = tie, money back.`:''}`;
+  return `${t} must win the game. A tie gets your money back.`}
+ if(b.type==='Total'){const L=b.line;return b.side==='Over'?`Both teams together must score ${hi(L)} or more ${u}${g.lg==='nfl'||g.lg==='ncaaf'?' (overtime counts)':''}.${push(L)?` Exactly ${L} = money back.`:''}`:`Both teams together must score ${push(L)?L-1:lo(L)} or fewer ${u}${g.lg==='nfl'||g.lg==='ncaaf'?' (overtime counts)':''}.${push(L)?` Exactly ${L} = money back.`:''}`}
+ if(b.type==='Prop'){const pr=b.prop,S=STAT[pr.stat];if(pr.stat==='anyTD')return `${pr.player} has to score a touchdown at any point in the game.`;
+  return pr.side==='Over'?`${pr.player} needs ${hi(pr.line)} or more ${S.l}.`:`${pr.player} must finish with ${lo(pr.line)} or fewer ${S.l}.`}
+ return '';
+}
 function whyLeg(b){
  const pm=imp(b.odds),edge=b.p-pm,math=`Model ${pct(b.p)} vs the price's ${pct(pm)} → ${edge>=0?'+':''}${(edge*100).toFixed(1)}% edge.`;
  if(b.type==='Prop')return `${b.prop.note} ${math}${edge<0?' Fair-price leg added to reach the payout.':''}`;
@@ -756,7 +770,7 @@ function showTicket(){
    else{const N=Math.abs(b.line),fav=b.line<0?team:nm(b.side===g.h?g.a:g.h);how=`<b>Spread</b> → "${esc(fav)} to win by over ${N}" → ${hl(b.line<0?'YES':'NO')}`}
    how+=`<div class="gm" style="font-size:14px;margin-top:4px">Pay up to <b>${cap}¢</b> per contract. Above that, the edge is gone.</div>`}
   const tm=new Date(b.t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}),head=i===0||tm!==new Date(legs[i-1].t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})?`<li class="tgrp">🕒 ${esc(tm)} start</li>`:'';
-  return `${head}<li style="padding:12px 0;border-bottom:1px solid var(--line)"><div style="font:700 22px/1.1 'Barlow Condensed',sans-serif">${i+1}. ${esc(A)} @ ${esc(H)}</div><div class="gm">${esc(g.lg?.toUpperCase()||'')} · ${when(b.t)}</div><div style="margin-top:6px;font-size:17px">${how}</div><div class="why1"><b>Why:</b> ${esc(whyLeg(b))}</div></li>`};
+  return `${head}<li style="padding:12px 0;border-bottom:1px solid var(--line)"><div style="font:700 22px/1.1 'Barlow Condensed',sans-serif">${i+1}. ${esc(A)} @ ${esc(H)}</div><div class="gm">${esc(g.lg?.toUpperCase()||'')} · ${when(b.t)}</div><div style="margin-top:6px;font-size:17px">${how}</div><div class="win1"><b>To win:</b> ${esc(toWin(b))}</div><div class="why1"><b>Why:</b> ${esc(whyLeg(b))}</div></li>`};
  const foot=K?`On Kalshi a parlay is called a <b>Combo</b>, and it's mobile app only. Open each game, tap <b>+ Combo</b>, add every leg, then review the quote and place it. If Kalshi doesn't have the exact number, pick the closest one. You can also buy each leg on its own.`
   :`In the betslip choose <b>Parlay</b>${legs.length>1?'':' or Straight'}, type $${stake}, then tap Place Bet. Odds may have moved a little since these picks were made, and that's normal.`;
  $('#kbox').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>My ticket</h2><span class="lg">${legs.length>1?(K?legs.length+'-LEG COMBO':legs.length+'-LEG PARLAY'):'STRAIGHT BET'}</span></div>
@@ -805,7 +819,7 @@ function renderTrack(){
   return `<div class="tc ${dead?'dead':''} ${cash?'cash':''} ${fresh?'flash':''}"><div class="tch"><h3>${esc(t.n)}</h3><span>$${t.st||10} → ${money((t.st||10)*D)}</span></div>${sum}
   <div class="big2"><b style="color:${dead?'var(--neg)':barCol(P)}">${dead?'0%':pct(P)}</b><span>${head}</span></div>
   <div class="bar" role="img" aria-label="Chance to cash ${dead?0:Math.round(P*100)} percent"><i style="width:${dead?0:Math.max(2,P*100)}%;background:${dead?'#e23b3b':barCol(P)}"></i></div>
-  <details class="tdet" data-tn="${esc(t.n)}" ${OPENT.has(t.n)?'open':''}><summary>See all ${L.length} legs</summary><ul class="tl">${L.map(x=>`<li><div class="r1"><span>${esc(x.b.label)}</span><span class="pill p-${x.st}">${{pre:'Not started',up:'On track',down:'Behind',won:'Won',lost:'Lost',push:'Push'}[x.st]}</span></div>
+  <details class="tdet" data-tn="${esc(t.n)}" ${OPENT.has(t.n)?'open':''}><summary>See all ${L.length} legs</summary><ul class="tl">${L.map(x=>`<li><div class="r1"><span>${esc(x.b.label)}</span><span class="pill p-${x.st}">${{pre:'Not started',up:'On track',down:'Behind',won:'Won',lost:'Lost',push:'Push'}[x.st]}</span></div><div class="win1">${esc(toWin(x.b))}</div>
    <div class="r2"><span>${esc(x.txt)}</span><span>${esc(x.clk)}</span></div>${x.st!=='pre'?`<div class="r2"><span>${esc(x.score||'')}</span><span>${pct(x.p)} to hit</span></div>`:''}
    <div class="bar s"><i style="width:${Math.max(2,x.p*100)}%;background:${x.st==='lost'?'#e23b3b':x.st==='won'?'#19c39a':barCol(x.p)}"></i></div></li>`).join('')}</ul></details>
   <button class="btn" data-untrack="${i}" style="min-height:40px">Stop tracking</button></div>`}).join('');
