@@ -336,7 +336,7 @@ h1,h2{font-weight:800;font-style:italic}
  <div class="navb"><button id="prev" aria-label="Previous picks">‹</button><button id="next" aria-label="Next picks">›</button></div></div>
 </section>
 
-<section class="wrap lab"><h2>Parlay Lab <small style="font-size:.5em;opacity:.7">· all week</small></h2>
+<section class="wrap lab"><h2>Parlay Lab <small id="labsc" style="font-size:.5em;opacity:.7">· all week</small></h2>
  <p>Ready-made parlays, rebuilt from the model every time the board updates. One leg per game, no junk legs. Two or three legs is the sweet spot: every leg you add multiplies the payout but cuts your chances.</p>
  <div class="chips" id="lvchips" style="margin-top:14px"></div><div class="labgrid" id="lab"></div></section>
 <div class="ctrl"><div class="wrap">
@@ -468,7 +468,8 @@ const PROPS=[
  {id:'n4',vs:["One projection has him at about 4 assists","Portland is a heavy home favorite"],lg:'nba',a:'UTA',h:'POR',player:'Jusuf Nurkić',team:'UTA',pos:'C',stat:'ast',line:6.5,side:'Under',odds:100,adj:-.1,note:'Line looks high for a center. Even money on the under.'}];
 const PROPS_AT='Dec 2';
 const COACH={'WAS@MIA':'Miami has won 9 of its last 10. Washington fired coach Brian Keefe late last month.','CLE@CHI':'Bulls are 8-2 against the spread at home. Cavs come in 25th in defensive rating.','KC@LAR':'Coaching matchup: Andy Reid (KC) vs Sean McVay (LAR). Both offenses roll: Rams 395.2 yards per game, Chiefs 390.8. The Rams just held Green Bay to 198 passing yards.'};
-function propBets(G){PROPS.forEach(pr=>{const g=G.find(x=>x.lg===pr.lg&&x.a===pr.a&&x.h===pr.h);if(!g)return;const S=STAT[pr.stat];let p;
+const AL={WSH:'WAS',UTAH:'UTA',GS:'GSW',NY:'NYK',SA:'SAS',NO:'NOP',WSHFT:'WAS'},nAb=x=>AL[x]||x;
+function propBets(G){PROPS.forEach(pr=>{const g=G.find(x=>x.lg===pr.lg&&nAb(x.a)===pr.a&&nAb(x.h)===pr.h);if(!g)return;const S=STAT[pr.stat];let p;
   if(pr.stat==='anyTD'){p=Math.min(.95,imp(pr.odds)*.93*(1+pr.adj))}
   else{const mean=pr.line*(1+pr.adj),z=(mean-pr.line)/(S.sd*pr.line);p=pr.side==='Over'?Phi(z):Phi(-z);p=.5+K_SHRINK*(p-.5)}
   const b={k:'P'+pr.id,gid:g.id,type:'Prop',prop:pr,side:pr.side,line:pr.line,odds:pr.odds,p,lg:pr.lg,t:g.t,game:`${g.a} @ ${g.h}`,cats:[],conf:0};
@@ -571,8 +572,8 @@ function ticket(b){
  <div class="row2"><span class="gm">Stake $${Math.round(b.stake*bank)} of $${bank}</span><button class="btn ${slip.has(b.k)?'':'red'}" data-add="${esc(b.k)}">${slip.has(b.k)?'On slip':'+ Slip'}</button></div>${betLink([b])}${b.type==='ML'&&KSER[b.lg]?`<button class="btn kal" data-kal="${esc(b.k)}">Buy on Kalshi</button>`:''}</div></div>`;
 }
 let PARL=[],OPENIDS=new Set();
-function buildParlays(){
- const open=Object.values(BETS).filter(b=>OPENIDS.has(b.gid)),swing=open.filter(b=>b.edge>=-.025&&b.p>=.25),byEff=(a,b)=>(-Math.log(a.p)/Math.log(dec(a.odds)))-(-Math.log(b.p)/Math.log(dec(b.odds))),fair=open.filter(b=>b.edge>=0),good=open.filter(b=>b.edge>=.01),byE=(a,b)=>b.edge-a.edge,byP=(a,b)=>b.p-a.p;
+function buildParlays(ids=OPENIDS){
+ const open=Object.values(BETS).filter(b=>ids.has(b.gid)),swing=open.filter(b=>b.edge>=-.025&&b.p>=.25),byEff=(a,b)=>(-Math.log(a.p)/Math.log(dec(a.odds)))-(-Math.log(b.p)/Math.log(dec(b.odds))),fair=open.filter(b=>b.edge>=0),good=open.filter(b=>b.edge>=.01),byE=(a,b)=>b.edge-a.edge,byP=(a,b)=>b.p-a.p;
  const pickN=(arr,n)=>{const u=new Set(),o=[];for(const b of arr){if(o.length>=n)break;if(!u.has(b.gid)){o.push(b);u.add(b.gid)}}return o};
  const defs=[
   {lv:'easy',n:'Bankroll Builder',tag:'Most reachable',d:'The two likeliest winners on the board that still beat the price.',legs:pickN(fair.filter(b=>b.odds>=-300).sort(byP),2)},
@@ -582,6 +583,11 @@ function buildParlays(){
   {lv:'medium',n:'Best Value 3',tag:'Top edges',d:'The three biggest edges on the board, one per game.',legs:pickN(good.filter(b=>b.tier!=='Lean').sort(byE),3)},
   {lv:'medium',n:'Rain Game Unders',tag:'Weather play',d:'Heavy rain means a wet ball, more running and fewer points.',legs:pickN(good.filter(b=>b.wet&&b.side==='Under').sort(byE),3)},
   {lv:'medium',n:'Injury Fade',tag:'Banged-up opponents',d:'Back the team whose opponent has a key player questionable or sick.',legs:pickN(good.filter(b=>b.fade).sort(byE),3)},
+  {lv:'easy',n:'College Chalk',tag:'NCAA favorites',d:'Two college favorites to win outright that still beat the price.',legs:pickN(fair.filter(b=>(b.lg==='ncaab'||b.lg==='ncaaf')&&b.type==='ML'&&b.odds<=-130&&b.odds>=-350).sort(byP),2)},
+  {lv:'medium',n:'College Hoops',tag:'NCAA basketball',d:'The three best college basketball edges on the board.',legs:pickN(good.filter(b=>b.lg==='ncaab').sort(byE),3)},
+  {lv:'medium',n:'College Football',tag:'NCAA football',d:'The three best college football edges, including championship weekend.',legs:pickN(good.filter(b=>b.lg==='ncaaf').sort(byE),3)},
+  {lv:'hard',n:'Mixed Bag',tag:'One per sport',d:'The best edge from each sport on the board: NFL, NBA, college hoops and college football.',legs:['nfl','nba','ncaab','ncaaf','nhl'].map(l=>good.filter(b=>b.lg===l).sort(byE)[0]).filter(Boolean)},
+  {lv:'moon',n:'Hoops Madness',tag:'6-leg college hoops',d:'Six college basketball legs picked for the best payout per unit of risk.',legs:pickN(swing.filter(b=>b.lg==='ncaab').sort(byEff),6)},
   {lv:'medium',n:'NBA Tonight',tag:'Hoops',d:'Tonight\'s three best basketball edges, built around injury and rest news.',legs:pickN(good.filter(b=>b.lg==='nba').sort(byE),3)},
   {lv:'medium',n:'Primetime Trio',tag:'Under the lights',d:'Thursday, Sunday and Monday night football, one edge per game.',legs:pickN(good.filter(b=>b.prime).sort(byE),3)},
   {lv:'medium',n:'Tired Legs',tag:'Rest edge',d:'Fade teams on the second night of a back-to-back.',legs:pickN(good.filter(b=>b.restEdge).sort(byE),3)},
@@ -796,7 +802,7 @@ function renderProps(){
  const G=games(),L=Object.values(BETS).filter(b=>b.type==='Prop');if(!L.length){$('#ppg').innerHTML='<p class="gm">No props loaded for upcoming games yet.</p>';return}
  const byG={};L.forEach(b=>(byG[b.gid]=byG[b.gid]||[]).push(b));
  $('#ppg').innerHTML=Object.entries(byG).map(([gid,bs])=>{const g=G.find(x=>x.id===gid)||{};
-  return `<h3 class="ppgh">${esc(g.an||g.a)} @ ${esc(g.hn||g.h)} · ${when(g.t)}${g.state==='in'?` · <span style="color:var(--red)">LIVE Q${g.period} ${esc(g.clock||'')}</span>`:''}</h3>${COACH[g.a+'@'+g.h]?`<p class="coach">${esc(COACH[g.a+'@'+g.h])}</p>`:''}`+bs.map(b=>{const pr=b.prop,S=STAT[pr.stat],x=propLive(b,g),isTD=pr.stat==='anyTD';
+  return `<h3 class="ppgh">${esc(g.an||g.a)} @ ${esc(g.hn||g.h)} · ${when(g.t)}${g.state==='in'?` · <span style="color:var(--red)">LIVE Q${g.period} ${esc(g.clock||'')}</span>`:''}</h3>${COACH[nAb(g.a)+'@'+nAb(g.h)]?`<p class="coach">${esc(COACH[nAb(g.a)+'@'+nAb(g.h)])}</p>`:''}`+bs.map(b=>{const pr=b.prop,S=STAT[pr.stat],x=propLive(b,g),isTD=pr.stat==='anyTD';
    const scale=isTD?1:Math.max(pr.line*1.5,x.cur||0,x.mean||0),fill=isTD?(x.cur>=1?100:0):Math.min(100,(x.cur||0)/scale*100),goal=isTD?100:pr.line/scale*100,proj=!isTD&&x.mean?x.mean/scale*100:null;
    const col=x.st==='won'?'#19c39a':x.st==='lost'?'#e23b3b':x.st==='pre'?'#ffc531':barCol(x.p);
    return `<div class="pc"><div class="jn">${x.jersey?'#'+esc(x.jersey):esc(pr.player.split(' ').map(w=>w[0]).join('').slice(0,2))}<small>${esc(pr.team)} ${esc(pr.pos)}</small></div>
@@ -827,7 +833,8 @@ function render(){
  const strong=picks.filter(b=>b.tier==='Strong').length;
  $('#title').textContent=picks.length?`${picks.length} plays clear the bar${strong?`, ${strong} rated ★★★`:''} — ${openG.length} games scanned`:`${openG.length} games scanned — no edges worth betting right now`;
  $('#rail').innerHTML=picks.length?picks.slice(0,10).map(ticket).join(''):'<p class="gm">Nothing clears the bar. Passing is a winning bet too.</p>';
- PARL=buildParlays();$('#lvchips').innerHTML=[{k:'all',n:'All',s:''},...LV].map(l=>`<button class="chip ${labLv===l.k?'on':''}" data-lv="${l.k}">${l.n}${l.s?' '+l.s:''} <small>${l.k==='all'?PARL.length:PARL.filter(x=>x.lv===l.k).length}</small></button>`).join('');renderLaunch();renderTrack();renderCard();render65();renderProps();
+ {const si=scopeIds();PARL=buildParlays(si.size?si:OPENIDS);$('#labsc').textContent=scopeSel==='tonight'&&si.size?'· tonight':'· all week'}
+ PARL;$('#lvchips').innerHTML=[{k:'all',n:'All',s:''},...LV].map(l=>`<button class="chip ${labLv===l.k?'on':''}" data-lv="${l.k}">${l.n}${l.s?' '+l.s:''} <small>${l.k==='all'?PARL.length:PARL.filter(x=>x.lv===l.k).length}</small></button>`).join('');renderLaunch();renderTrack();renderCard();render65();renderProps();
  {const seen=new Set(),ml=Object.values(BETS).filter(b=>b.type==='ML'&&OPENIDS.has(b.gid)&&KSER[b.lg]&&b.edge>0).sort((a,b)=>b.edge-a.edge).filter(b=>!seen.has(b.gid)&&seen.add(b.gid)).slice(0,6);
   $('#kqg').innerHTML=ml.length?ml.map(b=>`<div class="kqc"><b>${esc(b.side)} to win</b><span>${esc(b.game)} · ${when(b.t)}</span><span>Model ${pct(b.p)} · ${TL[b.tier]}</span><button class="btn" data-kal="${esc(b.k)}">Buy on Kalshi</button></div>`).join(''):'<p>No moneyline edges right now.</p>'}$('#lab').innerHTML=PARL.length?LV.filter(l=>labLv==='all'||labLv===l.k).map(l=>{const cards=PARL.map((x,i)=>x.lv===l.k?parlayCard(x,i):'').join('');return cards?`<h3 class="lvh">${l.n} <span>${l.s} · ${l.d}</span></h3>${cards}`:''}).join(''):'<p class="gm">Not enough edges right now to build a parlay worth betting. Check back after the next refresh.</p>';
  const lgs=['all',...new Set(G.map(g=>g.lg))];
@@ -908,21 +915,23 @@ async function enrich(g){
  }catch(e){}}
 }
 const ROSTER={};
-async function loadRosters(games){const seen=new Set();await Promise.allSettled(games.filter(g=>g.lg==='nfl'||g.lg==='nba').flatMap(g=>[g.a,g.h].map(ab=>[g.lg,ab])).filter(([lg,ab])=>{const k=lg+ab;if(!ab||seen.has(k))return false;seen.add(k);return PROPS.some(p=>p.team===ab)}).map(async([lg,ab])=>{
+async function loadRosters(games){const seen=new Set();await Promise.allSettled(games.filter(g=>g.lg==='nfl'||g.lg==='nba').flatMap(g=>[g.a,g.h].map(ab=>[g.lg,ab])).filter(([lg,ab])=>{const k=lg+ab;if(!ab||seen.has(k))return false;seen.add(k);return PROPS.some(p=>p.team===nAb(ab))}).map(async([lg,ab])=>{
  const r=await j(`${ESPN}${LG[lg]}/teams/${ab.toLowerCase()}/roster`);
  (r.athletes||[]).flatMap(x=>x.items?x.items:[x]).forEach(a=>{const n=String(a.displayName||a.fullName||'').toLowerCase();if(n&&a.jersey)ROSTER[n]=String(a.jersey)})}))}
 async function pool(arr,n,fn){let i=0;await Promise.all(Array.from({length:n},async()=>{while(i<arr.length)await fn(arr[i++])}))}
 async function loadLive(){
  const now=new Date(),tm=new Date(now.getTime()+864e5),yd=new Date(now.getTime()-864e5),out=[],played={};
  await Promise.allSettled(Object.entries(LG).map(async([lg,path])=>{
-  const q=lg==='nfl'||lg==='ncaaf'?'':`?dates=${ymd(now)}-${ymd(tm)}`;
-  const d=await j(ESPN+path+'/scoreboard'+q);(d.events||[]).forEach(ev=>{const g=parseEv(ev,lg);if(g)out.push(g)});
+  const grp=lg==='ncaab'?'&groups=50&limit=400':lg==='ncaaf'?'&groups=80&limit=300':'';
+  const days=lg==='nfl'?[null]:Array.from({length:lg==='ncaaf'?4:2},(_,i)=>ymd(new Date(now.getTime()+i*864e5)));
+  const seenE=new Set();
+  await Promise.allSettled(days.map(async dd=>{const d=await j(ESPN+path+'/scoreboard'+(dd?`?dates=${dd}${grp}`:''));(d.events||[]).forEach(ev=>{if(seenE.has(ev.id))return;seenE.add(ev.id);const g=parseEv(ev,lg);if(g)out.push(g)})}));
   if(lg==='nba'||lg==='nhl'){try{const y=await j(ESPN+path+'/scoreboard?dates='+ymd(yd));played[lg]=new Set((y.events||[]).flatMap(e=>e.competitions?.[0]?.competitors?.map(c=>c.team?.abbreviation)||[]))}catch(e){}}
  }));
  if(!out.length)throw new Error('no live data');
  out.forEach(g=>{const s=played[g.lg];if(s&&new Date(g.t).toDateString()===now.toDateString()){g.rest={};if(s.has(g.h))g.rest.h='b2b';if(s.has(g.a))g.rest.a='b2b'}});
  await loadRosters(out);
- await pool(out.filter(g=>g.state!=='post'||LOG.some(x=>x.gid===g.id&&!x.res)).slice(0,90),6,enrich);
+ await pool(out.filter(g=>g.state!=='post'||LOG.some(x=>x.gid===g.id&&!x.res)).sort((a,b)=>new Date(a.t)-new Date(b.t)).slice(0,120),8,enrich);
  return out;
 }
 async function goLive(){
@@ -942,7 +951,7 @@ document.addEventListener('click',e=>{
  else if(t.dataset.parlay){slip=new Set(PARL[+t.dataset.parlay].legs.map(b=>b.k));render();$('#slip').classList.add('open');$('#slipbar').setAttribute('aria-expanded','true')}
  else if(t.dataset.launch){slip=new Set(LT[+t.dataset.launch].legs.map(b=>b.k));render();$('#slip').classList.add('open');$('#slipbar').setAttribute('aria-expanded','true')}
  else if(t.dataset.plan){planSel=t.dataset.plan;store.set('eb-plan',planSel);renderLaunch()}
- else if(t.dataset.scope){scopeSel=t.dataset.scope;store.set('eb-scope',scopeSel);renderLaunch()}
+ else if(t.dataset.scope){scopeSel=t.dataset.scope;store.set('eb-scope',scopeSel);render()}
  else if(t.dataset.kal)openKal(t.dataset.kal);
  else if(t.dataset.kclose){$('#km').classList.remove('on')}
  else if(t.id==='kgo')kalGo();
