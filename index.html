@@ -307,13 +307,17 @@ h1,h2{font-weight:800;font-style:italic}
 .seg.scope{grid-template-columns:repeat(2,minmax(0,1fr));max-width:380px;margin:12px 0 18px}
 .why1{margin-top:6px;font-size:13.5px;line-height:1.35;color:#c4c9ea;background:rgba(255,255,255,.04);border-left:3px solid #a78bfa;padding:6px 9px;border-radius:6px}.why1 b{color:#fbbf24}
 .tgrp{list-style:none;margin:14px 0 0;padding:6px 10px;border-radius:8px;background:rgba(251,191,36,.14);color:#fbbf24;font:700 15px/1.2 Barlow,sans-serif;letter-spacing:.02em}
+.tsum{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0 2px;font-weight:700;font-size:15px}.tsum .tin{background:#fbbf24;color:#2b1700;padding:3px 10px;border-radius:999px}
+.tnext{font-size:13.5px;color:#c4c9ea;margin-bottom:6px}
+.tdet summary{cursor:pointer;font-weight:700;padding:8px 0;color:#a78bfa;list-style:none}.tdet summary::before{content:'▸ '}.tdet[open] summary::before{content:'▾ '}
+.tc.flash{animation:tflash 1.2s ease 3}@keyframes tflash{50%{box-shadow:0 0 0 3px #fbbf24,0 0 28px rgba(251,191,36,.6)}}@media(prefers-reduced-motion:reduce){.tc.flash{animation:none;outline:3px solid #fbbf24}}
 </style></head><body>
 <div class="strip"><div class="wrap">
  <div class="logo"><svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="lgP" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff1c1"/><stop offset=".35" stop-color="#fbbf24"/><stop offset=".7" stop-color="#ea580c"/><stop offset="1" stop-color="#431407"/></radialGradient><linearGradient id="lgR" x1="0" x2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient><radialGradient id="lgG"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><path d="M4 30 A21 8 -18 0 1 44 18" fill="none" stroke="url(#lgR)" stroke-width="2.2" opacity=".55"/><circle cx="24" cy="24" r="13" fill="url(#lgP)"/><path d="M44 18 A21 8 -18 0 1 4 30" fill="none" stroke="url(#lgR)" stroke-width="2.6"/><circle cx="41.5" cy="24.2" r="4" fill="url(#lgG)"/><circle cx="41.5" cy="24.2" r="1.4" fill="#fff"/></svg><span class="wm"><i>WIN</i><b>STREAK</b><small>Smarter bets. Every game.</small></span></div>
  <div class="stat"><span><span class="dot" id="dot"></span><span id="mode">Loading…</span></span><button class="btn" id="refresh">Refresh</button></div>
 </div></div>
 
-<section class="wrap trk" id="trks" hidden><h2><i aria-hidden="true"></i>Live tracker</h2><p id="trkn"></p><div class="trkg" id="trk"></div></section>
+<section class="wrap trk" id="trks" hidden><h2><i aria-hidden="true"></i>Live tracker <button class="btn" id="alerts" style="min-height:36px;font-size:14px;margin-left:auto">🔔 Turn on alerts</button></h2><p id="trkn"></p><div class="trkg" id="trk"></div></section>
 <section class="launch" aria-labelledby="ltitle"><svg class="orbits" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.07)"><ellipse cx="980" cy="120" rx="520" ry="150"/><ellipse cx="980" cy="120" rx="360" ry="104"/><ellipse cx="980" cy="120" rx="210" ry="62"/></g><circle cx="980" cy="120" r="26" fill="#fbbf24" opacity=".22"/><circle cx="980" cy="120" r="12" fill="#ffe7a3" opacity=".55"/><circle cx="770" cy="132" r="5" fill="#60a5fa" opacity=".7"/><circle cx="1288" cy="60" r="7" fill="#f472b6" opacity=".6"/><circle cx="525" cy="190" r="4" fill="#a78bfa" opacity=".6"/></svg><div class="wrap">
  <div class="lhd"><svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><defs><radialGradient id="hsS" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#fff7d6"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#b45309"/></radialGradient></defs><ellipse cx="29" cy="29" rx="27" ry="11" fill="none" stroke="rgba(255,255,255,.22)"/><ellipse cx="29" cy="29" rx="18" ry="7" fill="none" stroke="rgba(255,255,255,.3)"/><circle cx="29" cy="29" r="7.5" fill="url(#hsS)"/><circle cx="29" cy="29" r="12" fill="#fbbf24" opacity=".12"/><circle cx="47" cy="25" r="3" fill="#60a5fa"/><circle cx="6" cy="31" r="2.4" fill="#f472b6"/></svg>
  <div><h2 id="ltitle">Today's launch card</h2><p class="lsub" id="lsub">Four $10 tickets, built fresh from today's board.</p></div></div>
@@ -781,6 +785,9 @@ function legLive(b,g){
  return{st,p,txt,clk,score:`${g.a} ${g.asc} – ${g.h} ${g.hsc}`};
 }
 const barCol=p=>p>=.6?'#19c39a':p>=.35?'#ffc531':'#e23b3b';
+const TRK_ST=store.get('eb-trkst',{}),OPENT=new Set();
+function notify(m){toast(m);try{if(window.Notification&&Notification.permission==='granted')new Notification('WinStreak',{body:m})}catch(e){}}
+document.addEventListener('toggle',e=>{const d=e.target;if(d.classList?.contains('tdet')){d.open?OPENT.add(d.dataset.tn):OPENT.delete(d.dataset.tn)}},true);
 function renderTrack(){
  const T=tracked(),G=games();let live=0;
  const cards=T.map((t,i)=>{const legs=t.legs.map(k=>BETS[k]).filter(Boolean).sort(byT);if(!legs.length)return'';
@@ -788,14 +795,21 @@ function renderTrack(){
   if(L.some(x=>x.st!=='pre'))live++;
   const D=legs.reduce((m,b)=>m*dec(b.odds),1),P=L.reduce((m,x)=>m*x.p,1),dead=L.some(x=>x.st==='lost'),cash=L.every(x=>x.st==='won');
   const head=dead?`Busted · ${esc(L.find(x=>x.st==='lost').b.label)} lost`:cash?'Cashed!':`${L.filter(x=>x.st==='up'||x.st==='won').length} of ${L.length} legs on track`;
-  return `<div class="tc ${dead?'dead':''} ${cash?'cash':''}"><div class="tch"><h3>${esc(t.n)}</h3><span>$${t.st||10} → ${money((t.st||10)*D)}</span></div>
+  const won=L.filter(x=>x.st==='won'||x.st==='push').length,lost=L.filter(x=>x.st==='lost').length,inN=won+lost,liveN=L.filter(x=>x.st==='up'||x.st==='down').length,pre=L.filter(x=>x.st==='pre');
+  const tf=d=>new Date(d).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}),grp={};pre.forEach(x=>{const k=tf(x.b.t);grp[k]=(grp[k]||0)+1});
+  const wait=Object.entries(grp).map(([k,v])=>`${v} at ${k}`).join(', ');
+  const next=cash||dead?'':[liveN?`${liveN} live now`:'',pre.length?`Waiting on ${wait}`:''].filter(Boolean).join(' · ');
+  // alerts: flash + toast when a leg settles
+  let fresh=0;L.forEach(x=>{const key=t.n+'|'+x.b.k,was=TRK_ST[key];if((x.st==='won'||x.st==='lost')&&was&&was!==x.st&&was!=='won'&&was!=='lost'){fresh=1;notify(`${x.st==='won'?'✅':'❌'} ${x.b.label} ${x.st==='won'?'won':'lost'} · ${t.n}: ${inN} of ${L.length} in`)}TRK_ST[key]=x.st});
+  const sum=`<div class="tsum"><span class="tin">${inN} of ${L.length} in</span><span>✅ ${won}</span><span>❌ ${lost}</span><span>⏳ ${L.length-inN}</span></div>${next?`<div class="tnext">${esc(next)}</div>`:''}`;
+  return `<div class="tc ${dead?'dead':''} ${cash?'cash':''} ${fresh?'flash':''}"><div class="tch"><h3>${esc(t.n)}</h3><span>$${t.st||10} → ${money((t.st||10)*D)}</span></div>${sum}
   <div class="big2"><b style="color:${dead?'var(--neg)':barCol(P)}">${dead?'0%':pct(P)}</b><span>${head}</span></div>
   <div class="bar" role="img" aria-label="Chance to cash ${dead?0:Math.round(P*100)} percent"><i style="width:${dead?0:Math.max(2,P*100)}%;background:${dead?'#e23b3b':barCol(P)}"></i></div>
-  <ul class="tl">${L.map(x=>`<li><div class="r1"><span>${esc(x.b.label)}</span><span class="pill p-${x.st}">${{pre:'Not started',up:'On track',down:'Behind',won:'Won',lost:'Lost',push:'Push'}[x.st]}</span></div>
+  <details class="tdet" data-tn="${esc(t.n)}" ${OPENT.has(t.n)?'open':''}><summary>See all ${L.length} legs</summary><ul class="tl">${L.map(x=>`<li><div class="r1"><span>${esc(x.b.label)}</span><span class="pill p-${x.st}">${{pre:'Not started',up:'On track',down:'Behind',won:'Won',lost:'Lost',push:'Push'}[x.st]}</span></div>
    <div class="r2"><span>${esc(x.txt)}</span><span>${esc(x.clk)}</span></div>${x.st!=='pre'?`<div class="r2"><span>${esc(x.score||'')}</span><span>${pct(x.p)} to hit</span></div>`:''}
-   <div class="bar s"><i style="width:${Math.max(2,x.p*100)}%;background:${x.st==='lost'?'#e23b3b':x.st==='won'?'#19c39a':barCol(x.p)}"></i></div></li>`).join('')}</ul>
+   <div class="bar s"><i style="width:${Math.max(2,x.p*100)}%;background:${x.st==='lost'?'#e23b3b':x.st==='won'?'#19c39a':barCol(x.p)}"></i></div></li>`).join('')}</ul></details>
   <button class="btn" data-untrack="${i}" style="min-height:40px">Stop tracking</button></div>`}).join('');
- $('#trks').hidden=!cards;$('#trk').innerHTML=cards;
+ store.set('eb-trkst',TRK_ST);$('#trks').hidden=!cards;$('#trk').innerHTML=cards;
  $('#trkn').textContent=LIVE?`Updates automatically every 2 minutes. ${live} ticket${live===1?'':'s'} in play.`:`Scores as of ${SCORES_AT}. Live updates every 2 minutes once WinStreak is on your own site.`;
 }
 function logAndGrade(G){
@@ -982,6 +996,7 @@ document.addEventListener('click',e=>{
  else if(t.id==='ticket'){curTk='My ticket';showTicket()}
  else if(t.dataset.tmode){tmode=t.dataset.tmode;store.set('eb-tmode',tmode);showTicket()}
  else if(t.id==='trackit'){const T=tracked();T.unshift({n:curTk,legs:[...slip],st:store.get('eb-stake',10)});store.set('eb-track',T);render();$('#km').classList.remove('on');toast('Tracking it. See Live tracker at the top.');scrollTo({top:0,behavior:'smooth'})}
+ else if(t.id==='alerts'){try{if(!window.Notification){toast('This browser can\'t do pop-up alerts. You\'ll still see flashes and banners here.')}else Notification.requestPermission().then(r=>toast(r==='granted'?'Alerts on. You\'ll get a pop-up when a leg wins or loses.':'Alerts blocked. Flashes and banners still show on this page.'))}catch(e){}}
  else if(t.dataset.untrack){const T=tracked();T.splice(+t.dataset.untrack,1);store.set('eb-track',T);render()}
  else if(t.dataset.tk){curTk=PARL[+t.dataset.tk].n;slip=new Set(PARL[+t.dataset.tk].legs.map(b=>b.k));render();showTicket()}
  else if(t.dataset.ltk){curTk=LT[+t.dataset.ltk].n;slip=new Set(LT[+t.dataset.ltk].legs.map(b=>b.k));render();showTicket()}
