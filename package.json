@@ -1,0 +1,6 @@
+{
+  "name": "winstreak",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" }
+}
