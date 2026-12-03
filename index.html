@@ -1054,7 +1054,7 @@ document.addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(e
 const b64u={to:u=>{let s='';u.forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},from:t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))};
 async function zip(str,inv){const data=inv?str:new TextEncoder().encode(str);if(!window.CompressionStream)return inv?new TextDecoder().decode(data):data;
  const cs=inv?new DecompressionStream('deflate-raw'):new CompressionStream('deflate-raw');const out=new Response(new Blob([data]).stream().pipeThrough(cs));const buf=new Uint8Array(await out.arrayBuffer());return inv?new TextDecoder().decode(buf):buf}
-const slim=b=>{const o={};['k','gid','t','lg','type','side','line','odds','p','game','label','tier','edge'].forEach(f=>{if(b[f]!=null)o[f]=b[f]});if(b.prop){const{player,team,jersey,stat,line,side,odds,note,id}=b.prop;o.prop={player,team,jersey,stat,line,side,odds,note,id}}return o};
+const slim=b=>{const o={};['k','gid','t','lg','type','side','line','odds','label'].forEach(f=>{if(b[f]!=null)o[f]=b[f]});o.p=Math.round((b.p||.5)*1000)/1000;if(b.prop){const{player,jersey,stat,line,side,odds}=b.prop;o.prop={player,jersey,stat,line,side,odds,note:''}}return o};
 async function syncLink(){const T=tracked().map(t=>({n:t.n,st:t.st,legs:t.legs,snap:Object.fromEntries(t.legs.map(k=>[k,BETS[k]||t.snap?.[k]]).filter(x=>x[1]).map(([k,b])=>[k,slim(b)]))}));
  const z=window.CompressionStream?'z':'p';return `${location.origin}${location.pathname}#sync=${z}${b64u.to(await zip(JSON.stringify(T)))}`}
 async function importSync(){const m=location.hash.match(/^#sync=([zp])(.+)$/);if(!m)return;
@@ -1068,8 +1068,8 @@ async function showSync(){const T=tracked();if(!T.length){toast('Track a ticket 
  <div class="acts" style="display:grid;gap:10px"><button class="btn red" id="shlink" style="min-height:50px">Share or copy link</button><button class="btn" id="kclose">Close</button></div>
  <p class="gm" style="font-size:13px;margin:0">Track something new later? Send it again. Tickets already on your phone won't be doubled.</p>`;$('#km').classList.add('on');
  $('#shlink').onclick=async()=>{try{if(navigator.share){await navigator.share({title:'My WinStreak tickets',url});return}}catch(e){if(e.name==='AbortError')return}navigator.clipboard?.writeText(url).then(()=>toast('Link copied. Text it to yourself.'),()=>prompt('Copy this link:',url))};
- const draw=()=>{try{new QRCode($('#qr'),{text:url,width:240,height:240,correctLevel:QRCode.CorrectLevel.L})}catch(e){$('#qr').outerHTML='<p class="gm">QR code too big for this many tickets. Use the share button instead.</p>'}};
- if(window.QRCode)draw();else{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=draw;sc.onerror=()=>{$('#qr').outerHTML='<p class="gm">Use the share button to send the link.</p>'};document.head.appendChild(sc)}}
+ const draw=()=>{try{const q=qrcode(0,'L');q.addData(url,'Byte');q.make();$('#qr').innerHTML=q.createSvgTag({cellSize:3,margin:2,scalable:true});const sv=$('#qr svg');sv.style.width='min(80vw,400px)';sv.style.height='auto'}catch(e){$('#qr').outerHTML='<p class="gm">Too many tickets for one QR code. Use the share button and text or email yourself the link.</p>'}};
+ if(window.qrcode)draw();else{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';sc.onload=draw;sc.onerror=()=>{$('#qr').outerHTML='<p class="gm">Use the share button to send the link.</p>'};document.head.appendChild(sc)}}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.id==='sendph')showSync();else if(t.id==='kclose')$('#km').classList.remove('on')});
 addEventListener('hashchange',importSync);
 
