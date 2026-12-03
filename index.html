@@ -93,8 +93,8 @@ button{cursor:pointer}
 .kal{background:#0e7c66!important;border-color:#0e7c66!important;color:#fff!important}
 .kalrow{padding:0 14px 12px}.kalrow .btn{width:100%}
 #km{position:fixed;inset:0;z-index:40;background:#0009;display:none;align-items:flex-end;justify-content:center}
-#km.on{display:flex}
-#km .box{background:var(--card);width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px 24px;display:grid;gap:12px}
+#km.on{display:flex}html.kmo,html.kmo body{overflow:hidden}
+#km .box{background:var(--card);width:min(560px,100%);max-height:92vh;max-height:calc(100dvh - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(28px + env(safe-area-inset-bottom)) !important;border-radius:18px 18px 0 0;padding:18px 18px 24px;display:grid;gap:12px}
 @media(min-width:700px){#km{align-items:center}#km .box{border-radius:18px}}
 #km h2{font-size:30px}#km .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #km .kv div{background:var(--soft);border-radius:10px;padding:10px}#km .kv b{display:block;font:700 26px/1 "Barlow Condensed",sans-serif}#km .kv span{font-size:12px;color:var(--mute)}
@@ -524,7 +524,7 @@ function analyze(g){
  if(g.open!=null&&g.tot!=null&&Math.abs(g.tot-g.open)>=1.5){const d=g.tot-g.open;F.push({k:'Line move',t:`Total ${d<0?'dropped':'rose'} ${Math.abs(d)} from the ${g.open} open — the market already moved ${d<0?'Under':'Over'}. Some of the edge may be gone.`,p:0,i:1})}
  (g.notes||[]).forEach(n=>F.push({k:'Market',t:n,p:0,i:1}));
  const proj=base+adj, pTot=g.tot!=null?g.tot+tadj:null, pH=Phi(proj/sd), B=[];
- if(g.hs!=null){const ph=Phi((proj+g.hs)/sd),h=ph>=.5;B.push({type:'Spread',side:h?g.h:g.a,line:h?g.hs:-g.hs,odds:-110,p:h?ph:1-ph})}
+ if(g.hs!=null&&!runLine){const ph=Phi((proj+g.hs)/sd),h=ph>=.5;B.push({type:'Spread',side:h?g.h:g.a,line:h?g.hs:-g.hs,odds:-110,p:h?ph:1-ph})}
  if(pTot!=null){const po=Phi((pTot-g.tot)/tsd),o=po>=.5;B.push({type:'Total',side:o?'Over':'Under',line:g.tot,odds:-110,p:o?po:1-po})}
  if(g.mlh!=null&&g.mla!=null){const eh=pH*dec(g.mlh)-1,ea=(1-pH)*dec(g.mla)-1,h=eh>=ea;B.push({type:'ML',side:h?g.h:g.a,odds:h?g.mlh:g.mla,p:h?pH:1-pH})}
  const nv=(g.mlh!=null&&g.mla!=null)?imp(g.mlh)/(imp(g.mlh)+imp(g.mla)):null;
@@ -738,7 +738,7 @@ function toWin(b){
  if(b.type==='ML')return `${nm(b.side)} just has to win the game. Margin doesn't matter. (${fA(b.odds)}: ${pay(b.odds)}.)`;
  if(b.type==='Spread'){const N=Math.abs(b.line),t=nm(b.side);
   if(b.line<0)return `${t} must win by ${hi(N)} or more ${u}.${push(N)?` Win by exactly ${N} = tie, money back.`:''}`;
-  if(b.line>0)return `${t} can lose by up to ${push(N)?N-1:lo(N)} ${u}, or win outright, and you still cash.${push(N)?` Lose by exactly ${N} = tie, money back.`:''}`;
+  if(b.line>0)return `${t} can lose by up to ${push(N)?N-1:lo(N)} ${(push(N)?N-1:lo(N))===1?u.replace(/s$/,''):u}, or win outright, and you still cash.${push(N)?` Lose by exactly ${N} = tie, money back.`:''}`;
   return `${t} must win the game. A tie gets your money back.`}
  if(b.type==='Total'){const L=b.line;return b.side==='Over'?`Both teams together must score ${hi(L)} or more ${u}${g.lg==='nfl'||g.lg==='ncaaf'?' (overtime counts)':''}.${push(L)?` Exactly ${L} = money back.`:''}`:`Both teams together must score ${push(L)?L-1:lo(L)} or fewer ${u}${g.lg==='nfl'||g.lg==='ncaaf'?' (overtime counts)':''}.${push(L)?` Exactly ${L} = money back.`:''}`}
  if(b.type==='Prop'){const pr=b.prop,S=STAT[pr.stat];if(pr.stat==='anyTD')return `${pr.player} has to score a touchdown at any point in the game.`;
@@ -778,7 +778,7 @@ function showTicket(){
   :`In the betslip choose <b>Parlay</b>${legs.length>1?'':' or Straight'}, type $${stake}, then tap Place Bet. Odds may have moved a little since these picks were made, and that's normal.`;
  $('#kbox').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>My ticket</h2><span class="lg">${legs.length>1?(K?legs.length+'-LEG COMBO':legs.length+'-LEG PARLAY'):'STRAIGHT BET'}</span></div>
  <div class="seg" style="margin:0;max-width:none;grid-template-columns:1fr 1fr"><button data-tmode="dk" class="${K?'':'on'}" style="color:inherit;border-color:var(--line)">DraftKings<small>Sportsbook</small></button><button data-tmode="kal" class="${K?'on':''}" style="color:inherit;border-color:var(--line)">Kalshi<small>Prediction market</small></button></div>
- <p class="gm" style="margin:0">Screenshot this, open ${K?'the Kalshi app and search each game':'your sportsbook app'}, and tap each one.</p>
+ <p class="gm" style="margin:0">Screenshot this, open ${K?'the Kalshi app and search each game':'your sportsbook app'}, and tap each one.${legs.length>2?` <b>Scroll down to see all ${legs.length} legs ↓</b>`:''}</p>
  <ol style="list-style:none;margin:0;padding:0">${legs.map(row).join('')}</ol>
  <div class="kv"><div><b>${amer(D)}</b><span>Odds</span></div><div><b>$${stake}</b><span>Stake</span></div><div><b>${money(stake*D)}</b><span>${K?'About pays':'Pays'}</span></div></div>
  <p class="gm" style="margin:0;font-size:13px">${foot}</p>
@@ -1046,6 +1046,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='kc'||e.target.id==='kp')kalCost()});
 $('#km').addEventListener('click',e=>{if(e.target.id==='km')$('#km').classList.remove('on')});
+new MutationObserver(()=>{document.documentElement.classList.toggle('kmo',$('#km').classList.contains('on'));if($('#km').classList.contains('on'))$('#km .box')&&($('#km .box').scrollTop=0)}).observe($('#km'),{attributes:true,attributeFilter:['class']});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#km').classList.remove('on')});
 $('#q').addEventListener('input',e=>{fQ=e.target.value.trim().toLowerCase();render()});
 document.addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(e.key==='ArrowRight')$('#rail').scrollBy({left:300,behavior:'smooth'});if(e.key==='ArrowLeft')$('#rail').scrollBy({left:-300,behavior:'smooth'})});
