@@ -450,10 +450,10 @@ const STAT={passYds:{l:'passing yards',u:'yds',sd:.28},rushYds:{l:'rushing yards
 const PROPS=[
  {id:'p1',vs:["Rams defense: allowed 247.5+ passing yards in only 3 games this season", "Last week the Rams held Jordan Love to 198 passing yards", "Mahomes averages 260+ yards but has cleared 247.5 in just 5 of 11 games", "Rams hold opponents to 29.7% on third down, which shortens drives", "Scheme: with Kenneth Walker III back, KC can lean on the run and cut pass volume"],lg:'nfl',a:'KC',h:'LAR',player:'Patrick Mahomes',team:'KC',jersey:'15',pos:'QB',stat:'passYds',line:247.5,side:'Under',odds:-112,adj:-.04,note:'Cleared 247.5 in 5 of 11 games; the Rams have allowed 247.5+ only three times.'},
  {id:'p2',vs:["A 9.5-yard line is low for a QB who extends plays", "Rams' tight coverage on third down forces scrambles"],lg:'nfl',a:'KC',h:'LAR',player:'Patrick Mahomes',team:'KC',jersey:'15',pos:'QB',stat:'rushYds',line:9.5,side:'Over',odds:-114,adj:.1,note:'Low line for a QB who scrambles when coverage holds.'},
- {id:'p3',vs:["KC averages 128.7 rushing yards per game", "Walker leads KC with 872 rushing yards", "First game back from a groin injury: watch his snap count early"],lg:'nfl',a:'KC',h:'LAR',player:'Kenneth Walker III',team:'KC',pos:'RB',stat:'rushYds',line:61.5,side:'Over',odds:-108,adj:.05,note:'Back from a groin injury with no designation; KC may lean on the run.'},
+ {id:'p3',vs:["KC averages 128.7 rushing yards per game", "Walker leads KC with 872 rushing yards", "First game back from a groin injury: watch his snap count early"],lg:'nfl',a:'KC',h:'LAR',player:'Kenneth Walker III',team:'KC',jersey:'9',pos:'RB',stat:'rushYds',line:61.5,side:'Over',odds:-108,adj:.05,note:'Back from a groin injury with no designation; KC may lean on the run.'},
  {id:'p4',vs:["Kelce leads KC pass-catchers with 657 receiving yards", "The Rams' offense throws for 252 yards a game, so KC may need to keep pace"],lg:'nfl',a:'KC',h:'LAR',player:'Travis Kelce',team:'KC',jersey:'87',pos:'TE',stat:'recYds',line:47.5,side:'Over',odds:-110,adj:.03,note:'Leads KC pass-catchers in yards this season.'},
- {id:'p5',vs:["9 targets and 150 yards over the last two games", "Led the Rams in targets and ran a route on 71% of Stafford's dropbacks vs Green Bay", "Tough draw: KC cornerback Trent McDuffie is allowing a 24.8 passer rating"],lg:'nfl',a:'KC',h:'LAR',player:'Konata Mumpfield',team:'LAR',pos:'WR',stat:'recYds',line:44.5,side:'Over',odds:-113,adj:.04,note:'Rams WR1 with Davante Adams and Puka Nacua sidelined, but faces a top corner.'},
- {id:'p6',vs:["Has gone over his carries line in 12 of his last 18 games", "731 rushing yards this season", "The Rams run for 142.8 yards per game, so Corum gets volume"],lg:'nfl',a:'KC',h:'LAR',player:'Blake Corum',team:'LAR',pos:'RB',stat:'rushAtt',line:16.5,side:'Over',odds:-122,adj:.05,note:'Has gone over his carries line in 12 of his last 18 games.'},
+ {id:'p5',vs:["9 targets and 150 yards over the last two games", "Led the Rams in targets and ran a route on 71% of Stafford's dropbacks vs Green Bay", "Volume role: Rams WR1 while Adams and Nacua are out"],lg:'nfl',a:'KC',h:'LAR',player:'Konata Mumpfield',team:'LAR',jersey:'4',pos:'WR',stat:'recYds',line:44.5,side:'Over',odds:-113,adj:.07,note:'Rams WR1 with Davante Adams and Puka Nacua sidelined.'},
+ {id:'p6',vs:["Has gone over his carries line in 12 of his last 18 games", "731 rushing yards this season", "The Rams run for 142.8 yards per game, so Corum gets volume"],lg:'nfl',a:'KC',h:'LAR',player:'Blake Corum',team:'LAR',jersey:'24',pos:'RB',stat:'rushAtt',line:16.5,side:'Over',odds:-122,adj:.05,note:'Has gone over his carries line in 12 of his last 18 games.'},
  {id:'p7',vs:["Trend against: Worthy has gone under his receptions line in 11 of his last 15"],lg:'nfl',a:'KC',h:'LAR',player:'Xavier Worthy',team:'KC',jersey:'1',pos:'WR',stat:'anyTD',line:.5,side:'Over',odds:475,adj:0,note:'Long-shot touchdown swing leg.'},
  {id:'p8',vs:["With Adams and Nacua out, Higbee is a top red-zone option"],lg:'nfl',a:'KC',h:'LAR',player:'Tyler Higbee',team:'LAR',jersey:'89',pos:'TE',stat:'anyTD',line:.5,side:'Over',odds:390,adj:0,note:'Red-zone target with the Rams\' top receivers out.'}];
 const PROPS_AT='Dec 2';
@@ -467,7 +467,7 @@ function propBets(G){PROPS.forEach(pr=>{const g=G.find(x=>x.lg===pr.lg&&x.a===pr
   b.ev=b.p*dec(b.odds)-1;b.edge=b.p-imp(b.odds);const t=b.edge>=.03?2:b.edge>=.01?1:0;b.tier=['Pass','Lean','Play'][t];
   const bb=dec(b.odds)-1,k=(bb*b.p-(1-b.p))/bb;b.stake=Math.max(0,Math.min(.02,k*.25));BETS[b.k]=b})}
 function propLive(b,g){const pr=b.prop,S=STAT[pr.stat],row=g.box?.[pr.player.toLowerCase()];
- const jersey=row?.jersey||pr.jersey||'';
+ const jersey=pr.jersey||row?.jersey||ROSTER[pr.player.toLowerCase()]||'';
  if(!g.state||g.state==='pre'||!row){const mean=pr.stat==='anyTD'?null:pr.line*(1+pr.adj);return{st:g.state&&g.state!=='pre'?'up':'pre',cur:0,mean,p:b.p,jersey,txt:g.state&&g.state!=='pre'?'Waiting on first stat':`Starts ${when(g.t)}`}}
  const r=remFrac(g),cur=+(row[pr.stat]||0);let p;
  if(pr.stat==='anyTD'){p=cur>=1?1:r>0?1-Math.pow(1-b.p,r):0}
@@ -882,6 +882,10 @@ async function enrich(g){
   if(i>=0)g.wx={tmp:w.hourly.temperature_2m[i],pr:w.hourly.precipitation_probability[i]??0,wind:w.hourly.wind_speed_10m[i],c:'Kickoff forecast'};
  }catch(e){}}
 }
+const ROSTER={};
+async function loadRosters(games){const seen=new Set();await Promise.allSettled(games.filter(g=>g.lg==='nfl'||g.lg==='nba').flatMap(g=>[g.a,g.h].map(ab=>[g.lg,ab])).filter(([lg,ab])=>{const k=lg+ab;if(!ab||seen.has(k))return false;seen.add(k);return PROPS.some(p=>p.team===ab)}).map(async([lg,ab])=>{
+ const r=await j(`${ESPN}${LG[lg]}/teams/${ab.toLowerCase()}/roster`);
+ (r.athletes||[]).flatMap(x=>x.items?x.items:[x]).forEach(a=>{const n=String(a.displayName||a.fullName||'').toLowerCase();if(n&&a.jersey)ROSTER[n]=String(a.jersey)})}))}
 async function pool(arr,n,fn){let i=0;await Promise.all(Array.from({length:n},async()=>{while(i<arr.length)await fn(arr[i++])}))}
 async function loadLive(){
  const now=new Date(),tm=new Date(now.getTime()+864e5),yd=new Date(now.getTime()-864e5),out=[],played={};
@@ -892,6 +896,7 @@ async function loadLive(){
  }));
  if(!out.length)throw new Error('no live data');
  out.forEach(g=>{const s=played[g.lg];if(s&&new Date(g.t).toDateString()===now.toDateString()){g.rest={};if(s.has(g.h))g.rest.h='b2b';if(s.has(g.a))g.rest.a='b2b'}});
+ await loadRosters(out);
  await pool(out.filter(g=>g.state!=='post'||LOG.some(x=>x.gid===g.id&&!x.res)).slice(0,90),6,enrich);
  return out;
 }
