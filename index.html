@@ -1059,6 +1059,7 @@ async function syncLink(){const T=tracked().map(t=>({n:t.n,st:t.st,legs:t.legs,s
  const z=window.CompressionStream?'z':'p';return `${location.origin}${location.pathname}#sync=${z}${b64u.to(await zip(JSON.stringify(T)))}`}
 async function importSync(){const m=location.hash.match(/^#sync=([zp])(.+)$/);if(!m)return;
  try{const raw=b64u.from(m[2]),json=m[1]==='z'?await zip(raw,1):new TextDecoder().decode(raw),inc=JSON.parse(json),T=store.get('eb-track',null)||[];
+  if(!confirm(`This link has ${inc.length} tracked ticket${inc.length>1?'s':''} from another device. Add ${inc.length>1?'them':'it'} to this phone's Live tracker?\n\nTap Cancel if these aren't your bets.`)){history.replaceState(null,'',location.pathname);return}
   let add=0;inc.forEach(t=>{const sig=t.n+'|'+t.legs.join(',');if(!T.some(x=>x.n+'|'+x.legs.join(',')===sig)){T.push(t);add++}});
   store.set('eb-track',T);history.replaceState(null,'',location.pathname);render();toast(add?`Loaded ${add} ticket${add>1?'s':''} onto this device. They're in the Live tracker.`:'Those tickets are already on this device.');scrollTo({top:0,behavior:'smooth'})}
  catch(e){toast('That sync link didn\'t open. Send it again from the other device.')}}
