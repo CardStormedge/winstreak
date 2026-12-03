@@ -302,6 +302,9 @@ h1,h2{font-weight:800;font-style:italic}
 .ltc{overflow:visible}.ltn{padding-right:62px;min-height:0!important}
 .orbits{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .wm b{background:linear-gradient(90deg,#fbbf24,#f472b6 55%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.tonite{margin:14px 0 4px;padding:12px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(251,191,36,.18),rgba(244,114,182,.14));border:1px solid rgba(251,191,36,.45);color:#fff;font-weight:600;font-size:16px;max-width:820px}
+.tonite b{color:#fbbf24}.tonite:empty{display:none}
+.seg.scope{grid-template-columns:repeat(2,minmax(0,1fr));max-width:380px;margin:12px 0 18px}
 </style></head><body>
 <div class="strip"><div class="wrap">
  <div class="logo"><svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="lgP" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff1c1"/><stop offset=".35" stop-color="#fbbf24"/><stop offset=".7" stop-color="#ea580c"/><stop offset="1" stop-color="#431407"/></radialGradient><linearGradient id="lgR" x1="0" x2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient><radialGradient id="lgG"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><path d="M4 30 A21 8 -18 0 1 44 18" fill="none" stroke="url(#lgR)" stroke-width="2.2" opacity=".55"/><circle cx="24" cy="24" r="13" fill="url(#lgP)"/><path d="M44 18 A21 8 -18 0 1 4 30" fill="none" stroke="url(#lgR)" stroke-width="2.6"/><circle cx="41.5" cy="24.2" r="4" fill="url(#lgG)"/><circle cx="41.5" cy="24.2" r="1.4" fill="#fff"/></svg><span class="wm"><i>WIN</i><b>STREAK</b><small>Smarter bets. Every game.</small></span></div>
@@ -312,11 +315,14 @@ h1,h2{font-weight:800;font-style:italic}
 <section class="launch" aria-labelledby="ltitle"><svg class="orbits" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.07)"><ellipse cx="980" cy="120" rx="520" ry="150"/><ellipse cx="980" cy="120" rx="360" ry="104"/><ellipse cx="980" cy="120" rx="210" ry="62"/></g><circle cx="980" cy="120" r="26" fill="#fbbf24" opacity=".22"/><circle cx="980" cy="120" r="12" fill="#ffe7a3" opacity=".55"/><circle cx="770" cy="132" r="5" fill="#60a5fa" opacity=".7"/><circle cx="1288" cy="60" r="7" fill="#f472b6" opacity=".6"/><circle cx="525" cy="190" r="4" fill="#a78bfa" opacity=".6"/></svg><div class="wrap">
  <div class="lhd"><svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><defs><radialGradient id="hsS" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#fff7d6"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#b45309"/></radialGradient></defs><ellipse cx="29" cy="29" rx="27" ry="11" fill="none" stroke="rgba(255,255,255,.22)"/><ellipse cx="29" cy="29" rx="18" ry="7" fill="none" stroke="rgba(255,255,255,.3)"/><circle cx="29" cy="29" r="7.5" fill="url(#hsS)"/><circle cx="29" cy="29" r="12" fill="#fbbf24" opacity=".12"/><circle cx="47" cy="25" r="3" fill="#60a5fa"/><circle cx="6" cy="31" r="2.4" fill="#f472b6"/></svg>
  <div><h2 id="ltitle">Today's launch card</h2><p class="lsub" id="lsub">Four $10 tickets, built fresh from today's board.</p></div></div>
+ <div class="tonite" id="tonite"></div>
+ <div class="seg scope" role="group" aria-label="Which games"><button data-scope="tonight">Tonight<small>Today's games only</small></button><button data-scope="week">This week<small>Every open game</small></button></div>
  <div class="ltgrid" id="lt"></div>
- <h3 class="lh3">Your game plan</h3>
- <div class="seg" role="group" aria-label="Betting appetite"><button data-plan="light">Light<small>Stargazer · $20</small></button><button data-plan="medium">Medium<small>Rocket · $50</small></button><button data-plan="full">Full send<small>Moonshot · $100</small></button></div>
+ <h3 class="lh3">How much do you want to spend?</h3>
+ <p class="lsub">You don't have to bet all five tickets. Pick a budget and WinStreak splits it for you: a few safer straight bets plus one or two of the tickets above. Only the bets listed below are in the plan.</p>
+ <div class="seg" role="group" aria-label="Budget"><button data-plan="light">Light<small>$20 total</small></button><button data-plan="medium">Medium<small>$50 total</small></button><button data-plan="full">Full send<small>$100 total</small></button></div>
  <div id="plan"></div>
- <p class="lnote">Every ticket uses only legs the model rates at fair value or better, one per game, and picks the combo most likely to reach each payout. The bigger tickets add legs on top of the smaller ones. Big payouts are long shots by design: the "hits about 1 in…" number is the honest chance.</p>
+ <p class="lnote">How tickets are built: every leg is one the model rates at fair value or better, and each ticket uses the combo most likely to reach its payout. Tonight mode can use up to three legs from one game (a side, a total and a player prop), like a same-game parlay. The bigger tickets add legs on top of the smaller ones. Big payouts are long shots by design: the "hits about 1 in…" number is the honest chance.</p>
 </div></section>
 <section class="kq" aria-labelledby="kqt"><div class="wrap"><h2 id="kqt">Kalshi quick buys</h2>
  <p>Today's best "team to win" picks. Tap to check the live Kalshi price against the model and buy in one step.</p>
@@ -330,7 +336,7 @@ h1,h2{font-weight:800;font-style:italic}
  <div class="navb"><button id="prev" aria-label="Previous picks">‹</button><button id="next" aria-label="Next picks">›</button></div></div>
 </section>
 
-<section class="wrap lab"><h2>Parlay Lab</h2>
+<section class="wrap lab"><h2>Parlay Lab <small style="font-size:.5em;opacity:.7">· all week</small></h2>
  <p>Ready-made parlays, rebuilt from the model every time the board updates. One leg per game, no junk legs. Two or three legs is the sweet spot: every leg you add multiplies the payout but cuts your chances.</p>
  <div class="chips" id="lvchips" style="margin-top:14px"></div><div class="labgrid" id="lab"></div></section>
 <div class="ctrl"><div class="wrap">
@@ -455,9 +461,13 @@ const PROPS=[
  {id:'p5',vs:["9 targets and 150 yards over the last two games", "Led the Rams in targets and ran a route on 71% of Stafford's dropbacks vs Green Bay", "Volume role: Rams WR1 while Adams and Nacua are out"],lg:'nfl',a:'KC',h:'LAR',player:'Konata Mumpfield',team:'LAR',jersey:'4',pos:'WR',stat:'recYds',line:44.5,side:'Over',odds:-113,adj:.07,note:'Rams WR1 with Davante Adams and Puka Nacua sidelined.'},
  {id:'p6',vs:["Has gone over his carries line in 12 of his last 18 games", "731 rushing yards this season", "The Rams run for 142.8 yards per game, so Corum gets volume"],lg:'nfl',a:'KC',h:'LAR',player:'Blake Corum',team:'LAR',jersey:'24',pos:'RB',stat:'rushAtt',line:16.5,side:'Over',odds:-122,adj:.05,note:'Has gone over his carries line in 12 of his last 18 games.'},
  {id:'p7',vs:["Trend against: Worthy has gone under his receptions line in 11 of his last 15"],lg:'nfl',a:'KC',h:'LAR',player:'Xavier Worthy',team:'KC',jersey:'1',pos:'WR',stat:'anyTD',line:.5,side:'Over',odds:475,adj:0,note:'Long-shot touchdown swing leg.'},
- {id:'p8',vs:["With Adams and Nacua out, Higbee is a top red-zone option"],lg:'nfl',a:'KC',h:'LAR',player:'Tyler Higbee',team:'LAR',jersey:'89',pos:'TE',stat:'anyTD',line:.5,side:'Over',odds:390,adj:0,note:'Red-zone target with the Rams\' top receivers out.'}];
+ {id:'p8',vs:["With Adams and Nacua out, Higbee is a top red-zone option"],lg:'nfl',a:'KC',h:'LAR',player:'Tyler Higbee',team:'LAR',jersey:'89',pos:'TE',stat:'anyTD',line:.5,side:'Over',odds:390,adj:0,note:'Red-zone target with the Rams\' top receivers out.'},
+ {id:'n1',vs:["Washington ranks 24th in defensive rating and has lost three straight","Averaging about 13 rebounds a game this season","Listed as available after a few games as questionable"],lg:'nba',a:'WAS',h:'MIA',player:'Giannis Antetokounmpo',team:'MIA',pos:'F',stat:'reb',line:12.5,side:'Over',odds:-111,adj:.07,note:'Big matchup edge on the glass against a weak Wizards front line. Blowout risk could cut his minutes.'},
+ {id:'n2',vs:["Has gone over 8.5 assists in each of his last four games","Averages 8.8 assists on 15.3 potential assists","Feeds Giannis and Bam Adebayo at the rim"],lg:'nba',a:'WAS',h:'MIA',player:'Davion Mitchell',team:'MIA',pos:'G',stat:'ast',line:8.5,side:'Over',odds:-112,adj:.07,note:'Has cleared this line in 13 of 20 games this season.'},
+ {id:'n3',vs:["Bulls are 8-2 against the spread at home","Cavs rank 25th in defensive rating and are in a rough stretch","Scoring-first role: books expect 20+ points"],lg:'nba',a:'CLE',h:'CHI',player:'Donovan Mitchell',team:'CLE',jersey:'45',pos:'G',stat:'ast',line:5.5,side:'Under',odds:-139,adj:-.12,note:'Scorer first. Assist unders on a short line are a common value spot.'},
+ {id:'n4',vs:["One projection has him at about 4 assists","Portland is a heavy home favorite"],lg:'nba',a:'UTA',h:'POR',player:'Jusuf Nurkić',team:'UTA',pos:'C',stat:'ast',line:6.5,side:'Under',odds:100,adj:-.1,note:'Line looks high for a center. Even money on the under.'}];
 const PROPS_AT='Dec 2';
-const COACH={'KC@LAR':'Coaching matchup: Andy Reid (KC) vs Sean McVay (LAR). Both offenses roll: Rams 395.2 yards per game, Chiefs 390.8. The Rams just held Green Bay to 198 passing yards.'};
+const COACH={'WAS@MIA':'Miami has won 9 of its last 10. Washington fired coach Brian Keefe late last month.','CLE@CHI':'Bulls are 8-2 against the spread at home. Cavs come in 25th in defensive rating.','KC@LAR':'Coaching matchup: Andy Reid (KC) vs Sean McVay (LAR). Both offenses roll: Rams 395.2 yards per game, Chiefs 390.8. The Rams just held Green Bay to 198 passing yards.'};
 function propBets(G){PROPS.forEach(pr=>{const g=G.find(x=>x.lg===pr.lg&&x.a===pr.a&&x.h===pr.h);if(!g)return;const S=STAT[pr.stat];let p;
   if(pr.stat==='anyTD'){p=Math.min(.95,imp(pr.odds)*.93*(1+pr.adj))}
   else{const mean=pr.line*(1+pr.adj),z=(mean-pr.line)/(S.sd*pr.line);p=pr.side==='Over'?Phi(z):Phi(-z);p=.5+K_SHRINK*(p-.5)}
@@ -592,23 +602,27 @@ function buildParlays(){
   .map(x=>{const D=x.legs.reduce((m,b)=>m*dec(b.odds),1),P=x.legs.reduce((m,b)=>m*b.p,1);return{...x,D,P,ev:P*D-1}});
 }
 const LAUNCH=[{n:'Liftoff',x:40,s:'★'},{n:'Over the Moon',x:100,s:'★★'},{n:'Jackpot',x:215,s:'$20 ticket',st:20},{n:'Shooting Star',x:500,s:'★★★'},{n:'Moonshot',x:1000,s:'☾'}];
-let LT=[],planSel=store.get('eb-plan','medium');
+let LT=[],planSel=store.get('eb-plan','medium'),scopeSel=store.get('eb-scope','tonight');
+const isToday=t=>new Date(t).toDateString()===new Date().toDateString();
+function scopeIds(){const all=[...OPENIDS];if(scopeSel==='week')return new Set(all);const G=games();return new Set(all.filter(id=>{const g=G.find(x=>x.id===id);return g&&isToday(g.t)}))}
 const money=v=>'$'+Math.round(v).toLocaleString();
-function buildTarget(T,me=0){
- const eff=b=>-Math.log(b.p)/Math.log(dec(b.odds)),per={};
- Object.values(BETS).filter(b=>OPENIDS.has(b.gid)&&b.edge>=me&&b.p>=.25).forEach(b=>{if(!per[b.gid]||eff(b)<eff(per[b.gid]))per[b.gid]=b});
+function buildTarget(T,me=0,ids=OPENIDS,multi=false){
+ const eff=b=>-Math.log(b.p)/Math.log(dec(b.odds)),per={},slot=b=>b.gid+(multi?(b.type==='Total'?'T':b.type==='Prop'?'P':'S'):'');
+ Object.values(BETS).filter(b=>ids.has(b.gid)&&b.edge>=me&&b.p>=.25).forEach(b=>{const k=slot(b);if(!per[k]||eff(b)<eff(per[k]))per[k]=b});
  const legs=[];let D=1;
  for(const b of Object.values(per).sort((a,b)=>eff(a)-eff(b))){if(D>=T)break;legs.push(b);D*=dec(b.odds)}
  if(D<T)return null;
  for(let i=legs.length-1;i>=0;i--){const d2=D/dec(legs[i].odds);if(d2>=T){D=d2;legs.splice(i,1)}}
  return{legs,D,P:legs.reduce((m,b)=>m*b.p,1)};
 }
-function buildPlans(){
- const singles=Object.values(BETS).filter(b=>OPENIDS.has(b.gid)&&b.tier!=='Pass').sort((a,b)=>b.edge-a.edge),seen=new Set(),top=[];
+function buildPlans(ids){
+ const singles=Object.values(BETS).filter(b=>ids.has(b.gid)&&b.tier!=='Pass').sort((a,b)=>b.edge-a.edge),seen=new Set(),top=[];
  singles.forEach(b=>{if(top.length<4&&!seen.has(b.gid)){top.push(b);seen.add(b.gid)}});
  const S=b=>b&&{label:`${b.label} — straight bet`,D:dec(b.odds),P:b.p};
  const L=n=>{const x=LT.find(t=>t.n===n);return x&&{label:`${n} parlay (${x.legs.length} legs)`,D:x.D,P:x.P}};
- const Pp=n=>{const x=PARL.find(t=>t.n===n);return x&&{label:`${n} parlay (${x.legs.length} legs)`,D:x.D,P:x.P}};
+ const mini=(n,arr,k)=>{const u=new Set(),legs=[];for(const b of arr){if(legs.length>=k)break;if(!u.has(b.gid)){legs.push(b);u.add(b.gid)}}return legs.length>=2&&{label:`${n} parlay (${legs.map(b=>b.label).join(' + ')})`,D:legs.reduce((m,b)=>m*dec(b.odds),1),P:legs.reduce((m,b)=>m*b.p,1)}};
+ const pool=Object.values(BETS).filter(b=>ids.has(b.gid)&&b.edge>=0);
+ const Pp=n=>n==='Bankroll Builder'?mini(n,pool.filter(b=>b.odds>=-300).sort((a,b)=>b.p-a.p),2):mini(n,pool.filter(b=>b.edge>=.01).sort((a,b)=>b.edge-a.edge),3);
  const mk=(n,sub,items)=>({n,sub,items:items.filter(i=>i[0]).map(([it,st])=>({...it,st}))});
  return{
   light:mk('Light','Stargazer',[[Pp('Bankroll Builder'),15],[L('Liftoff'),5]]),
@@ -617,15 +631,26 @@ function buildPlans(){
  };
 }
 function renderLaunch(){
- LT=LAUNCH.map(t=>{const r=buildTarget(t.x);if(r)return{...t,...r};const s=buildTarget(t.x,-.025);return s&&{...t,...s,loose:1}}).filter(Boolean);
- $('#ltitle').innerHTML=`Today's the day: <b>${esc(new Date().toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'}))}</b>`;
- $('#lsub').textContent=LT.length?`${LT.length} tickets built from ${OPENIDS.size} open games, from Liftoff to Moonshot. Pick your size and go.`:'Not enough value on the board right now to build a launch card. Check back after the next refresh.';
+ const G=games(),todayG=G.filter(g=>OPENIDS.has(g.id)&&isToday(g.t)),liveG=G.filter(g=>g.state==='in'&&isToday(g.t));
+ let ids=scopeIds(),note='';
+ if(scopeSel==='tonight'&&!ids.size){ids=new Set(OPENIDS);note='No games left to bet today, so this card uses the rest of the week.'}
+ const tn=scopeSel==='tonight'&&todayG.length,multi=tn;
+ LT=LAUNCH.map(t=>{const r=buildTarget(t.x,0,ids,multi);if(r)return{...t,...r};const s=buildTarget(t.x,-.025,ids,multi);return s&&{...t,...s,loose:1}}).filter(Boolean);
+ const day=new Date().toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'}),nm={nfl:'NFL',nba:'NBA',ncaaf:'college football',ncaab:'college hoops',nhl:'NHL',mlb:'MLB'};
+ const cnt={};todayG.forEach(g=>cnt[g.lg]=(cnt[g.lg]||0)+1);
+ const list=Object.entries(cnt).map(([k,v])=>`${v} ${nm[k]||k.toUpperCase()}`).join(', ');
+ const first=todayG.map(g=>new Date(g.t)).sort((a,b)=>a-b)[0];
+ $('#tonite').innerHTML=todayG.length?`🚀 You've got <b>${todayG.length} game${todayG.length>1?'s':''} today</b> to win some: ${esc(list)}.${first?` First one starts ${esc(first.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))}.`:''}${liveG.length?` ${liveG.length} already live.`:''} Let's go to the moon.`:'';
+ $('#ltitle').innerHTML=scopeSel==='tonight'&&todayG.length?`Tonight's the night: <b>${esc(day)}</b>`:`This week's launch card <b>${esc(day)}</b>`;
+ $('#lsub').textContent=note||(LT.length?`${LT.length} ticket${LT.length>1?'s':''} built from ${ids.size} ${scopeSel==='tonight'&&todayG.length?"of today's":'open'} games, from Liftoff to Moonshot. Pick one ticket or a few.`:'Not enough value on the board right now to build a launch card. Check back after the next refresh.');
+ if(scopeSel==='tonight'&&todayG.length&&LT.length<LAUNCH.length)$('#lsub').textContent+=` The biggest payouts need more games than today has. Tap "This week" for those.`;
+ document.querySelectorAll('[data-scope]').forEach(b=>{b.classList.toggle('on',b.dataset.scope===scopeSel);b.setAttribute('aria-pressed',b.dataset.scope===scopeSel)});
  $('#lt').innerHTML=LT.map((t,i)=>`<div class="ltc lt-${t.n.toLowerCase().replace(/\s+/g,'')}">${orb(t.n)}<div class="ltn">${esc(t.n)}</div>
   <div class="ltk">Bet $${t.st||10} to win</div><div class="ltx">${money((t.st||10)*t.D)}</div>${t.loose?'<div class="ltm" style="color:#ffc531">Big swing: includes fair-price legs, not just edges</div>':''}
   <div class="ltm">${t.legs.length} legs · ${amer(t.D)} · hits about 1 in ${Math.max(1,Math.round(1/t.P)).toLocaleString()}</div>
   <details><summary>See the ${t.legs.length} legs</summary><ol>${t.legs.map(b=>`<li>${esc(b.label)}${b.type!=='ML'?' ('+fA(b.odds)+')':''} <small>· ${esc(b.game)} · ${when(b.t)}</small></li>`).join('')}</ol></details>
   <div class="duo"><button class="btn" data-ltk="${i}">Show ticket</button>${betLink(t.legs)}</div></div>`).join('');
- const P=buildPlans()[planSel];
+ const P=buildPlans(ids)[planSel];
  document.querySelectorAll('[data-plan]').forEach(b=>{b.classList.toggle('on',b.dataset.plan===planSel);b.setAttribute('aria-pressed',b.dataset.plan===planSel)});
  if(!P||!P.items.length){$('#plan').innerHTML='';return}
  const spend=P.items.reduce((s,i)=>s+i.st,0),best=P.items.reduce((s,i)=>s+i.st*i.D,0),exp=P.items.reduce((s,i)=>s+i.st*i.D*i.P,0);
@@ -917,6 +942,7 @@ document.addEventListener('click',e=>{
  else if(t.dataset.parlay){slip=new Set(PARL[+t.dataset.parlay].legs.map(b=>b.k));render();$('#slip').classList.add('open');$('#slipbar').setAttribute('aria-expanded','true')}
  else if(t.dataset.launch){slip=new Set(LT[+t.dataset.launch].legs.map(b=>b.k));render();$('#slip').classList.add('open');$('#slipbar').setAttribute('aria-expanded','true')}
  else if(t.dataset.plan){planSel=t.dataset.plan;store.set('eb-plan',planSel);renderLaunch()}
+ else if(t.dataset.scope){scopeSel=t.dataset.scope;store.set('eb-scope',scopeSel);renderLaunch()}
  else if(t.dataset.kal)openKal(t.dataset.kal);
  else if(t.dataset.kclose){$('#km').classList.remove('on')}
  else if(t.id==='kgo')kalGo();
