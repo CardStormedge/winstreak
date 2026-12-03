@@ -777,8 +777,8 @@ function renderProps(){
    return `<div class="pc"><div class="jn">${x.jersey?'#'+esc(x.jersey):esc(pr.player.split(' ').map(w=>w[0]).join('').slice(0,2))}<small>${esc(pr.team)} ${esc(pr.pos)}</small></div>
    <div class="nm">${esc(pr.player)}<small>${esc(S.l)}</small></div>
    <div class="goal">${isTD?`Score a TD · ${fA(pr.odds)}`:`${pr.side} ${pr.line} · ${fA(pr.odds)}`}</div>
-   <div class="full"><div class="pbar" role="img" aria-label="${esc(x.txt)}"><i style="width:${Math.max(fill,x.st==='pre'?0:2)}%;background:${col}"></i>${proj!=null&&x.st==='pre'?`<i style="width:${proj}%;background:${col};opacity:.25"></i>`:''}${isTD?'':`<u style="left:calc(${goal}% - 1px)"></u>`}<em>${esc(x.txt)}</em></div>
-   <div class="prow"><span>${x.st==='pre'?`Model projects ${isTD?pct(b.p)+' to score':f1(x.mean)+' '+S.u}`:`${pct(x.p)} to hit now`} · ${TL[b.tier]}</span><span class="pill p-${x.st}">${{pre:'Not started',up:'On pace',down:'Off pace',won:'Hit!',lost:'Missed'}[x.st]}</span></div>
+   <div class="full"><div class="pbar" role="img" aria-label="${esc(x.txt)}"><i style="width:${Math.max(fill,x.st==='pre'?0:2)}%;background:${col}"></i>${proj!=null&&x.st==='pre'?`<i style="width:${proj}%;background:${col};opacity:.25"></i>`:''}${isTD?'':`<u style="left:calc(${goal}% - 1px)"></u>`}${x.st==='pre'?'':`<em>${esc(x.txt)}</em>`}</div>
+   <div class="prow"><span>${x.st==='pre'?`Model projects ${isTD?pct(b.p)+' to score':f1(x.mean)+' '+S.u}`:`${pct(x.p)} to hit now`} · ${TL[b.tier]}</span><span class="pill p-${x.st}">${{pre:esc(x.txt),up:'On pace',down:'Off pace',won:'Hit!',lost:'Missed'}[x.st]}</span></div>
    <div class="prow"><span>${esc(pr.note)}</span></div>${pr.vs?`<details><summary>Matchup vs ${esc(pr.team===g.h?g.a:g.h)} defense</summary><ul>${pr.vs.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></details>`:''}
    <button class="btn ${slip.has(b.k)?'':'red'}" data-add="${esc(b.k)}">${slip.has(b.k)?'On slip':'+ Add to slip'}</button></div></div>`}).join('')}).join('');
 }
