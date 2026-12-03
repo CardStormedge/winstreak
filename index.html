@@ -322,7 +322,7 @@ h1,h2{font-weight:800;font-style:italic}
  <p class="lsub">You don't have to bet all five tickets. Pick a budget and WinStreak splits it for you: a few safer straight bets plus one or two of the tickets above. Only the bets listed below are in the plan.</p>
  <div class="seg" role="group" aria-label="Budget"><button data-plan="light">Light<small>$20 total</small></button><button data-plan="medium">Medium<small>$50 total</small></button><button data-plan="full">Full send<small>$100 total</small></button></div>
  <div id="plan"></div>
- <p class="lnote">How tickets are built: every leg is one the model rates at fair value or better, and each ticket uses the combo most likely to reach its payout. Tonight mode can use up to three legs from one game (a side, a total and a player prop), like a same-game parlay. The bigger tickets add legs on top of the smaller ones. Big payouts are long shots by design: the "hits about 1 in…" number is the honest chance.</p>
+ <p class="lnote">How tickets are built: every leg is one the model rates at fair value or better, and each ticket uses the combo most likely to reach its payout. Tonight mode can use up to three legs from one game (a side, a total and a player prop), like a same-game parlay. Each ticket steers away from legs the tickets before it already used, so one bad leg doesn't sink every ticket. Big payouts are long shots by design: the "hits about 1 in…" number is the honest chance.</p>
 </div></section>
 <section class="kq" aria-labelledby="kqt"><div class="wrap"><h2 id="kqt">Kalshi quick buys</h2>
  <p>Today's best "team to win" picks. Tap to check the live Kalshi price against the model and buy in one step.</p>
@@ -612,13 +612,13 @@ let LT=[],planSel=store.get('eb-plan','medium'),scopeSel=store.get('eb-scope','t
 const isToday=t=>new Date(t).toDateString()===new Date().toDateString();
 function scopeIds(){const all=[...OPENIDS];if(scopeSel==='week')return new Set(all);const G=games();return new Set(all.filter(id=>{const g=G.find(x=>x.id===id);return g&&isToday(g.t)}))}
 const money=v=>'$'+Math.round(v).toLocaleString();
-function buildTarget(T,me=0,ids=OPENIDS,multi=false){
- const eff=b=>-Math.log(b.p)/Math.log(dec(b.odds)),per={},slot=b=>b.gid+(multi?(b.type==='Total'?'T':b.type==='Prop'?'P':'S'):'');
+function buildTarget(T,me=0,ids=OPENIDS,multi=false,used={k:{},g:{}}){
+ const cost=b=>-Math.log(b.p)/Math.log(dec(b.odds)),eff=b=>cost(b)+.35*(used.k[b.k]||0)+.12*(used.g[b.gid]||0),per={},slot=b=>b.gid+(multi?(b.type==='Total'?'T':b.type==='Prop'?'P':'S'):'');
  Object.values(BETS).filter(b=>ids.has(b.gid)&&b.edge>=me&&b.p>=.25).forEach(b=>{const k=slot(b);if(!per[k]||eff(b)<eff(per[k]))per[k]=b});
  // Mix sports: each extra leg from the same sport costs a little, and tonight's football leg goes in first.
  const legs=[],cnt={};let D=1,left=Object.values(per),seed=null;
  const nfl=left.filter(b=>b.lg==='nfl'||b.lg==='ncaaf').sort((a,b)=>eff(a)-eff(b))[0];
- if(nfl&&new Set(left.map(b=>b.lg)).size>1){seed=nfl;legs.push(nfl);D*=dec(nfl.odds);cnt[nfl.lg]=1;left=left.filter(b=>b!==nfl)}
+ if(nfl&&new Set(left.map(b=>b.lg)).size>1&&(used.g[nfl.gid]||0)<2){seed=nfl;legs.push(nfl);D*=dec(nfl.odds);cnt[nfl.lg]=1;left=left.filter(b=>b!==nfl)}
  while(D<T&&left.length){left.sort((a,b)=>(eff(a)+.12*(cnt[a.lg]||0))-(eff(b)+.12*(cnt[b.lg]||0)));const b=left.shift();legs.push(b);D*=dec(b.odds);cnt[b.lg]=(cnt[b.lg]||0)+1}
  if(D<T)return null;
  for(let i=legs.length-1;i>=0;i--){if(legs[i]===seed)continue;const d2=D/dec(legs[i].odds);if(d2>=T){D=d2;legs.splice(i,1)}}
@@ -644,7 +644,10 @@ function renderLaunch(){
  let ids=scopeIds(),note='';
  if(scopeSel==='tonight'&&!ids.size){ids=new Set(OPENIDS);note='No games left to bet today, so this card uses the rest of the week.'}
  const tn=scopeSel==='tonight'&&todayG.length,multi=tn;
- LT=LAUNCH.map(t=>{const r=buildTarget(t.x,0,ids,multi);if(r)return{...t,...r};const s=buildTarget(t.x,-.025,ids,multi);return s&&{...t,...s,loose:1}}).filter(Boolean);
+ const used={k:{},g:{}};
+ LT=LAUNCH.map(t=>{let r=buildTarget(t.x,0,ids,multi,used),loose=0;if(!r){r=buildTarget(t.x,-.025,ids,multi,used);loose=1}if(!r)return null;
+  r.legs.forEach(b=>{used.k[b.k]=(used.k[b.k]||0)+1;used.g[b.gid]=(used.g[b.gid]||0)+1});return{...t,...r,loose}}).filter(Boolean);
+ LT.forEach(t=>{t.shared=t.legs.filter(b=>LT.some(o=>o!==t&&o.legs.some(x=>x.k===b.k))).length});
  const day=new Date().toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'}),nm={nfl:'NFL',nba:'NBA',ncaaf:'college football',ncaab:'college hoops',nhl:'NHL',mlb:'MLB'};
  const cnt={};todayG.forEach(g=>cnt[g.lg]=(cnt[g.lg]||0)+1);
  const list=Object.entries(cnt).map(([k,v])=>`${v} ${nm[k]||k.toUpperCase()}`).join(', ');
@@ -656,7 +659,7 @@ function renderLaunch(){
  document.querySelectorAll('[data-scope]').forEach(b=>{b.classList.toggle('on',b.dataset.scope===scopeSel);b.setAttribute('aria-pressed',b.dataset.scope===scopeSel)});
  $('#lt').innerHTML=LT.map((t,i)=>`<div class="ltc lt-${t.n.toLowerCase().replace(/\s+/g,'')}">${orb(t.n)}<div class="ltn">${esc(t.n)}</div>
   <div class="ltk">Bet $${t.st||10} to win</div><div class="ltx">${money((t.st||10)*t.D)}</div>${t.loose?'<div class="ltm" style="color:#ffc531">Big swing: includes fair-price legs, not just edges</div>':''}
-  <div class="ltm">${esc([...new Set(t.legs.map(b=>({nfl:'NFL',nba:'NBA',ncaab:'College hoops',ncaaf:'College football',nhl:'NHL',mlb:'MLB'}[b.lg]||b.lg)))].join(' + '))}</div><div class="ltm">${t.legs.length} legs · ${amer(t.D)} · hits about 1 in ${Math.max(1,Math.round(1/t.P)).toLocaleString()}</div>
+  <div class="ltm">${esc([...new Set(t.legs.map(b=>({nfl:'NFL',nba:'NBA',ncaab:'College hoops',ncaaf:'College football',nhl:'NHL',mlb:'MLB'}[b.lg]||b.lg)))].join(' + '))}</div><div class="ltm">${t.shared?`Shares ${t.shared} of ${t.legs.length} legs with other tickets`:'No legs shared with the other tickets'}</div><div class="ltm">${t.legs.length} legs · ${amer(t.D)} · hits about 1 in ${Math.max(1,Math.round(1/t.P)).toLocaleString()}</div>
   <details><summary>See the ${t.legs.length} legs</summary><ol>${t.legs.map(b=>`<li>${esc(b.label)}${b.type!=='ML'?' ('+fA(b.odds)+')':''} <small>· ${esc(b.game)} · ${when(b.t)}</small></li>`).join('')}</ol></details>
   <div class="duo"><button class="btn" data-ltk="${i}">Show ticket</button>${betLink(t.legs)}</div></div>`).join('');
  const P=buildPlans(ids)[planSel];
