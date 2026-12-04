@@ -312,14 +312,15 @@ h1,h2{font-weight:800;font-style:italic}
 .tdet summary{cursor:pointer;font-weight:700;padding:8px 0;color:#a78bfa;list-style:none}.tdet summary::before{content:'▸ '}.tdet[open] summary::before{content:'▾ '}
 .tc.flash{animation:tflash 1.2s ease 3}@keyframes tflash{50%{box-shadow:0 0 0 3px #fbbf24,0 0 28px rgba(251,191,36,.6)}}@media(prefers-reduced-motion:reduce){.tc.flash{animation:none;outline:3px solid #fbbf24}}
 .win1{margin-top:5px;font-size:13.5px;line-height:1.35;color:#e6fff6;background:rgba(25,195,154,.10);border-left:3px solid #19c39a;padding:6px 9px;border-radius:6px}.win1 b{color:#19c39a}
-.trkb{margin-left:auto;display:flex;gap:8px}.trkb .btn{min-height:36px;font-size:14px;padding:0 12px}
+.trkb{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}
+.stat{flex-wrap:wrap;gap:8px}.sl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.sl li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:6px}.sl .ok{color:#19c39a;font-size:14px}.sl .wn{color:#fbbf24;font-size:14px}.sl select{min-height:40px;border-radius:8px;font-size:15px;max-width:100%}.sf{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sf label{display:grid;gap:4px;font-size:14px}.sf .w{grid-column:1/-1}.manb{display:flex;gap:8px}.manb .btn{min-height:36px;font-size:14px;padding:0 12px}.manb .on{background:#fbbf24;color:#2b1700;border-color:#fbbf24}.slipimg{max-width:100%;border-radius:10px;margin:6px 0}.trkb .btn{min-height:36px;font-size:14px;padding:0 12px}
 </style></head><body>
 <div class="strip"><div class="wrap">
  <div class="logo"><svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="lgP" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff1c1"/><stop offset=".35" stop-color="#fbbf24"/><stop offset=".7" stop-color="#ea580c"/><stop offset="1" stop-color="#431407"/></radialGradient><linearGradient id="lgR" x1="0" x2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient><radialGradient id="lgG"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><path d="M4 30 A21 8 -18 0 1 44 18" fill="none" stroke="url(#lgR)" stroke-width="2.2" opacity=".55"/><circle cx="24" cy="24" r="13" fill="url(#lgP)"/><path d="M44 18 A21 8 -18 0 1 4 30" fill="none" stroke="url(#lgR)" stroke-width="2.6"/><circle cx="41.5" cy="24.2" r="4" fill="url(#lgG)"/><circle cx="41.5" cy="24.2" r="1.4" fill="#fff"/></svg><span class="wm"><i>WIN</i><b>STREAK</b><small>Smarter bets. Every game.</small></span></div>
- <div class="stat"><span><span class="dot" id="dot"></span><span id="mode">Loading…</span></span><button class="btn" id="refresh">Refresh</button></div>
+ <div class="stat"><span><span class="dot" id="dot"></span><span id="mode">Loading…</span></span><button class="btn" id="scanbtn">📸 Scan slip</button><button class="btn" id="refresh">Refresh</button></div>
 </div></div>
 
-<section class="wrap trk" id="trks" hidden><h2><i aria-hidden="true"></i>Live tracker <span class="trkb"><button class="btn" id="sendph">📲 Send to my phone</button><button class="btn" id="alerts">🔔 Alerts</button></span></h2><p id="trkn"></p><div class="trkg" id="trk"></div></section>
+<section class="wrap trk" id="trks" hidden><h2><i aria-hidden="true"></i>Live tracker <span class="trkb"><button class="btn" id="scanbtn2">📸 Scan slip</button><button class="btn" id="sendph">📲 Send to my phone</button><button class="btn" id="alerts">🔔 Alerts</button></span></h2><p id="trkn"></p><div class="trkg" id="trk"></div></section>
 <section class="launch" aria-labelledby="ltitle"><svg class="orbits" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.07)"><ellipse cx="980" cy="120" rx="520" ry="150"/><ellipse cx="980" cy="120" rx="360" ry="104"/><ellipse cx="980" cy="120" rx="210" ry="62"/></g><circle cx="980" cy="120" r="26" fill="#fbbf24" opacity=".22"/><circle cx="980" cy="120" r="12" fill="#ffe7a3" opacity=".55"/><circle cx="770" cy="132" r="5" fill="#60a5fa" opacity=".7"/><circle cx="1288" cy="60" r="7" fill="#f472b6" opacity=".6"/><circle cx="525" cy="190" r="4" fill="#a78bfa" opacity=".6"/></svg><div class="wrap">
  <div class="lhd"><svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><defs><radialGradient id="hsS" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#fff7d6"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#b45309"/></radialGradient></defs><ellipse cx="29" cy="29" rx="27" ry="11" fill="none" stroke="rgba(255,255,255,.22)"/><ellipse cx="29" cy="29" rx="18" ry="7" fill="none" stroke="rgba(255,255,255,.3)"/><circle cx="29" cy="29" r="7.5" fill="url(#hsS)"/><circle cx="29" cy="29" r="12" fill="#fbbf24" opacity=".12"/><circle cx="47" cy="25" r="3" fill="#60a5fa"/><circle cx="6" cy="31" r="2.4" fill="#f472b6"/></svg>
  <div><h2 id="ltitle">Today's launch card</h2><p class="lsub" id="lsub">Four $10 tickets, built fresh from today's board.</p></div></div>
@@ -371,6 +372,7 @@ h1,h2{font-weight:800;font-style:italic}
 <button id="slipbar" aria-expanded="false" aria-controls="slip"><span><span class="n" id="slipn">0</span>Parlay slip</span><span id="slipodds">Tap + on any bet</span></button>
 <div id="km" role="dialog" aria-modal="true" aria-label="Buy on Kalshi"><div class="box" id="kbox"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="scanf" accept="image/*" hidden>
 <aside id="slip" aria-label="Parlay slip"><div class="wrap" id="slipbody"></div></aside>
 
 <script>
@@ -791,6 +793,8 @@ let curTk='My ticket';
 function tracked(){const t=store.get('eb-track',null);return t??(LIVE?[]:DEFTRACK.map(x=>({...x})))}
 function remFrac(g){if(g.state==='post')return 0;if(!g.period)return 1;const[n,len]=PER[g.lg]||[4,12],[m,s]=String(g.clock||'0:00').split(':').map(Number),left=(m||0)+(s||0)/60;if(g.period>n)return Math.max(.01,left/(n*len));return Math.max(0,((n-g.period)*len+left)/(n*len))}
 function legLive(b,g){
+ if(b.missing&&b.man)return{st:b.man,p:b.man==='won'?1:b.man==='lost'?0:.5,txt:'Marked by you',clk:'',score:g.hsc!=null?`${g.a} ${g.asc} – ${g.h} ${g.hsc}`:''};
+ if(b.missing&&b.scan)return{st:'pre',p:.5,txt:`WinStreak can't follow this one automatically. Tap Won, Lost or Push when it settles.${g.hsc!=null?' Score: '+g.a+' '+g.asc+' – '+g.h+' '+g.hsc:''}`,clk:''};
  if(b.missing)return{st:'pre',p:.5,txt:`Couldn't load this leg's details. Check it in your Kalshi or DraftKings app.${g.hsc!=null?' Score: '+g.a+' '+g.asc+' – '+g.h+' '+g.hsc:''}`,clk:''};
  if(b.type==='Prop'){const x=propLive(b,g);return{st:x.st,p:x.p,txt:`#${x.jersey||'—'} ${b.prop.player}: ${x.txt}`,clk:g.state==='post'?'Final':g.state==='in'?`Q${g.period||''} ${g.clock||''}`:'',score:g.hsc!=null?`${g.a} ${g.asc} – ${g.h} ${g.hsc}`:''}}
  if(g.hsc==null||g.state==='pre'||!g.state)return{st:'pre',p:b.p,txt:`Starts ${when(g.t)}`,clk:''};
@@ -822,12 +826,12 @@ function renderTrack(){
   // alerts: flash + toast when a leg settles
   let fresh=0;L.forEach(x=>{const key=t.n+'|'+x.b.k,was=TRK_ST[key];if((x.st==='won'||x.st==='lost')&&was&&was!==x.st&&was!=='won'&&was!=='lost'){fresh=1;notify(`${x.st==='won'?'✅':'❌'} ${x.b.label} ${x.st==='won'?'won':'lost'} · ${t.n}: ${inN} of ${L.length} in`)}TRK_ST[key]=x.st});
   const sum=`<div class="tsum"><span class="tin">${inN} of ${L.length} in</span><span>✅ ${won}</span><span>❌ ${lost}</span><span>⏳ ${L.length-inN}</span></div>${next?`<div class="tnext">${esc(next)}</div>`:''}`;
-  return `<div class="tc ${dead?'dead':''} ${cash?'cash':''} ${fresh?'flash':''}"><div class="tch"><h3>${esc(t.n)}</h3><span>$${t.st||10} → ${money((t.st||10)*D)}</span></div>${sum}
+  return `<div class="tc ${dead?'dead':''} ${cash?'cash':''} ${fresh?'flash':''}"><div class="tch"><h3>${esc(t.n)}</h3><span>$${t.st||10} → ${money(t.pay||(t.st||10)*D)}</span></div>${sum}
   <div class="big2"><b style="color:${dead?'var(--neg)':barCol(P)}">${dead?'0%':pct(P)}</b><span>${head}</span></div>
   <div class="bar" role="img" aria-label="Chance to cash ${dead?0:Math.round(P*100)} percent"><i style="width:${dead?0:Math.max(2,P*100)}%;background:${dead?'#e23b3b':barCol(P)}"></i></div>
   <details class="tdet" data-tn="${esc(t.n)}" ${OPENT.has(t.n)?'open':''}><summary>See all ${L.length} legs</summary><ul class="tl">${L.map(x=>`<li><div class="r1"><span>${esc(x.b.label)}</span><span class="pill p-${x.st}">${{pre:'Not started',up:'On track',down:'Behind',won:'Won',lost:'Lost',push:'Push'}[x.st]}</span></div><div class="win1">${esc(toWin(x.b))}</div>
    <div class="r2"><span>${esc(x.txt)}</span><span>${esc(x.clk)}</span></div>${x.st!=='pre'?`<div class="r2"><span>${esc(x.score||'')}</span><span>${pct(x.p)} to hit</span></div>`:''}
-   <div class="bar s"><i style="width:${Math.max(2,x.p*100)}%;background:${x.st==='lost'?'#e23b3b':x.st==='won'?'#19c39a':barCol(x.p)}"></i></div></li>`).join('')}</ul></details>
+   <div class="bar s"><i style="width:${Math.max(2,x.p*100)}%;background:${x.st==='lost'?'#e23b3b':x.st==='won'?'#19c39a':barCol(x.p)}"></i></div>${x.b.scan&&x.b.missing?`<div class="manb">${['won','lost','push'].map(v=>`<button class="btn ${x.b.man===v?'on':''}" data-man="${i}|${esc(x.b.k)}|${v}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('')}</div>`:''}</li>`).join('')}</ul>${/^data:image\/jpeg;base64,/.test(t.img||'')?`<img class="slipimg" src="${esc(t.img)}" alt="Your bet slip photo">`:''}</details>
   <button class="btn" data-untrack="${i}" style="min-height:40px">Stop tracking</button></div>`}).join('');
  store.set('eb-trkst',TRK_ST);$('#trks').hidden=!cards;$('#trk').innerHTML=cards;
  $('#trkn').textContent=LIVE?`Updates automatically every 2 minutes. ${live} ticket${live===1?'':'s'} in play.`:`Scores as of ${SCORES_AT}. Live updates every 2 minutes once WinStreak is on your own site.`;
@@ -1055,8 +1059,8 @@ document.addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(e
 const b64u={to:u=>{let s='';u.forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},from:t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))};
 async function zip(str,inv){const data=inv?str:new TextEncoder().encode(str);if(!window.CompressionStream)return inv?new TextDecoder().decode(data):data;
  const cs=inv?new DecompressionStream('deflate-raw'):new CompressionStream('deflate-raw');const out=new Response(new Blob([data]).stream().pipeThrough(cs));const buf=new Uint8Array(await out.arrayBuffer());return inv?new TextDecoder().decode(buf):buf}
-const slim=b=>{const o={};['k','gid','t','lg','type','side','line','odds','label'].forEach(f=>{if(b[f]!=null)o[f]=b[f]});o.p=Math.round((b.p||.5)*1000)/1000;if(b.prop){const{player,jersey,stat,line,side,odds}=b.prop;o.prop={player,jersey,stat,line,side,odds,note:''}}return o};
-async function syncLink(){const T=tracked().map(t=>({n:t.n,st:t.st,legs:t.legs,snap:Object.fromEntries(t.legs.map(k=>[k,BETS[k]||t.snap?.[k]]).filter(x=>x[1]).map(([k,b])=>[k,slim(b)]))}));
+const slim=b=>{const o={};['k','gid','t','lg','type','side','line','odds','label','missing','scan','man'].forEach(f=>{if(b[f]!=null)o[f]=b[f]});o.p=Math.round((b.p||.5)*1000)/1000;if(b.prop){const{player,jersey,stat,line,side,odds,adj,team,pos}=b.prop;o.prop={player,jersey,stat,line,side,odds,adj:adj||0,team,pos,note:''}}return o};
+async function syncLink(){const T=tracked().map(t=>({n:t.n,st:t.st,pay:t.pay,legs:t.legs,snap:Object.fromEntries(t.legs.map(k=>[k,BETS[k]||t.snap?.[k]]).filter(x=>x[1]).map(([k,b])=>[k,slim(b)]))}));
  const z=window.CompressionStream?'z':'p';return `${location.origin}${location.pathname}#sync=${z}${b64u.to(await zip(JSON.stringify(T)))}`}
 async function importSync(){const m=location.hash.match(/^#sync=([zp])(.+)$/);if(!m)return;
  try{const raw=b64u.from(m[2]),json=m[1]==='z'?await zip(raw,1):new TextDecoder().decode(raw),inc=JSON.parse(json),T=store.get('eb-track',null)||[];
@@ -1074,6 +1078,75 @@ async function showSync(){const T=tracked();if(!T.length){toast('Track a ticket 
  if(window.qrcode)draw();else{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';sc.onload=draw;sc.onerror=()=>{$('#qr').outerHTML='<p class="gm">Use the share button to send the link.</p>'};document.head.appendChild(sc)}}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.id==='sendph')showSync();else if(t.id==='kclose')$('#km').classList.remove('on')});
 addEventListener('hashchange',importSync);
+
+// ---- Scan a bet slip: snap or pick a photo of any slip (Kalshi, DraftKings, FanDuel…) and track it live ----
+const SALI={JAX:['JAC'],JAC:['JAX'],LAR:['LA'],LA:['LAR'],WSH:['WAS'],WAS:['WSH'],NY:['NYK'],NYK:['NY'],GS:['GSW'],GSW:['GS'],SA:['SAS'],SAS:['SA'],NO:['NOP'],NOP:['NO'],UTAH:['UTA'],UTA:['UTAH'],PHX:['PHO'],PHO:['PHX'],BKN:['BRK'],BRK:['BKN']};
+const sameTm=(x,y)=>{x=String(x||'').toUpperCase().trim();y=String(y||'').toUpperCase().trim();return !!x&&!!y&&(x===y||(SALI[x]||[]).includes(y))};
+let SCAN=null;
+function findGame(l){
+ const G=games().filter(g=>!l.league||l.league==='other'||g.lg===l.league),tm=[l.away,l.home,l.team].filter(Boolean);
+ const c=G.filter(g=>l.away&&l.home?(sameTm(g.a,l.away)&&sameTm(g.h,l.home))||(sameTm(g.a,l.home)&&sameTm(g.h,l.away)):tm.some(x=>sameTm(g.a,x)||sameTm(g.h,x)));
+ const ref=l.date?new Date(l.date+'T18:00:00').getTime():Date.now();
+ return c.sort((x,y)=>Math.abs(new Date(x.t)-ref)-Math.abs(new Date(y.t)-ref))[0]||null}
+function scanLeg(l,g,i){
+ const odds=num(l.odds)??-110,k='S'+Date.now().toString(36)+i;
+ const b={k,scan:1,lg:g?.lg||l.league||'',gid:g?.id||'',t:g?.t||(l.date?new Date(l.date+'T18:00:00').toISOString():new Date().toISOString()),odds,p:imp(odds),game:g?`${g.a} @ ${g.h}`:[l.away,l.home].filter(Boolean).join(' @ '),raw:l.text||''};
+ const miss=()=>({...b,type:l.type||'Bet',label:l.text||'Bet',missing:1});
+ if(!g)return miss();
+ const line=num(l.line),ou=/^u/i.test(l.side||'')?'Under':'Over';
+ if(l.type==='ML'||l.type==='Spread'){const side=sameTm(g.h,l.team)?g.h:sameTm(g.a,l.team)?g.a:null;if(!side||(l.type==='Spread'&&line==null))return miss();
+  return{...b,type:l.type,side,line:l.type==='Spread'?line:undefined,label:l.type==='ML'?`${side} ML ${fA(odds)}`:`${side} ${fS(line)}`}}
+ if(l.type==='Total'&&line!=null)return{...b,type:'Total',side:ou,line,label:`${ou} ${line}`};
+ if(l.type==='Prop'&&STAT[l.stat]&&l.player){const ln=l.stat==='anyTD'?.5:line;if(ln==null)return miss();
+  const prop={player:l.player,stat:l.stat,line:ln,side:l.stat==='anyTD'?'Over':ou,odds,adj:0,team:'',pos:'',jersey:''},last=l.player.split(' ').slice(1).join(' ')||l.player;
+  return{...b,type:'Prop',prop,side:prop.side,line:ln,label:l.stat==='anyTD'?`${last} anytime TD ${fA(odds)}`:`${last} ${prop.side} ${ln} ${STAT[l.stat].u}`}}
+ return miss()}
+async function shrink(file,max,q){const u=URL.createObjectURL(file);try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
+ const s=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);
+ const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)}finally{URL.revokeObjectURL(u)}}
+function scanMsg(h){$('#kbox').innerHTML=h+'<div class="acts"><button class="btn" id="kclose">Close</button></div>';$('#km').classList.add('on')}
+async function scanFile(file){
+ if(!file)return;
+ scanMsg('<h2>Reading your slip…</h2><p class="gm" style="margin:0">This takes about 5–10 seconds.</p>');
+ let image,img;try{image=await shrink(file,1568,.85);img=await shrink(file,480,.6)}catch(e){scanMsg('<h2>Couldn\'t open that photo</h2><p class="gm">Try a screenshot of the slip instead.</p>');return}
+ let pin=store.get('eb-scanpin','');
+ for(let tries=0;tries<2;tries++){
+  let r,j;try{r=await fetch('/api/scan',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({image,pin,today:new Date().toLocaleDateString('en-CA')})});j=await r.json()}
+  catch(e){scanMsg('<h2>Scanner not reachable</h2><p class="gm">Slip scanning works on winstreak.now once the ANTHROPIC_API_KEY is added in Vercel.</p>');return}
+  if(r.status===401){pin=prompt(tries?'Wrong PIN. Enter your WinStreak PIN:':'Enter your WinStreak PIN to scan:')||'';if(!pin){$('#km').classList.remove('on');return}continue}
+  if(!r.ok){scanMsg(`<h2>Couldn't scan it</h2><p class="gm">${esc(j.error||'Something went wrong.')}</p>`);return}
+  if(pin)store.set('eb-scanpin',pin);
+  if(!j.legs?.length){scanMsg(`<h2>No bets found</h2><p class="gm">${esc(j.notes||'Make sure the whole slip is in the picture, then try again.')}</p>`);return}
+  SCAN={raw:j,img,rows:j.legs.map((l,i)=>({l,gid:findGame(l)?.id||''}))};showScan();return}
+ $('#km').classList.remove('on')}
+function showScan(){
+ const j=SCAN.raw,G=games().slice().sort((a,b)=>new Date(a.t)-new Date(b.t)),day=new Date().toLocaleDateString([], {month:'short',day:'numeric'});
+ const opts=(r)=>`<option value="">Not on WinStreak's board (I'll mark it myself)</option>`+G.filter(g=>!r.l.league||r.l.league==='other'||g.lg===r.l.league).map(g=>`<option value="${esc(g.id)}" ${g.id===r.gid?'selected':''}>${esc(g.a)} @ ${esc(g.h)} · ${esc(when(g.t))}</option>`).join('');
+ const rows=SCAN.rows.map((r,i)=>{const b=scanLeg(r.l,G.find(g=>g.id===r.gid),i);return `<li><b>${esc(r.l.text||b.label)}</b>${r.l.odds!=null?`<span class="gm">${esc(fA(num(r.l.odds)))}${r.l.price_cents?` (${esc(r.l.price_cents)}¢ on Kalshi)`:''}</span>`:''}
+  ${b.missing?`<span class="wn">⚠ Can't follow this one live. You'll tap Won or Lost when it settles.</span>`:`<span class="ok">✓ Following ${esc(b.label)} · ${esc(b.game)} live</span>`}
+  <select data-sg="${i}" aria-label="Game for this leg">${opts(r)}</select><button class="btn" data-srm="${i}" style="min-height:36px;font-size:14px">Remove leg</button></li>`}).join('');
+ const multi=SCAN.rows.length>1;
+ $('#kbox').innerHTML=`<h2>Check your slip</h2><p class="gm" style="margin:0">Fix anything that's off, then tap Track it.</p>
+ <div class="sf"><label class="w">Ticket name<input id="sn" value="${esc((j.book||'My')+' slip · '+day)}"></label>
+ <label>Stake $<input id="ss" inputmode="decimal" value="${esc(j.stake??'')}"></label><label>Pays $<input id="sp" inputmode="decimal" value="${esc(j.payout??'')}"></label>
+ ${multi?`<label class="w" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="sstr" ${j.parlay===false?'checked':''} style="width:20px;min-height:20px"> These are separate straight bets, not one parlay</label>`:''}</div>
+ <ul class="sl">${rows}</ul>${j.notes?`<p class="gm" style="font-size:13px;margin:0">Note: ${esc(j.notes)}</p>`:''}
+ <img class="slipimg" src="${esc(SCAN.img)}" alt="Your bet slip photo">
+ <div class="acts" style="display:grid;gap:10px"><button class="btn red" id="scango" style="min-height:50px">Track it</button><button class="btn" id="scanbtn">Scan a different slip</button><button class="btn" id="kclose">Cancel</button></div>`;
+ $('#km').classList.add('on')}
+function saveScan(){
+ if(!SCAN?.rows.length){toast('No legs left on this slip.');return}
+ const G=games(),n=$('#sn').value.trim()||'My slip',st=num($('#ss').value)||10,pay=num($('#sp').value),T=tracked();
+ const legs=SCAN.rows.map((r,i)=>scanLeg(r.l,G.find(g=>g.id===r.gid),i));
+ if($('#sstr')?.checked&&legs.length>1)legs.slice().reverse().forEach((b,i)=>T.unshift({n:`${n} · ${b.label}`,st:Math.round(st/legs.length*100)/100,legs:[b.k],snap:{[b.k]:b},img:SCAN.img}));
+ else T.unshift({n,st,pay:pay||undefined,legs:legs.map(b=>b.k),snap:Object.fromEntries(legs.map(b=>[b.k,b])),img:SCAN.img});
+ store.set('eb-track',T);SCAN=null;$('#km').classList.remove('on');render();toast('Tracking it. See Live tracker at the top.');scrollTo({top:0,behavior:'smooth'})}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id==='scanbtn'||t.id==='scanbtn2'){$('#scanf').value='';$('#scanf').click()}
+ else if(t.id==='scango')saveScan();
+ else if(t.dataset.srm){SCAN.rows.splice(+t.dataset.srm,1);SCAN.rows.length?showScan():$('#km').classList.remove('on')}
+ else if(t.dataset.man){const[i,k,v]=t.dataset.man.split('|'),T=tracked(),b=T[+i]?.snap?.[k];if(!b)return;b.man=b.man===v?undefined:v;store.set('eb-track',T);render()}});
+document.addEventListener('change',e=>{if(e.target.id==='scanf')scanFile(e.target.files?.[0]);else if(e.target.dataset.sg&&SCAN){SCAN.rows[+e.target.dataset.sg].gid=e.target.value;showScan()}});
 
 render();
 importSync();

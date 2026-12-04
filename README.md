@@ -6,6 +6,7 @@ Smarter bets. Every game.
 - `index.html` — the whole app
 - `api/espn.js` — backup proxy for live ESPN data
 - `api/kalshi.js` — Kalshi bridge (finds the game market, places your orders)
+- `api/scan.js` — bet-slip scanner (reads a photo of any slip so the Live tracker can follow it)
 - `package.json` — tells Vercel the API files are modern JavaScript
 
 ## Put it online (Vercel)
@@ -26,3 +27,13 @@ Smarter bets. Every game.
 
 Safety: the key never reaches the browser, every order needs your PIN, orders are fill-or-kill at your
 max price, and per-order and daily dollar limits are enforced on the server.
+
+## Turn on slip scanning (📸 Scan slip)
+1. Go to console.anthropic.com, sign in, add a few dollars of credit, then API Keys → Create Key. Copy it.
+2. Vercel → Project → Settings → Environment Variables, add `ANTHROPIC_API_KEY` = that key.
+   If `WINSTREAK_PIN` is set, the scanner asks for it once per phone, so strangers can't use your key.
+3. Redeploy. Tap 📸 Scan slip, take or pick a photo of any bet slip (Kalshi, DraftKings, FanDuel…),
+   check the legs, and tap Track it. Each scan costs about a penny.
+
+Legs on games WinStreak follows update live. Anything else (another sport, a market WinStreak
+doesn't list) still goes in the ticket, and you tap Won, Lost or Push when it settles.
