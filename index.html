@@ -551,9 +551,9 @@ function factor(f,g){
 }
 function chip(b){return `<button class="bt t-${b.tier.toLowerCase()} ${slip.has(b.k)?'on':''}" data-add="${esc(b.k)}" aria-pressed="${slip.has(b.k)}"><span class="k">${b.type} · ${TL[b.tier]}</span><b>${esc(b.label)}</b><span>${pct(b.p)} hit · ${b.ev>=0?'+':''}${Math.round(b.ev*100)}% EV</span></button>`}
 const P0=p=>Math.round(p*100)+'%';
-function mkRow(g){const f=g.mk?.fair;if(!f)return'';const H=g.h;
+function mkRow(g){const f=g.mk?.fair;if(!f||!(f.ml||f.spread||f.total))return'';const H=g.h;
  return `<div class="r md mkf"><span>No-vig fair</span><span title="${f.spread?esc(H+' '+fS(f.spread.point)+' covers'):''}">${f.spread?`${esc(H)} ${P0(f.spread.home)}`:'—'}</span><span title="${f.total?'Over '+f.total.point:''}">${f.total?`o ${P0(f.total.over)}`:'—'}</span><span>${f.ml?`${P0(f.ml.home)} ${esc(H)}`:'—'}</span></div>`}
-function mkLine(g){const m=g.mk;if(!m?.fair)return'';const src=(m.fair.ml||m.fair.spread||m.fair.total).src,bits=[`Fair via ${esc(src)}`];
+function mkLine(g){const m=g.mk;const fx=m?.fair&&(m.fair.ml||m.fair.spread||m.fair.total);if(!fx)return'';const src=fx.src||'the market',bits=[`Fair via ${esc(src)}`];
  const ju=m.juice?.ml??m.juice?.spread;if(ju!=null)bits.push(`<span class="${ju>.05?'hj':''}">Juice ~${f1(ju*100)}%</span>`);
  const bm=m.best?.ml||{};[['away',g.a],['home',g.h]].forEach(([s,ab])=>{const b=bm[s];if(b)bits.push(`Best ${esc(ab)} ${fA(b.price)} ${esc(b.book)} <span class="${b.ev>=.03?'pe':b.ev>=0?'te':''}">${b.ev>=0?'+':'−'}${f1(Math.abs(b.ev*100))}% EV</span>`)});
  return `<div class="mkl">${bits.join(' · ')}</div>`}
@@ -715,6 +715,7 @@ function whyLeg(b){
   else txt=`Projected margin: ${r.proj>=0?H:A} by ${f1(Math.abs(r.proj))}, vs the ${fS(b.line)} line.`}
  return `${txt} ${math}${edge<0?' Fair-price leg added to reach the payout.':''}`;
 }
+function safeRender(){try{render()}catch(e){console.error('render failed',e)}}
 function showTicket(){
  const legs=[...slip].map(k=>BETS[k]).filter(Boolean).sort(byT);if(!legs.length){toast('Add bets to your slip first');return}
  const G=games(),D=legs.reduce((m,b)=>m*dec(b.odds),1),stake=store.get('eb-stake',10);
@@ -1002,7 +1003,7 @@ async function loadOdds(G){
  await Promise.allSettled(lgs.map(async lg=>{const d=await j('/api/odds?lg='+lg);
   (d.games||[]).forEach(o=>{const t=new Date(o.t).getTime();
    const g=G.find(x=>x.lg===lg&&Math.abs(new Date(x.t).getTime()-t)<6*36e5&&sameT(x.hf,x.hn,o.home)&&sameT(x.af,x.an,o.away));
-   if(g){g.mk=o;g.mkAt=d.at}})}));
+   if(g&&o.fair&&Object.keys(o.fair).length){g.mk=o;g.mkAt=d.at}})}));
 }
 async function goLive(){
  $('#mode').textContent='Checking live feed…';
@@ -1027,8 +1028,8 @@ document.addEventListener('click',e=>{
  else if(t.id==='trackit'){const T=tracked();T.unshift({id:'t'+Date.now(),n:curTk,legs:[...slip],st:store.get('eb-stake',10),snap:Object.fromEntries([...slip].filter(k=>BETS[k]).map(k=>[k,JSON.parse(JSON.stringify(BETS[k]))]))});store.set('eb-track',T);render();$('#km').classList.remove('on');toast('Tracking it. See Live tracker at the top.');scrollTo({top:0,behavior:'smooth'})}
  else if(t.id==='alerts'){try{if(!window.Notification){toast('This browser can\'t do pop-up alerts. You\'ll still see flashes and banners here.')}else Notification.requestPermission().then(r=>toast(r==='granted'?'Alerts on. You\'ll get a pop-up when a leg wins or loses.':'Alerts blocked. Flashes and banners still show on this page.'))}catch(e){}}
  else if(t.dataset.untrack){const T=tracked();T.splice(+t.dataset.untrack,1);store.set('eb-track',T);render()}
- else if(t.dataset.tk){curTk=PARL[+t.dataset.tk].n;slip=new Set(PARL[+t.dataset.tk].legs.map(b=>b.k));render();showTicket()}
- else if(t.dataset.ltk){curTk=LT[+t.dataset.ltk].n;slip=new Set(LT[+t.dataset.ltk].legs.map(b=>b.k));render();showTicket()}
+ else if(t.dataset.tk){curTk=PARL[+t.dataset.tk].n;slip=new Set(PARL[+t.dataset.tk].legs.map(b=>b.k));safeRender();showTicket()}
+ else if(t.dataset.ltk){curTk=LT[+t.dataset.ltk].n;slip=new Set(LT[+t.dataset.ltk].legs.map(b=>b.k));safeRender();showTicket()}
  else if(t.dataset.lv){labLv=t.dataset.lv;store.set('eb-lablv',labLv);render()}
  else if(t.dataset.lg){fLg=t.dataset.lg;render()}
  else if(t.dataset.reset){delete ov[t.dataset.reset];store.set('eb-ov',ov);render()}
