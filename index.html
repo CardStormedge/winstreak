@@ -277,6 +277,8 @@ h1,h2{font-weight:800;font-style:italic}
 .duo .btn,.pl .duo .btn{width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;padding:0 12px}
 .ltc .btn[data-ltk]{background:linear-gradient(135deg,#ff5a1f,#ff2d75)!important;border:0!important;color:#fff!important}
 .bet{background:rgba(255,255,255,.08)!important;border:1px solid rgba(var(--c,255,197,49),.7)!important;color:#fff!important}
+.bets{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;width:100%}.bets .btn{margin:0;width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.acts .bets{flex-basis:100%}
+.duo:has(.bets),.pl .duo:has(.bets){grid-template-columns:minmax(0,1fr)!important}
 .tk .row2{flex-wrap:wrap}.tk .btn{white-space:nowrap}.tk .bet{width:100%;margin-top:6px}
 @media(min-width:900px){.pl .duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .seg button{background:rgba(255,255,255,.04)}.seg button.on{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#2b1700}
@@ -684,14 +686,16 @@ function renderLaunch(){
 const BOOKS={novig:{n:'Novig',home:'https://www.novig.us'},px:{n:'ProphetX',home:'https://www.prophetx.co'}};
 let book=store.get('eb-book','novig');if(!BOOKS[book])book='novig';
 function slipText(legs){const D=legs.reduce((m,b)=>m*dec(b.odds),1);return legs.map((b,i)=>`${i+1}. ${b.label}${b.type!=='ML'?' ('+fA(b.odds)+')':''} — ${b.game}, ${when(b.t)}`).join('\n')+(legs.length>1?`\n${legs.length}-leg parlay ${amer(D)} · $10 pays ${money(10*D)}`:'')+'\nvia WinStreak'}
-function betLink(legs,name){const B=BOOKS[book],lgs=[...new Set(legs.map(b=>b.lg))],url=lgs.length===1&&B[lgs[0]]?B[lgs[0]]:B.home;
- return `<a class="btn bet" href="${url}" target="_blank" rel="noopener" data-copy="${esc(slipText(legs))}" data-legs="${esc(legs.map(b=>b.k).join(','))}" data-n="${esc(name||'My ticket')}">Bet on ${esc(B.n)} ↗</a>`}
+// One button per exchange, side by side, so the user picks right on the ticket.
+function betLink(legs,name){const lgs=[...new Set(legs.map(b=>b.lg))],copy=esc(slipText(legs)),keys=esc(legs.map(b=>b.k).join(',')),n=esc(name||'My ticket');
+ return `<span class="bets">${Object.entries(BOOKS).map(([k,B])=>{const url=lgs.length===1&&B[lgs[0]]?B[lgs[0]]:B.home;
+  return `<a class="btn bet" href="${url}" target="_blank" rel="noopener" data-bk="${k}" data-copy="${copy}" data-legs="${keys}" data-n="${n}">Bet on ${esc(B.n)} ↗</a>`}).join('')}</span>`}
 // Tapping "Bet on …" also tracks the ticket, so nothing has to be written down.
-function autoTrack(keys,name){
+function autoTrack(keys,name,bk){
  keys=keys.filter(k=>BETS[k]);if(!keys.length)return false;
  const T=tracked(),sig=[...keys].sort().join(',');
  if(T.some(t=>!t.done&&[...t.legs].sort().join(',')===sig))return 'dup';
- T.unshift({id:'t'+Date.now(),n:name||'My ticket',legs:keys,st:store.get('eb-stake',10),auto:BOOKS[book].n,snap:Object.fromEntries(keys.map(k=>[k,JSON.parse(JSON.stringify(BETS[k]))]))});
+ T.unshift({id:'t'+Date.now(),n:name||'My ticket',legs:keys,st:store.get('eb-stake',10),auto:(BOOKS[bk]||BOOKS[book]).n,snap:Object.fromEntries(keys.map(k=>[k,JSON.parse(JSON.stringify(BETS[k]))]))});
  store.set('eb-track',T);return true}
 let tmr;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>t.classList.remove('on'),3500)}
 const LV=[{k:'easy',n:'Easy',s:'★',d:'2 legs, hit a lot'},{k:'medium',n:'Medium',s:'★★',d:'3 legs, solid payout'},{k:'hard',n:'Hard',s:'★★★',d:'4–5 legs, real money'},{k:'moon',n:'Moonshot',s:'☾',d:'5–10 legs, dream big'}];let labLv=store.get('eb-lablv','all');
@@ -927,7 +931,7 @@ function renderSlip(){
  ${weak?`<p class="warn">${weak} leg${weak>1?'s are':' is'} a Pass. Each weak leg drags the whole parlay toward the book's edge.</p>`:''}
  ${vol?'<p class="warn">A leg depends on a game-time injury decision. Wait for the final status if you can.</p>':''}
  ${legs.length>4?'<p class="warn">5+ legs: even good picks rarely all hit. Two or three strong legs is the sweet spot.</p>':''}
- ${legs.length?`<div class="acts">${betLink(legs)}<label class="booksel">Trade on <select id="book">${Object.entries(BOOKS).map(([k,v])=>`<option value="${k}" ${k===book?'selected':''}>${v.n}</option>`).join('')}</select></label></div><p class="gm" style="margin:0;font-size:13px">Tapping copies every leg, then opens ${esc(BOOKS[book].n)}. Find each game, tap the lines, and you're set. Prices can differ a little from book to book.</p>`:''}
+ ${legs.length?`<div class="acts">${betLink(legs)}</div><p class="gm" style="margin:0;font-size:13px">Pick Novig or ProphetX. Tapping copies every leg, saves the ticket to your Live tracker, and opens the app. Find each game, tap the lines, and you're set. Prices can differ a little between the two.</p>`:''}
  ${legs.length?`<button class="btn red" id="ticket" style="width:100%;min-height:54px;font-size:18px">Show my ticket (to screenshot)</button>`:''}
  <div class="acts"><button class="btn red" id="auto2">Build best 2-leg</button><button class="btn" id="auto3">Build best 3-leg</button><button class="btn" id="copy">Copy slip</button>${legs.length?'<button class="btn" id="slippic">One picture</button>':''}<button class="btn" id="clear">Clear</button>
  <label class="gm">Stake $ <input id="stake" inputmode="decimal" value="${stake}"></label><label class="gm">Bankroll $ <input id="bank" inputmode="decimal" value="${bank}"></label></div>`;
@@ -1022,7 +1026,7 @@ async function goLive(){
 // ---- events ----
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[data-copy]');
- if(a){const txt=a.dataset.copy,bk=BOOKS[book].n,tr=autoTrack((a.dataset.legs||'').split(',').filter(Boolean),a.dataset.n);
+ if(a){const txt=a.dataset.copy,bk=(BOOKS[a.dataset.bk]||BOOKS[book]).n,tr=autoTrack((a.dataset.legs||'').split(',').filter(Boolean),a.dataset.n,a.dataset.bk);
   const msg=tr===true?` Saved to your Live tracker.`:tr==='dup'?' Already in your Live tracker.':'';
   if(tr===true){$('#km').classList.remove('on');safeRender()}
   try{navigator.clipboard.writeText(txt).then(()=>toast(`Opening ${bk}.${msg}`),()=>toast(`Opening ${bk}.${msg}`))}catch(err){toast(`Opening ${bk}.${msg}`)}return}
