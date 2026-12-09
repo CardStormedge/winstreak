@@ -678,10 +678,9 @@ function renderLaunch(){
  $('#plan').innerHTML=`<div class="plan"><ul>${P.items.map(i=>`<li><span><b>${money(i.st)}</b> on ${esc(i.label)}</span><span>pays ${money(i.st*i.D)} · ${pct(i.P)}</span></li>`).join('')}</ul>
  <div class="psum"><div><b>${money(spend)}</b><span>You spend</span></div><div><b>${money(best)}</b><span>If everything hits</span></div><div><b>${money(exp)}</b><span>Model's estimated return</span></div></div></div>`;
 }
-const BOOKS={fd:{n:'FanDuel',home:'https://sportsbook.fanduel.com',nfl:'https://sportsbook.fanduel.com/navigation/nfl',nba:'https://sportsbook.fanduel.com/navigation/nba'},
- mgm:{n:'BetMGM',home:'https://sports.betmgm.com/en/sports'},cz:{n:'Caesars',home:'https://www.caesars.com/sportsbook-and-casino'},
- hr:{n:'Hard Rock Bet',home:'https://www.hardrock.bet'}};
-let book=store.get('eb-book','fd');if(!BOOKS[book])book='fd';
+// Peer-to-peer sports exchanges: users trade against each other, so there's no house juice baked into the price.
+const BOOKS={novig:{n:'Novig',home:'https://www.novig.us'},px:{n:'ProphetX',home:'https://www.prophetx.co'}};
+let book=store.get('eb-book','novig');if(!BOOKS[book])book='novig';
 function slipText(legs){const D=legs.reduce((m,b)=>m*dec(b.odds),1);return legs.map((b,i)=>`${i+1}. ${b.label}${b.type!=='ML'?' ('+fA(b.odds)+')':''} — ${b.game}, ${when(b.t)}`).join('\n')+(legs.length>1?`\n${legs.length}-leg parlay ${amer(D)} · $10 pays ${money(10*D)}`:'')+'\nvia WinStreak'}
 function betLink(legs){const B=BOOKS[book],lgs=[...new Set(legs.map(b=>b.lg))],url=lgs.length===1&&B[lgs[0]]?B[lgs[0]]:B.home;
  return `<a class="btn bet" href="${url}" target="_blank" rel="noopener" data-copy="${esc(slipText(legs))}">Bet on ${esc(B.n)} ↗</a>`}
@@ -726,9 +725,9 @@ function showTicket(){
    how=`Under <b>${col}</b> tap ${hl(tap)}`}
   const tm=new Date(b.t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}),head=i===0||tm!==new Date(legs[i-1].t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})?`<li class="tgrp">🕒 ${esc(tm)} start</li>`:'';
   return `${head}<li style="padding:12px 0;border-bottom:1px solid var(--line)"><div style="font:700 22px/1.1 'Barlow Condensed',sans-serif">${i+1}. ${esc(A)} @ ${esc(H)}</div><div class="gm">${esc(g.lg?.toUpperCase()||'')} · ${when(b.t)}</div><div style="margin-top:6px;font-size:17px">${how}</div><div class="win1"><b>To win:</b> ${esc(toWin(b))}</div><div class="why1"><b>Why:</b> ${esc(whyLeg(b))}</div></li>`};
- const foot=`In the betslip choose <b>Parlay</b>${legs.length>1?'':' or Straight'}, type $${stake}, then tap Place Bet. Odds may have moved a little since these picks were made, and that's normal.`;
+ const foot=`Find each game in the app and add every leg${legs.length>1?' to one parlay (some apps call it a combo)':''}, enter $${stake}, then review the price before you confirm. Prices move, so take the leg only if it's still at or better than the number here.`;
  $('#kbox').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>My ticket</h2><span class="lg">${legs.length>1?legs.length+'-LEG PARLAY':'STRAIGHT BET'}</span></div>
- <p class="gm" style="margin:0">Screenshot this, open your sportsbook app, and tap each one.${legs.length>2?` <b>Scroll down to see all ${legs.length} legs ↓</b>`:''}</p>
+ <p class="gm" style="margin:0">Screenshot this or save it as one picture, open your app, and add each leg.${legs.length>2?` <b>Scroll down to see all ${legs.length} legs ↓</b>`:''}</p>
  <ol style="list-style:none;margin:0;padding:0">${legs.map(row).join('')}</ol>
  <div class="kv"><div><b>${amer(D)}</b><span>Odds</span></div><div><b>$${stake}</b><span>Stake</span></div><div><b>${money(stake*D)}</b><span>Pays</span></div></div>
  <p class="gm" style="margin:0;font-size:13px">${foot}</p>
@@ -871,7 +870,7 @@ function renderSlip(){
  ${weak?`<p class="warn">${weak} leg${weak>1?'s are':' is'} a Pass. Each weak leg drags the whole parlay toward the book's edge.</p>`:''}
  ${vol?'<p class="warn">A leg depends on a game-time injury decision. Wait for the final status if you can.</p>':''}
  ${legs.length>4?'<p class="warn">5+ legs: even good picks rarely all hit. Two or three strong legs is the sweet spot.</p>':''}
- ${legs.length?`<div class="acts">${betLink(legs)}<label class="booksel">My book <select id="book">${Object.entries(BOOKS).map(([k,v])=>`<option value="${k}" ${k===book?'selected':''}>${v.n}</option>`).join('')}</select></label></div><p class="gm" style="margin:0;font-size:13px">Tapping copies every leg, then opens ${esc(BOOKS[book].n)}. Find each game, tap the lines, and you're set. Prices can differ a little from book to book.</p>`:''}
+ ${legs.length?`<div class="acts">${betLink(legs)}<label class="booksel">Trade on <select id="book">${Object.entries(BOOKS).map(([k,v])=>`<option value="${k}" ${k===book?'selected':''}>${v.n}</option>`).join('')}</select></label></div><p class="gm" style="margin:0;font-size:13px">Tapping copies every leg, then opens ${esc(BOOKS[book].n)}. Find each game, tap the lines, and you're set. Prices can differ a little from book to book.</p>`:''}
  ${legs.length?`<button class="btn red" id="ticket" style="width:100%;min-height:54px;font-size:18px">Show my ticket (to screenshot)</button>`:''}
  <div class="acts"><button class="btn red" id="auto2">Build best 2-leg</button><button class="btn" id="auto3">Build best 3-leg</button><button class="btn" id="copy">Copy slip</button>${legs.length?'<button class="btn" id="slippic">One picture</button>':''}<button class="btn" id="clear">Clear</button>
  <label class="gm">Stake $ <input id="stake" inputmode="decimal" value="${stake}"></label><label class="gm">Bankroll $ <input id="bank" inputmode="decimal" value="${bank}"></label></div>`;
