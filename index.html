@@ -277,8 +277,8 @@ h1,h2{font-weight:800;font-style:italic}
 .duo .btn,.pl .duo .btn{width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;padding:0 12px}
 .ltc .btn[data-ltk]{background:linear-gradient(135deg,#ff5a1f,#ff2d75)!important;border:0!important;color:#fff!important}
 .bet{background:rgba(255,255,255,.08)!important;border:1px solid rgba(var(--c,255,197,49),.7)!important;color:#fff!important}
-.bets{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;width:100%}.bets .btn{margin:0;width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.acts .bets{flex-basis:100%}
-.duo:has(.bets),.pl .duo:has(.bets){grid-template-columns:minmax(0,1fr)!important}
+.bookbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));gap:8px;width:100%;padding:0}.bookbtns .btn{margin:0;width:100%;min-width:0;white-space:nowrap;justify-content:center;text-align:center;padding-inline:10px}.acts .bookbtns{flex-basis:100%}
+.duo:has(.bookbtns),.pl .duo:has(.bookbtns){grid-template-columns:minmax(0,1fr)!important}
 .tk .row2{flex-wrap:wrap}.tk .btn{white-space:nowrap}.tk .bet{width:100%;margin-top:6px}
 @media(min-width:900px){.pl .duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .seg button{background:rgba(255,255,255,.04)}.seg button.on{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#2b1700}
@@ -688,7 +688,7 @@ let book=store.get('eb-book','novig');if(!BOOKS[book])book='novig';
 function slipText(legs){const D=legs.reduce((m,b)=>m*dec(b.odds),1);return legs.map((b,i)=>`${i+1}. ${b.label}${b.type!=='ML'?' ('+fA(b.odds)+')':''} — ${b.game}, ${when(b.t)}`).join('\n')+(legs.length>1?`\n${legs.length}-leg parlay ${amer(D)} · $10 pays ${money(10*D)}`:'')+'\nvia WinStreak'}
 // One button per exchange, side by side, so the user picks right on the ticket.
 function betLink(legs,name){const lgs=[...new Set(legs.map(b=>b.lg))],copy=esc(slipText(legs)),keys=esc(legs.map(b=>b.k).join(',')),n=esc(name||'My ticket');
- return `<span class="bets">${Object.entries(BOOKS).map(([k,B])=>{const url=lgs.length===1&&B[lgs[0]]?B[lgs[0]]:B.home;
+ return `<span class="bookbtns">${Object.entries(BOOKS).map(([k,B])=>{const url=lgs.length===1&&B[lgs[0]]?B[lgs[0]]:B.home;
   return `<a class="btn bet" href="${url}" target="_blank" rel="noopener" data-bk="${k}" data-copy="${copy}" data-legs="${keys}" data-n="${n}">Bet on ${esc(B.n)} ↗</a>`}).join('')}</span>`}
 // Tapping "Bet on …" also tracks the ticket, so nothing has to be written down.
 function autoTrack(keys,name,bk){
