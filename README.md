@@ -11,6 +11,7 @@ Smarter bets. Every game.
 - `api/espn.js` — backup proxy for live ESPN data
 - `api/scan.js` — bet-slip scanner (reads a photo of any slip so the Live tracker can follow it)
 - `api/odds.js` — sharp odds feed (fair no-vig price, juice and best price at each book)
+- `api/sky.js` — the visitor's local weather (Vercel IP city + Open-Meteo, no key) so the day sky matches outside
 - `lib/fair.js` — the fair-odds math (`npm test` checks it)
 - `package.json` — tells Vercel the API files are modern JavaScript
 
