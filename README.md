@@ -4,6 +4,8 @@ Smarter bets. Every game.
 
 ## Files
 - `index.html` — the whole app
+- `partners.html` — the partner pitch page at winstreak.now/partners (add `?for=prophetx` or `?for=novig` to personalize it)
+- `vercel.json` — serves pages without the .html ending
 - `api/espn.js` — backup proxy for live ESPN data
 - `api/scan.js` — bet-slip scanner (reads a photo of any slip so the Live tracker can follow it)
 - `api/odds.js` — sharp odds feed (fair no-vig price, juice and best price at each book)
