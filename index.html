@@ -384,6 +384,23 @@ h1,h2{font-weight:800;font-style:italic}
 .wx{display:inline-flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap}.wx b{font-weight:700}
 .wx svg{width:20px;height:20px;flex:none}@media(max-width:1500px){.wx .wc,.wx .wl{display:none}.skyb span{display:none}.skyb{padding:0 12px}}@media(max-width:600px){.skyb span{display:inline}}@media(max-width:600px){.wx{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.cloud,.rain,.snow{animation:none}.flash{display:none!important}.k1{transform:translateX(5vw)}.k2{transform:translateX(55vw)}.k3{transform:translateX(20vw)}.k4{transform:translateX(65vw)}.k5{transform:translateX(35vw)}.k6{transform:translateX(-10vw)}.k7{transform:translateX(45vw)}.k8{transform:translateX(10vw)}}
+/* parlays by start time */
+.slots{padding-top:26px}.slots h2{font-size:clamp(26px,3.4vw,34px)}.slsub{color:var(--mute);margin:6px 0 14px}
+.sltabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sltab{text-align:left;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);padding:10px 12px;min-height:62px;display:flex;flex-direction:column;gap:2px}
+.sltab b{font-size:16px}.sltab small{font-size:13px;color:var(--mute)}
+.sltab.on{background:linear-gradient(135deg,rgba(251,191,36,.25),rgba(255,90,31,.18));border:2px solid #fbbf24;padding:9px 11px}
+.sltab[disabled]{opacity:.45;cursor:default}
+.slgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:14px}
+.slp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.slp h3{font-size:20px}.slp .sk{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.slp ol{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14.5px}.slp ol small{display:block;color:var(--mute);font-size:12.5px}
+.slp .pay{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-top:auto}.slp .pay b{font-size:26px;font-family:"Exo 2","Barlow Condensed",sans-serif}.slp .pay span{color:var(--mute);font-size:13.5px}
+.slp .btn{width:100%}
+.slmore{margin-top:12px}.slempty{color:var(--mute);margin:14px 0 0}
+:root[data-sky=day] .sltab{background:rgba(255,255,255,.85);border-color:rgba(11,42,58,.14)}:root[data-sky=day] .sltab.on{background:linear-gradient(135deg,#fff4d6,#ffe9dc);border-color:#f59e0b}
+:root[data-sky=day] .slp{box-shadow:0 8px 24px rgba(10,95,134,.12)}
+@media(max-width:600px){.sltabs{grid-template-columns:1fr 1fr}}
 .skyb{display:inline-flex;align-items:center;gap:8px}.skyb svg{width:20px;height:20px;flex:none}
 .warp{position:fixed;inset:0;z-index:100;pointer-events:none;opacity:0;overflow:hidden}
 .warp.up{background:linear-gradient(180deg,#04050d 0%,#0b1033 35%,#4aa3d8 70%,#bfe7f7 100%);background-size:100% 300%;animation:warpfade 1.5s ease forwards,climb 1.5s ease-in forwards}
@@ -406,6 +423,7 @@ h1,h2{font-weight:800;font-style:italic}
 
 <section class="wrap trk" id="trks" hidden><h2><i aria-hidden="true"></i>Live tracker <span class="trkb"><button class="btn" id="scanbtn2">📸 Scan slip</button><button class="btn" id="sendph">📲 Send to my phone</button><button class="btn" id="alerts">🔔 Alerts</button></span></h2><p id="trkn"></p><div class="trkg" id="trk"></div></section>
 <section class="wrap pt" id="pts" aria-labelledby="ptt"><h2 id="ptt">Paper test</h2><p>Every ticket you track is graded here when its games end, with no money involved. Single legs tell you more than whole parlays: at standard odds, legs need to win about 52.4% of the time to break even.</p><div id="pt"></div></section>
+<section class="wrap slots" id="slots" aria-labelledby="slt"><h2 id="slt">Parlays by start time</h2><p class="slsub" id="slsub"></p><div class="sltabs" role="group" aria-label="Start time" id="sltabs"></div><div id="slbody"></div></section>
 <section class="launch" aria-labelledby="ltitle"><svg class="orbits" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.07)"><ellipse cx="980" cy="120" rx="520" ry="150"/><ellipse cx="980" cy="120" rx="360" ry="104"/><ellipse cx="980" cy="120" rx="210" ry="62"/></g><circle cx="980" cy="120" r="26" fill="#fbbf24" opacity=".22"/><circle cx="980" cy="120" r="12" fill="#ffe7a3" opacity=".55"/><circle cx="770" cy="132" r="5" fill="#60a5fa" opacity=".7"/><circle cx="1288" cy="60" r="7" fill="#f472b6" opacity=".6"/><circle cx="525" cy="190" r="4" fill="#a78bfa" opacity=".6"/></svg><div class="wrap">
  <div class="lhd"><svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><defs><radialGradient id="hsS" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#fff7d6"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#b45309"/></radialGradient></defs><ellipse cx="29" cy="29" rx="27" ry="11" fill="none" stroke="rgba(255,255,255,.22)"/><ellipse cx="29" cy="29" rx="18" ry="7" fill="none" stroke="rgba(255,255,255,.3)"/><circle cx="29" cy="29" r="7.5" fill="url(#hsS)"/><circle cx="29" cy="29" r="12" fill="#fbbf24" opacity=".12"/><circle cx="47" cy="25" r="3" fill="#60a5fa"/><circle cx="6" cy="31" r="2.4" fill="#f472b6"/></svg>
  <div><h2 id="ltitle">Today's launch card</h2><p class="lsub" id="lsub">Four $10 tickets, built fresh from today's board.</p></div></div>
@@ -709,6 +727,36 @@ function buildParlays(ids=OPENIDS){
   .map(x=>{x.legs=[...x.legs].sort(byT);const D=x.legs.reduce((m,b)=>m*dec(b.odds),1),P=x.legs.reduce((m,b)=>m*b.p,1);return{...x,D,P,ev:P*D-1}});
 }
 const LAUNCH=[{n:'Liftoff',x:40,s:'★'},{n:'Over the Moon',x:100,s:'★★'},{n:'Jackpot',x:215,s:'$20 ticket',st:20},{n:'Shooting Star',x:500,s:'★★★'},{n:'Moonshot',x:1000,s:'☾'}];
+// ---- Parlays by start time: daytime, early evening, prime time, late night (visitor's own clock) ----
+const SLOTS=[{k:'day',n:'Daytime',r:'Before 5 PM',a:0,b:17},{k:'early',n:'Early evening',r:'5 to 7 PM',a:17,b:19},{k:'prime',n:'Prime time',r:'7 to 9 PM',a:19,b:21},{k:'late',n:'Late night',r:'9 PM and later',a:21,b:24}];
+let slotSel=null,fSlot=null,SLOTP=[];
+const slotOf=t=>{const h=new Date(t).getHours();return SLOTS.find(x=>h>=x.a&&h<x.b).k};
+function slotDay(){const G=games().filter(g=>OPENIDS.has(g.id)).sort((a,b)=>new Date(a.t)-new Date(b.t));if(!G.length)return null;
+ const today=new Date().toDateString(),d=G.some(g=>new Date(g.t).toDateString()===today)?today:new Date(G[0].t).toDateString();
+ return{d,label:d===today?'Today':new Date(d).toLocaleDateString([], {weekday:'long'}),G:G.filter(g=>new Date(g.t).toDateString()===d)}}
+function slotIds(k){const S=slotDay();return new Set(S?S.G.filter(g=>slotOf(g.t)===k).map(g=>g.id):[])}
+// Best leg per game: edges first, then fair-price legs (within 3%) so a small window still gets an idea.
+function quickLegs(ids,n){const seen=new Set(),out=[];
+ for(const floor of [0,-.03])Object.values(BETS).filter(b=>ids.has(b.gid)&&b.edge>=floor&&b.p>=.3).sort((a,b)=>(b.tier!=='Pass')-(a.tier!=='Pass')||b.edge-a.edge).forEach(b=>{if(out.length<n&&!seen.has(b.gid)){out.push(b);seen.add(b.gid)}});
+ return out.length===n?out:null}
+// One game in the window: pair its best side with its best total or prop (a same-game 2-leg).
+function sameGame(ids){const kk=b=>b.type==='Total'?'T':b.type==='Prop'?'P':'S',seen=new Set(),out=[];
+ Object.values(BETS).filter(b=>ids.has(b.gid)&&b.edge>=-.03&&b.p>=.3).sort((a,b)=>b.edge-a.edge).forEach(b=>{if(out.length<2&&!seen.has(kk(b))){out.push(b);seen.add(kk(b))}});
+ return out.length===2?out:null}
+function renderSlots(){const S=slotDay(),sec=$('#slots');if(!sec)return;sec.hidden=!S;if(!S)return;
+ const cnt=Object.fromEntries(SLOTS.map(x=>[x.k,S.G.filter(g=>slotOf(g.t)===x.k).length]));
+ if(!slotSel||!cnt[slotSel])slotSel=(SLOTS.find(x=>cnt[x.k]>1)||SLOTS.find(x=>cnt[x.k])||SLOTS[0]).k;
+ $('#slsub').textContent=`${S.label}'s games by when they start, on your clock. Pick a window and get quick parlays from just those games.`;
+ $('#sltabs').innerHTML=SLOTS.map(x=>`<button class="sltab ${x.k===slotSel?'on':''}" data-slot="${x.k}" aria-pressed="${x.k===slotSel}" ${cnt[x.k]?'':'disabled'}><b>${x.n}</b><small>${x.r} · ${cnt[x.k]?cnt[x.k]+' game'+(cnt[x.k]>1?'s':''):'no games'}</small></button>`).join('');
+ const ids=slotIds(slotSel),X=SLOTS.find(x=>x.k===slotSel),mk=(kind,name,legs)=>legs&&{kind,name,legs:[...legs].sort(byT),D:legs.reduce((m,b)=>m*dec(b.odds),1),P:legs.reduce((m,b)=>m*b.p,1)};
+ const q2=ids.size===1?mk('Same-game 2-leg',`${X.n} same-game`,sameGame(ids)):mk('Quick 2-leg',`${X.n} 2-leg`,quickLegs(ids,2)),q3=mk('Quick 3-leg',`${X.n} 3-leg`,quickLegs(ids,3));
+ let ls=buildTarget(30,0,ids,true,{k:{},g:{}},false);ls=ls&&ls.legs.length>=4?mk('Longshot',`${X.n} longshot`,ls.legs):null;
+ SLOTP=[q2,q3,ls].filter(Boolean);
+ const card=(x,i)=>`<article class="slp"><span class="sk">${x.kind} · ${esc(X.n.toLowerCase())}</span><ol>${x.legs.map(b=>`<li><b>${esc(b.label)}</b>${b.label.includes(fA(b.odds))?'':` (${fA(b.odds)})`}<small>${esc(b.game)} · ${esc(new Date(b.t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))}</small></li>`).join('')}</ol>
+  <div class="pay"><b>${money(10*x.D)}</b><span>$10 pays · hits about 1 in ${Math.max(1,Math.round(1/x.P)).toLocaleString()}</span></div><button class="btn" data-slotp="${i}">Add to slip</button>${betLink(x.legs,x.name)}</article>`;
+ $('#slbody').innerHTML=(SLOTP.length?`<div class="slgrid">${SLOTP.map(card).join('')}</div>`:`<p class="slempty">No legs in this window are worth betting right now. Try another window.</p>`)
+  +`<button class="btn slmore" data-slotgames="${slotSel}">See all ${ids.size} ${esc(X.n.toLowerCase())} game${ids.size===1?'':'s'}</button>`}
+
 let LT=[],planSel=store.get('eb-plan','medium'),scopeSel=store.get('eb-scope','tonight');
 const isToday=t=>new Date(t).toDateString()===new Date().toDateString();
 function scopeIds(){const all=[...OPENIDS];if(scopeSel==='week')return new Set(all);const G=games();return new Set(all.filter(id=>{const g=G.find(x=>x.id===id);return g&&isToday(g.t)}))}
@@ -995,11 +1043,11 @@ function render(){
  $('#title').textContent=picks.length?`${picks.length} plays clear the bar${strong?`, ${strong} rated ★★★`:''} — ${openG.length} games scanned`:`${openG.length} games scanned — no edges worth betting right now`;
  $('#rail').innerHTML=picks.length?picks.slice(0,10).map(ticket).join(''):'<p class="gm">Nothing clears the bar. Passing is a winning bet too.</p>';
  {const si=scopeIds();PARL=buildParlays(si.size?si:OPENIDS);$('#labsc').textContent=scopeSel==='tonight'&&si.size?'· tonight':'· all week'}
- PARL;$('#lvchips').innerHTML=[{k:'all',n:'All',s:''},...LV].map(l=>`<button class="chip ${labLv===l.k?'on':''}" data-lv="${l.k}">${l.n}${l.s?' '+l.s:''} <small>${l.k==='all'?PARL.length:PARL.filter(x=>x.lv===l.k).length}</small></button>`).join('');renderLaunch();renderTrack();renderCard();render65();renderProps();
+ PARL;$('#lvchips').innerHTML=[{k:'all',n:'All',s:''},...LV].map(l=>`<button class="chip ${labLv===l.k?'on':''}" data-lv="${l.k}">${l.n}${l.s?' '+l.s:''} <small>${l.k==='all'?PARL.length:PARL.filter(x=>x.lv===l.k).length}</small></button>`).join('');renderLaunch();renderSlots();renderTrack();renderCard();render65();renderProps();
  $('#lab').innerHTML=PARL.length?LV.filter(l=>labLv==='all'||labLv===l.k).map(l=>{const cards=PARL.map((x,i)=>x.lv===l.k?parlayCard(x,i):'').join('');return cards?`<h3 class="lvh">${l.n} <span>${l.s} · ${l.d}</span></h3>${cards}`:''}).join(''):'<p class="gm">Not enough edges right now to build a parlay worth betting. Check back after the next refresh.</p>';
  const lgs=['all',...new Set(G.map(g=>g.lg))];
- $('#lgs').innerHTML=lgs.map(l=>`<button class="chip ${fLg===l?'on':''}" data-lg="${l}">${l==='all'?'All':l.toUpperCase()} <small>${l==='all'?G.length:G.filter(g=>g.lg===l).length}</small></button>`).join('');
- let list=G.filter(g=>(fLg==='all'||g.lg===fLg)&&(!fQ||[g.a,g.h,g.an,g.hn].join(' ').toLowerCase().includes(fQ))&&(!playsOnly||(isOpen(g)&&R[g.id].best&&R[g.id].best.tier!=='Pass')));
+ $('#lgs').innerHTML=(fSlot?`<button class="chip on" data-clrslot="1" aria-label="Show all start times">${esc(SLOTS.find(x=>x.k===fSlot).n)} ✕</button>`:'')+lgs.map(l=>`<button class="chip ${fLg===l?'on':''}" data-lg="${l}">${l==='all'?'All':l.toUpperCase()} <small>${l==='all'?G.length:G.filter(g=>g.lg===l).length}</small></button>`).join('');
+ const SD=fSlot&&slotDay();let list=G.filter(g=>(!fSlot||(SD&&new Date(g.t).toDateString()===SD.d&&slotOf(g.t)===fSlot))&&(fLg==='all'||g.lg===fLg)&&(!fQ||[g.a,g.h,g.an,g.hn].join(' ').toLowerCase().includes(fQ))&&(!playsOnly||(isOpen(g)&&R[g.id].best&&R[g.id].best.tier!=='Pass')));
  list.sort(sortBy==='time'?(a,b)=>new Date(a.t)-new Date(b.t):(a,b)=>(isOpen(b)-isOpen(a))||((R[b.id].best?.edge??-1)-(R[a.id].best?.edge??-1)));
  let html='',last='';
  list.forEach(g=>{if(sortBy==='time'){const d=dayOf(g.t);if(d!==last){html+=`<h2 class="day">${esc(d)}</h2>`;last=d}}html+=card(g)});
@@ -1126,6 +1174,10 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
  if(t.dataset.add){const k=t.dataset.add;slip.has(k)?slip.delete(k):slip.add(k);render()}
  else if(t.dataset.rm){slip.delete(t.dataset.rm);render()}
+ else if(t.dataset.slot){slotSel=t.dataset.slot;renderSlots()}
+ else if(t.dataset.slotp){slip=new Set(SLOTP[+t.dataset.slotp].legs.map(b=>b.k));render();$('#slip').classList.add('open');$('#slipbar').setAttribute('aria-expanded','true')}
+ else if(t.dataset.slotgames){fSlot=t.dataset.slotgames;sortBy='time';$('#sort').value='time';render();$('#slate').scrollIntoView({behavior:'smooth',block:'start'})}
+ else if(t.dataset.clrslot){fSlot=null;render()}
  else if(t.dataset.parlay){slip=new Set(PARL[+t.dataset.parlay].legs.map(b=>b.k));render();$('#slip').classList.add('open');$('#slipbar').setAttribute('aria-expanded','true')}
  else if(t.dataset.launch){slip=new Set(LT[+t.dataset.launch].legs.map(b=>b.k));render();$('#slip').classList.add('open');$('#slipbar').setAttribute('aria-expanded','true')}
  else if(t.dataset.plan){planSel=t.dataset.plan;store.set('eb-plan',planSel);renderLaunch()}
