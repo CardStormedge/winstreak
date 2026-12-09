@@ -672,7 +672,7 @@ function renderLaunch(){
   <div class="ltk">Bet $${t.st||10} to win</div><div class="ltx">${money((t.st||10)*t.D)}</div>${t.loose?'<div class="ltm" style="color:#ffc531">Big swing: includes fair-price legs, not just edges</div>':''}
   <div class="ltm">${esc([...new Set(t.legs.map(b=>({nfl:'NFL',nba:'NBA',ncaab:'College hoops',ncaaf:'College football',nhl:'NHL',mlb:'MLB'}[b.lg]||b.lg)))].join(' + '))}</div><div class="ltm">${t.sharedG?`⚠ Shares ${t.sharedG} game${t.sharedG>1?'s':''} with other tickets`:'✓ No games shared with the other tickets'}</div><div class="ltm">${t.legs.length} legs · ${amer(t.D)} · hits about 1 in ${Math.max(1,Math.round(1/t.P)).toLocaleString()}</div>
   <details><summary>See the ${t.legs.length} legs</summary><ol>${t.legs.map(b=>`<li>${esc(b.label)}${b.type!=='ML'?' ('+fA(b.odds)+')':''} <small>· ${esc(b.game)} · ${when(b.t)}</small><div class="win1">${esc(toWin(b))}</div><div class="why1">${esc(whyLeg(b))}</div></li>`).join('')}</ol></details>
-  <div class="duo"><button class="btn" data-ltk="${i}">Show ticket</button>${betLink(t.legs)}</div></div>`).join('');
+  <div class="duo"><button class="btn" data-ltk="${i}">Show ticket</button>${betLink(t.legs,t.n)}</div></div>`).join('');
  const P=buildPlans(ids)[planSel];
  document.querySelectorAll('[data-plan]').forEach(b=>{b.classList.toggle('on',b.dataset.plan===planSel);b.setAttribute('aria-pressed',b.dataset.plan===planSel)});
  if(!P||!P.items.length){$('#plan').innerHTML='';return}
@@ -684,8 +684,15 @@ function renderLaunch(){
 const BOOKS={novig:{n:'Novig',home:'https://www.novig.us'},px:{n:'ProphetX',home:'https://www.prophetx.co'}};
 let book=store.get('eb-book','novig');if(!BOOKS[book])book='novig';
 function slipText(legs){const D=legs.reduce((m,b)=>m*dec(b.odds),1);return legs.map((b,i)=>`${i+1}. ${b.label}${b.type!=='ML'?' ('+fA(b.odds)+')':''} — ${b.game}, ${when(b.t)}`).join('\n')+(legs.length>1?`\n${legs.length}-leg parlay ${amer(D)} · $10 pays ${money(10*D)}`:'')+'\nvia WinStreak'}
-function betLink(legs){const B=BOOKS[book],lgs=[...new Set(legs.map(b=>b.lg))],url=lgs.length===1&&B[lgs[0]]?B[lgs[0]]:B.home;
- return `<a class="btn bet" href="${url}" target="_blank" rel="noopener" data-copy="${esc(slipText(legs))}">Bet on ${esc(B.n)} ↗</a>`}
+function betLink(legs,name){const B=BOOKS[book],lgs=[...new Set(legs.map(b=>b.lg))],url=lgs.length===1&&B[lgs[0]]?B[lgs[0]]:B.home;
+ return `<a class="btn bet" href="${url}" target="_blank" rel="noopener" data-copy="${esc(slipText(legs))}" data-legs="${esc(legs.map(b=>b.k).join(','))}" data-n="${esc(name||'My ticket')}">Bet on ${esc(B.n)} ↗</a>`}
+// Tapping "Bet on …" also tracks the ticket, so nothing has to be written down.
+function autoTrack(keys,name){
+ keys=keys.filter(k=>BETS[k]);if(!keys.length)return false;
+ const T=tracked(),sig=[...keys].sort().join(',');
+ if(T.some(t=>!t.done&&[...t.legs].sort().join(',')===sig))return 'dup';
+ T.unshift({id:'t'+Date.now(),n:name||'My ticket',legs:keys,st:store.get('eb-stake',10),auto:BOOKS[book].n,snap:Object.fromEntries(keys.map(k=>[k,JSON.parse(JSON.stringify(BETS[k]))]))});
+ store.set('eb-track',T);return true}
 let tmr;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>t.classList.remove('on'),3500)}
 const LV=[{k:'easy',n:'Easy',s:'★',d:'2 legs, hit a lot'},{k:'medium',n:'Medium',s:'★★',d:'3 legs, solid payout'},{k:'hard',n:'Hard',s:'★★★',d:'4–5 legs, real money'},{k:'moon',n:'Moonshot',s:'☾',d:'5–10 legs, dream big'}];let labLv=store.get('eb-lablv','all');
 const byT=(a,b)=>new Date(a.t)-new Date(b.t)||String(a.game).localeCompare(String(b.game));
@@ -734,7 +741,7 @@ function showTicket(){
  <ol style="list-style:none;margin:0;padding:0">${legs.map(row).join('')}</ol>
  <div class="kv"><div><b>${amer(D)}</b><span>Odds</span></div><div><b>$${stake}</b><span>Stake</span></div><div><b>${money(stake*D)}</b><span>Pays</span></div></div>
  <p class="gm" style="margin:0;font-size:13px">${foot}</p>
- <div class="acts"><button class="btn red" id="trackit">Track this ticket</button><button class="btn" id="slippic">Save as one picture</button>${betLink(legs)}<button class="btn" data-kclose="1">Close</button></div>`;
+ <div class="acts"><button class="btn red" id="trackit">Track this ticket</button><button class="btn" id="slippic">Save as one picture</button>${betLink(legs,curTk)}<button class="btn" data-kclose="1">Close</button></div>`;
  $('#km').classList.add('on');
 }
 const DEFTRACK=[];
@@ -828,7 +835,7 @@ function renderTrack(){
   <details class="tdet" data-tn="${esc(t.n)}" ${OPENT.has(t.n)?'open':''}><summary>See all ${L.length} legs</summary><ul class="tl">${L.map(x=>`<li><div class="r1"><span>${esc(x.b.label)}</span><span class="pill p-${x.st}">${{pre:'Not started',up:'On track',down:'Behind',won:'Won',lost:'Lost',push:'Push'}[x.st]}</span></div><div class="win1">${esc(toWin(x.b))}</div>
    <div class="r2"><span>${esc(x.txt)}</span><span>${esc(x.clk)}</span></div>${x.st!=='pre'?`<div class="r2"><span>${esc(x.score||'')}</span><span>${pct(x.p)} to hit</span></div>`:''}
    <div class="bar s"><i style="width:${Math.max(2,x.p*100)}%;background:${x.st==='lost'?'#e23b3b':x.st==='won'?'#19c39a':barCol(x.p)}"></i></div>${x.b.scan&&x.b.missing?`<div class="manb">${['won','lost','push'].map(v=>`<button class="btn ${x.b.man===v?'on':''}" data-man="${i}|${esc(x.b.k)}|${v}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('')}</div>`:''}</li>`).join('')}</ul>${/^data:image\/jpeg;base64,/.test(t.img||'')?`<img class="slipimg" src="${esc(t.img)}" alt="Your bet slip photo">`:''}</details>
-  <button class="btn" data-untrack="${i}" style="min-height:40px">Stop tracking</button></div>`}).join('');
+  ${t.auto&&L.every(x=>x.st==='pre')?`<p class="gm" style="margin:8px 0 6px">Saved when you tapped Bet on ${esc(t.auto)}. Didn't place it? Remove it so your record stays honest.</p><button class="btn" data-untrack="${i}" style="min-height:40px">Didn't place it, remove</button>`:`<button class="btn" data-untrack="${i}" style="min-height:40px">Stop tracking</button>`}</div>`}).join('');
  store.set('eb-trkst',TRK_ST);$('#trks').hidden=!cards;$('#trk').innerHTML=cards;
  if(PDIRTY){PDIRTY=0;if(store.get('eb-track',null))store.set('eb-track',T)}renderPaper();
  $('#trkn').textContent=LIVE?`Updates automatically every 2 minutes. ${live} ticket${live===1?'':'s'} in play.`:`Scores as of ${SCORES_AT}. Live updates every 2 minutes once WinStreak is on your own site.`;
@@ -884,7 +891,7 @@ function parlayCard(x,i){
  return `<div class="pl ${i===0?'hero':''}"><div class="plh"><span class="tag ${x.g?'g':''}">${esc(x.tag)}</span><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p></div>
  <ol>${x.legs.map(b=>`<li><b>${esc(b.label)}</b>${b.type!=='ML'?`<span class="gm">(${fA(b.odds)})</span>`:''}<small>${esc(b.game)} · ${when(b.t)} · ${pct(b.p)} model${b.vol?' · injury watch':''}</small></li>`).join('')}</ol>
  <div class="plf"><div><b>${amer(x.D)}</b><span>Odds</span></div><div><b>$${Math.round(10*x.D)}</b><span>$10 pays</span></div><div><b>${pct(x.P)}</b><span>Hits ~1 in ${Math.max(1,Math.round(1/x.P))}</span></div></div>
- <div class="duo"><button class="btn red" data-tk="${i}">Show ticket</button>${betLink(x.legs)}</div></div>`;
+ <div class="duo"><button class="btn red" data-tk="${i}">Show ticket</button>${betLink(x.legs,x.n)}</div></div>`;
 }
 function render(){
  BETS={};const G=games();G.forEach(g=>R[g.id]=analyze(g));propBets(G);logAndGrade(G);
@@ -1015,7 +1022,10 @@ async function goLive(){
 // ---- events ----
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[data-copy]');
- if(a){const txt=a.dataset.copy;try{navigator.clipboard.writeText(txt).then(()=>toast(`Legs copied. Opening ${BOOKS[book].n}…`),()=>toast(`Opening ${BOOKS[book].n}. Copy blocked: use the slip's Copy button.`))}catch(err){toast(`Opening ${BOOKS[book].n}…`)}return}
+ if(a){const txt=a.dataset.copy,bk=BOOKS[book].n,tr=autoTrack((a.dataset.legs||'').split(',').filter(Boolean),a.dataset.n);
+  const msg=tr===true?` Saved to your Live tracker.`:tr==='dup'?' Already in your Live tracker.':'';
+  if(tr===true){$('#km').classList.remove('on');safeRender()}
+  try{navigator.clipboard.writeText(txt).then(()=>toast(`Opening ${bk}.${msg}`),()=>toast(`Opening ${bk}.${msg}`))}catch(err){toast(`Opening ${bk}.${msg}`)}return}
  const t=e.target.closest('button');if(!t)return;
  if(t.dataset.add){const k=t.dataset.add;slip.has(k)?slip.delete(k):slip.add(k);render()}
  else if(t.dataset.rm){slip.delete(t.dataset.rm);render()}
