@@ -19,7 +19,7 @@ const SPORT = {
   nhl: 'icehockey_nhl',
   mlb: 'baseball_mlb',
 };
-// 10 books bill as one region; Pinnacle sits in the EU region, so naming books is cheaper than regions=us,eu.
+// Up to 10 books bill as one region; Pinnacle sits in the EU region, so naming books is cheaper than regions=us,eu.
 const BOOKS = [...SHARP, ...RETAIL].join(',');
 
 export default async function handler(req, res) {

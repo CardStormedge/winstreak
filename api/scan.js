@@ -72,7 +72,7 @@ export default async function handler(req, res) {
     headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
     body: JSON.stringify({
       model: MODEL,
-      max_tokens: 2000,
+      max_tokens: 8000,
       tools: [TOOL],
       tool_choice: { type: 'tool', name: TOOL.name },
       messages: [{
