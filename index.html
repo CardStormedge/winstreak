@@ -90,8 +90,6 @@ button{cursor:pointer}
 #toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;font-size:15px;max-width:92vw;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
 .booksel{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}.booksel select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px}
-.kal{background:#0e7c66!important;border-color:#0e7c66!important;color:#fff!important}
-.kalrow{padding:0 14px 12px}.kalrow .btn{width:100%}
 #km{position:fixed;inset:0;z-index:40;background:#0009;display:none;align-items:flex-end;justify-content:center}
 #km.on{display:flex}html.kmo,html.kmo body{overflow:hidden}
 #km .box{background:var(--card);width:min(560px,100%);max-height:92vh;max-height:calc(100dvh - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(28px + env(safe-area-inset-bottom)) !important;border-radius:18px 18px 0 0;padding:18px 18px 24px;display:grid;gap:12px}
@@ -102,12 +100,6 @@ button{cursor:pointer}
 #km input{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font-size:16px}
 #km .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .ok{background:light-dark(#e7f6ef,#0f2a20);border-left:4px solid #0e7c66;padding:8px 12px;border-radius:6px;font-size:14px}
-.kq{background:#0b3b33;color:#e6fff7;padding:22px 0 24px}
-.kq h2{font-size:clamp(28px,4.5vw,40px);color:#fff}.kq>div>p{margin:4px 0 0;color:#a9e3d2;max-width:68ch}
-.kqg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px;margin-top:14px}
-.kqc{background:#ffffff12;border:1px solid #ffffff2e;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
-.kqc b{font:700 24px/1 "Barlow Condensed",sans-serif;color:#fff}.kqc span{font-size:13px;color:#a9e3d2}
-.kqc .btn{background:#19c39a!important;border-color:#19c39a!important;color:#03241c!important}
 .lvh{grid-column:1/-1;font-size:26px;margin-top:10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.lvh span{font:500 15px Barlow,sans-serif;color:var(--mute)}
 .trk{padding-top:22px;padding-bottom:8px}
 .trk h2{font-size:clamp(30px,4.5vw,42px);display:flex;align-items:center;gap:10px}.trk h2 i{width:12px;height:12px;border-radius:50%;background:#e23b3b;display:inline-block;animation:pl 1.4s infinite}
@@ -289,7 +281,6 @@ h1,h2{font-weight:800;font-style:italic}
 @media(min-width:900px){.pl .duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .seg button{background:rgba(255,255,255,.04)}.seg button.on{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#2b1700}
 .plan{background:rgba(255,255,255,.05)}
-.kq{background:linear-gradient(180deg,rgba(13,148,136,.18),rgba(4,5,13,0));border-top:1px solid rgba(45,212,191,.25)}
 .how{background:linear-gradient(180deg,rgba(76,29,149,.35),rgba(4,5,13,.2))}
 .plh{background:linear-gradient(135deg,#1e1b4b,#0b1033)}
 .pl.hero{border:1.5px solid rgba(251,191,36,.8);box-shadow:0 0 24px rgba(251,191,36,.25)}
@@ -334,9 +325,6 @@ h1,h2{font-weight:800;font-style:italic}
  <div id="plan"></div>
  <p class="lnote">How tickets are built: every leg is one the model rates at fair value or better, and each ticket uses the combo most likely to reach its payout. Tonight mode can use up to three legs from one game (a side, a total and a player prop), like a same-game parlay. Each ticket steers away from legs the tickets before it already used, so one bad leg doesn't sink every ticket. Big payouts are long shots by design: the "hits about 1 in…" number is the honest chance.</p>
 </div></section>
-<section class="kq" aria-labelledby="kqt"><div class="wrap"><h2 id="kqt">Kalshi quick buys</h2>
- <p>Today's best "team to win" picks. Tap to check the live Kalshi price against the model and buy in one step.</p>
- <div class="kqg" id="kqg"></div></div></section>
 <section class="wrap pp" aria-labelledby="ppt"><h2 id="ppt">Player props</h2><p>Jersey number, the number to beat, the model's lean and a live progress bar that fills as the stats come in. The black tick marks the goal. Add props to a slip to build a Monday-night-style same-game parlay.</p><div class="ppg" id="ppg"></div></section>
 <section class="wrap c65" aria-labelledby="c65t"><h2 id="c65t">65% Club</h2><p>Bets the model gives at least a 65% chance that still beat the price. They hit more often but pay less. Winning 65% only makes money when the price is right, so every bet here has passed that check.</p><div class="c65g" id="c65"></div></section>
 <section class="wrap hero">
@@ -371,7 +359,7 @@ h1,h2{font-weight:800;font-style:italic}
 <footer class="wrap foot"><p>For entertainment and research. No model wins every bet, and the snapshot lines change. Always confirm the number at your book before betting. Bet only what you can afford to lose. Problem gambling help: 1-800-522-4700 (National Problem Gambling Helpline, US).</p></footer>
 
 <button id="slipbar" aria-expanded="false" aria-controls="slip"><span><span class="n" id="slipn">0</span>Parlay slip</span><span id="slipodds">Tap + on any bet</span></button>
-<div id="km" role="dialog" aria-modal="true" aria-label="Buy on Kalshi"><div class="box" id="kbox"></div></div>
+<div id="km" role="dialog" aria-modal="true" aria-label="Details"><div class="box" id="kbox"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="scanf" accept="image/*" hidden>
 <aside id="slip" aria-label="Parlay slip"><div class="wrap" id="slipbody"></div></aside>
@@ -578,7 +566,7 @@ function card(g){
  <div class="r"><span class="tm">${esc(g.an||A)} ${sc('a',g.asc)}<small>${esc(A)}${g.ar?' · '+esc(g.ar):''}</small></span><span>${fS(g.hs!=null?-g.hs:null)}</span><span>${g.tot!=null?'o'+g.tot:'—'}</span><span>${fA(g.mla)}</span></div>
  <div class="r"><span class="tm">${esc(g.hn||H)} ${sc('h',g.hsc)}<small>@ ${esc(H)}${g.hr?' · '+esc(g.hr):''}</small></span><span>${fS(g.hs)}</span><span>${g.tot!=null?'u'+g.tot:'—'}</span><span>${fA(g.mlh)}</span></div>
  ${mkRow(g)}<div class="r md"><span>Model fair</span><span>${esc(H)} ${fS(Math.round(-r.proj*2)/2)}</span><span>${r.pTot!=null?f1(r.pTot):'—'}</span><span>${pct(r.pH)} ${esc(H)}</span></div></div>
- ${mkLine(g)}${open&&r.B.length?`<div class="bets">${r.B.map(chip).join('')}</div>`:''}${open?(()=>{const m=r.B.find(b=>b.type==='ML');return m&&KSER[g.lg]?`<div class="kalrow"><button class="btn kal" data-kal="${esc(m.k)}">Buy ${esc(m.side)} to win on Kalshi</button></div>`:''})():''}
+ ${mkLine(g)}${open&&r.B.length?`<div class="bets">${r.B.map(chip).join('')}</div>`:''}
  <details><summary>Why — ${r.F.length} factors${r.risk>1.2?' · volatile':''}</summary><ul class="fx">${r.F.map(f=>factor(f,g)).join('')}</ul>
  <div class="shop"><label>${esc(H)} spread<input inputmode="decimal" data-ov="${g.id}|hs" value="${g.hs??''}"></label><label>Total<input inputmode="decimal" data-ov="${g.id}|tot" value="${g.tot??''}"></label><label>${esc(A)} ML<input inputmode="numeric" data-ov="${g.id}|mla" value="${g.mla??''}"></label><label>${esc(H)} ML<input inputmode="numeric" data-ov="${g.id}|mlh" value="${g.mlh??''}"></label>
  <p>Line shop: type your book's numbers and the picks recalculate. ${ov[g.id]?`<button class="btn" data-reset="${g.id}">Reset</button>`:''}</p></div></details></article>`;
@@ -589,7 +577,7 @@ function ticket(b){
  <div class="nums"><span class="big">${pct(b.p)}</span><span class="gm">to hit<br>needs ${pct(imp(b.odds))}</span></div>
  <div class="meter" aria-hidden="true"><i style="width:${Math.min(100,b.edge/.08*100)}%"></i></div>
  <div class="why">${esc(r.why)}</div>
- <div class="row2"><span class="gm">Stake $${Math.round(b.stake*bank)} of $${bank}</span><button class="btn ${slip.has(b.k)?'':'red'}" data-add="${esc(b.k)}">${slip.has(b.k)?'On slip':'+ Slip'}</button></div>${betLink([b])}${b.type==='ML'&&KSER[b.lg]?`<button class="btn kal" data-kal="${esc(b.k)}">Buy on Kalshi</button>`:''}</div></div>`;
+ <div class="row2"><span class="gm">Stake $${Math.round(b.stake*bank)} of $${bank}</span><button class="btn ${slip.has(b.k)?'':'red'}" data-add="${esc(b.k)}">${slip.has(b.k)?'On slip':'+ Slip'}</button></div>${betLink([b])}</div></div>`;
 }
 let PARL=[],OPENIDS=new Set();
 function buildParlays(ids=OPENIDS){
@@ -690,56 +678,15 @@ function renderLaunch(){
  $('#plan').innerHTML=`<div class="plan"><ul>${P.items.map(i=>`<li><span><b>${money(i.st)}</b> on ${esc(i.label)}</span><span>pays ${money(i.st*i.D)} · ${pct(i.P)}</span></li>`).join('')}</ul>
  <div class="psum"><div><b>${money(spend)}</b><span>You spend</span></div><div><b>${money(best)}</b><span>If everything hits</span></div><div><b>${money(exp)}</b><span>Model's estimated return</span></div></div></div>`;
 }
-const BOOKS={dk:{n:'DraftKings',home:'https://sportsbook.draftkings.com',nfl:'https://sportsbook.draftkings.com/leagues/football/nfl',nba:'https://sportsbook.draftkings.com/leagues/basketball/nba'},
- fd:{n:'FanDuel',home:'https://sportsbook.fanduel.com',nfl:'https://sportsbook.fanduel.com/navigation/nfl',nba:'https://sportsbook.fanduel.com/navigation/nba'},
+const BOOKS={fd:{n:'FanDuel',home:'https://sportsbook.fanduel.com',nfl:'https://sportsbook.fanduel.com/navigation/nfl',nba:'https://sportsbook.fanduel.com/navigation/nba'},
  mgm:{n:'BetMGM',home:'https://sports.betmgm.com/en/sports'},cz:{n:'Caesars',home:'https://www.caesars.com/sportsbook-and-casino'},
- hr:{n:'Hard Rock Bet',home:'https://www.hardrock.bet'},kal:{n:'Kalshi',home:'https://kalshi.com'}};
-let book=store.get('eb-book','dk');if(!BOOKS[book])book='dk';
+ hr:{n:'Hard Rock Bet',home:'https://www.hardrock.bet'}};
+let book=store.get('eb-book','fd');if(!BOOKS[book])book='fd';
 function slipText(legs){const D=legs.reduce((m,b)=>m*dec(b.odds),1);return legs.map((b,i)=>`${i+1}. ${b.label}${b.type!=='ML'?' ('+fA(b.odds)+')':''} — ${b.game}, ${when(b.t)}`).join('\n')+(legs.length>1?`\n${legs.length}-leg parlay ${amer(D)} · $10 pays ${money(10*D)}`:'')+'\nvia WinStreak'}
 function betLink(legs){const B=BOOKS[book],lgs=[...new Set(legs.map(b=>b.lg))],url=lgs.length===1&&B[lgs[0]]?B[lgs[0]]:B.home;
  return `<a class="btn bet" href="${url}" target="_blank" rel="noopener" data-copy="${esc(slipText(legs))}">Bet on ${esc(B.n)} ↗</a>`}
 let tmr;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>t.classList.remove('on'),3500)}
-const KSER={nfl:1,nba:1,nhl:1,mlb:1,ncaaf:1,ncaab:1};
-let kState=null,kPin='';
-async function openKal(k){
- const b=BETS[k],g=games().find(x=>x.id===b?.gid);if(!b||!g)return;
- const home=b.side===g.h,opp=home?g.a:g.h,name=home?g.hn:g.an;
- kState={b,g};$('#km').classList.add('on');
- $('#kbox').innerHTML=`<h2>Buy ${esc(b.side)} on Kalshi</h2><p class="gm">Finding the live Kalshi market for ${esc(b.game)}…</p>`;
- try{
-  const [mr,sr]=await Promise.all([fetch(`/api/kalshi?action=find&lg=${b.lg}&team=${encodeURIComponent(b.side)}&opp=${encodeURIComponent(opp)}&teamName=${encodeURIComponent(name||'')}`),fetch('/api/kalshi?action=status')]);
-  const ct=mr.headers.get('content-type')||'';if(!ct.includes('json'))throw new Error('offline');
-  const m=await mr.json(),s=await sr.json().catch(()=>({}));
-  if(!mr.ok){kalMsg(m.error||'No Kalshi market found for this game yet.');return}
-  kState.m=m;kState.s=s;kalForm();
- }catch(e){kalMsg('Kalshi trading switches on once WinStreak is live on your Vercel site with your Kalshi key added. Inside Claude\'s preview it can\'t reach Kalshi.')}
-}
-function kalMsg(t){$('#kbox').innerHTML=`<h2>Kalshi</h2><p class="warn">${esc(t)}</p><button class="btn" data-kclose="1">Close</button>`}
-function kalForm(){
- const {b,m,s}=kState,price=m.yes_ask||m.yes_bid||50,edge=b.p-price/100,stake=Math.max(1,Math.round(b.stake*bank)),cnt=Math.max(1,Math.floor(stake*100/price));
- $('#kbox').innerHTML=`<h2>${esc(m.team)} to win</h2><p class="gm" style="margin:0">${esc(m.title||b.game)} · <b>${s.env==='prod'?'Real money':'Demo (paper trading)'}</b>${s.balance!=null?` · Balance $${Number(s.balance).toFixed(2)}`:''}</p>
- <div class="kv"><div><b>${price}¢</b><span>Kalshi price</span></div><div><b>${pct(b.p)}</b><span>Model chance</span></div><div><b style="color:${edge>=0?'var(--pos)':'var(--neg)'}">${edge>=0?'+':''}${Math.round(edge*100)}¢</b><span>Edge per contract</span></div></div>
- ${edge<.01?'<p class="warn">Kalshi\'s price is at or above the model\'s chance. There\'s no edge here right now, so skip or wait for a better price.</p>':''}
- <div class="row3"><label>Contracts<input id="kc" inputmode="numeric" value="${cnt}"></label><label>Max price ¢<input id="kp" inputmode="numeric" value="${price}"></label><label>PIN<input id="kpin" type="password" autocomplete="off" value="${esc(kPin)}"></label></div>
- <p class="gm" id="kcost" style="margin:0"></p>
- <p class="gm" style="margin:0;font-size:13px">Each contract pays $1 if ${esc(m.team)} wins. The order fills all at once at your max price or better, or not at all. Limits: $${s.maxOrder??25} per order, $${s.dailyMax??100} per day.</p>
- <div class="acts"><button class="btn kal" id="kgo">Buy YES</button><button class="btn" data-kclose="1">Cancel</button></div><div id="kres"></div>`;
- kalCost();
-}
-function kalCost(){const c=num($('#kc')?.value)||0,p=num($('#kp')?.value)||0;if($('#kcost'))$('#kcost').innerHTML=`Cost <b>$${(c*p/100).toFixed(2)}</b> · pays <b>$${c.toFixed(0)}</b> if they win`}
-async function kalGo(){
- const c=Math.floor(num($('#kc').value)||0),p=Math.round(num($('#kp').value)||0);kPin=$('#kpin').value;
- const btn=$('#kgo');btn.disabled=true;btn.textContent='Placing…';
- try{const r=await fetch('/api/kalshi?action=order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:kPin,ticker:kState.m.ticker,count:c,price:p})});
-  const d=await r.json();
-  if(!r.ok)throw new Error(d.error||'Order failed');
-  const f=d.order?.fill_count??0;
-  $('#kres').innerHTML=`<p class="ok">${f>0?`Filled ${f} contract${f>1?'s':''} of ${esc(kState.m.team)} to win.`:'Order sent but not filled at your price. Nothing was spent.'} ${d.env==='prod'?'':'(Demo account)'}</p>`;
-  btn.textContent='Done';
- }catch(e){$('#kres').innerHTML=`<p class="warn">${esc(e.message)}</p>`;btn.disabled=false;btn.textContent='Buy YES'}
-}
 const LV=[{k:'easy',n:'Easy',s:'★',d:'2 legs, hit a lot'},{k:'medium',n:'Medium',s:'★★',d:'3 legs, solid payout'},{k:'hard',n:'Hard',s:'★★★',d:'4–5 legs, real money'},{k:'moon',n:'Moonshot',s:'☾',d:'5–10 legs, dream big'}];let labLv=store.get('eb-lablv','all');
-let tmode=store.get('eb-tmode','dk');
 const byT=(a,b)=>new Date(a.t)-new Date(b.t)||String(a.game).localeCompare(String(b.game));
 function toWin(b){
  if(b.missing)return 'Open this game in your betting app to see the exact leg.';
@@ -769,30 +716,23 @@ function whyLeg(b){
 }
 function showTicket(){
  const legs=[...slip].map(k=>BETS[k]).filter(Boolean).sort(byT);if(!legs.length){toast('Add bets to your slip first');return}
- const G=games(),D=legs.reduce((m,b)=>m*dec(b.odds),1),stake=store.get('eb-stake',10),K=tmode==='kal';
- const hl=t=>`<b style="background:${K?'#19c39a':'var(--gold)'};color:${K?'#03241c':'#2b1700'};padding:2px 8px;border-radius:6px;white-space:nowrap">${esc(t)}</b>`;
+ const G=games(),D=legs.reduce((m,b)=>m*dec(b.odds),1),stake=store.get('eb-stake',10);
+ const hl=t=>`<b style="background:var(--gold);color:#2b1700;padding:2px 8px;border-radius:6px;white-space:nowrap">${esc(t)}</b>`;
  const row=(b,i)=>{const g=G.find(x=>x.id===b.gid)||{},A=g.an||g.a,H=g.hn||g.h,nm=c=>c===g.h?H:c===g.a?A:c,team=nm(b.side);
   let how;
-  if(b.type==='Prop'){const pr=b.prop,S=STAT[pr.stat];how=K?`<b>Player props</b> (if Kalshi lists it) → ${esc(pr.player)} ${S.l} → ${hl(pr.stat==='anyTD'?'YES':(pr.side==='Over'?'YES over ':'NO over ')+pr.line)}`:`Under <b>PLAYER PROPS</b> → ${esc(pr.player)} ${S.l} → tap ${hl(pr.stat==='anyTD'?'Anytime TD '+fA(pr.odds):pr.side+' '+pr.line+' ('+fA(pr.odds)+')')}`}
-  else if(!K){const col=b.type==='Spread'?'SPREAD':b.type==='Total'?'TOTAL':'MONEYLINE';
+  if(b.type==='Prop'){const pr=b.prop,S=STAT[pr.stat];how=`Under <b>PLAYER PROPS</b> → ${esc(pr.player)} ${S.l} → tap ${hl(pr.stat==='anyTD'?'Anytime TD '+fA(pr.odds):pr.side+' '+pr.line+' ('+fA(pr.odds)+')')}`}
+  else{const col=b.type==='Spread'?'SPREAD':b.type==='Total'?'TOTAL':'MONEYLINE';
    const tap=b.type==='Spread'?`${team} ${fS(b.line)}`:b.type==='Total'?`${b.side==='Over'?'O':'U'} ${b.line}`:`${team} ${fA(b.odds)}`;
    how=`Under <b>${col}</b> tap ${hl(tap)}`}
-  else{const cap=Math.max(1,Math.floor(b.p*100)-1);
-   if(b.type==='ML')how=`<b>Game winner</b> → ${hl('YES · '+team)}`;
-   else if(b.type==='Total')how=`<b>Total points</b> → "Over ${b.line}" → ${hl(b.side==='Over'?'YES':'NO')}`;
-   else{const N=Math.abs(b.line),fav=b.line<0?team:nm(b.side===g.h?g.a:g.h);how=`<b>Spread</b> → "${esc(fav)} to win by over ${N}" → ${hl(b.line<0?'YES':'NO')}`}
-   how+=`<div class="gm" style="font-size:14px;margin-top:4px">Pay up to <b>${cap}¢</b> per contract. Above that, the edge is gone.</div>`}
   const tm=new Date(b.t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}),head=i===0||tm!==new Date(legs[i-1].t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})?`<li class="tgrp">🕒 ${esc(tm)} start</li>`:'';
   return `${head}<li style="padding:12px 0;border-bottom:1px solid var(--line)"><div style="font:700 22px/1.1 'Barlow Condensed',sans-serif">${i+1}. ${esc(A)} @ ${esc(H)}</div><div class="gm">${esc(g.lg?.toUpperCase()||'')} · ${when(b.t)}</div><div style="margin-top:6px;font-size:17px">${how}</div><div class="win1"><b>To win:</b> ${esc(toWin(b))}</div><div class="why1"><b>Why:</b> ${esc(whyLeg(b))}</div></li>`};
- const foot=K?`On Kalshi a parlay is called a <b>Combo</b>, and it's mobile app only. Open each game, tap <b>+ Combo</b>, add every leg, then review the quote and place it. If Kalshi doesn't have the exact number, pick the closest one. You can also buy each leg on its own.`
-  :`In the betslip choose <b>Parlay</b>${legs.length>1?'':' or Straight'}, type $${stake}, then tap Place Bet. Odds may have moved a little since these picks were made, and that's normal.`;
- $('#kbox').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>My ticket</h2><span class="lg">${legs.length>1?(K?legs.length+'-LEG COMBO':legs.length+'-LEG PARLAY'):'STRAIGHT BET'}</span></div>
- <div class="seg" style="margin:0;max-width:none;grid-template-columns:1fr 1fr"><button data-tmode="dk" class="${K?'':'on'}" style="color:inherit;border-color:var(--line)">DraftKings<small>Sportsbook</small></button><button data-tmode="kal" class="${K?'on':''}" style="color:inherit;border-color:var(--line)">Kalshi<small>Prediction market</small></button></div>
- <p class="gm" style="margin:0">Screenshot this, open ${K?'the Kalshi app and search each game':'your sportsbook app'}, and tap each one.${legs.length>2?` <b>Scroll down to see all ${legs.length} legs ↓</b>`:''}</p>
+ const foot=`In the betslip choose <b>Parlay</b>${legs.length>1?'':' or Straight'}, type $${stake}, then tap Place Bet. Odds may have moved a little since these picks were made, and that's normal.`;
+ $('#kbox').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>My ticket</h2><span class="lg">${legs.length>1?legs.length+'-LEG PARLAY':'STRAIGHT BET'}</span></div>
+ <p class="gm" style="margin:0">Screenshot this, open your sportsbook app, and tap each one.${legs.length>2?` <b>Scroll down to see all ${legs.length} legs ↓</b>`:''}</p>
  <ol style="list-style:none;margin:0;padding:0">${legs.map(row).join('')}</ol>
- <div class="kv"><div><b>${amer(D)}</b><span>Odds</span></div><div><b>$${stake}</b><span>Stake</span></div><div><b>${money(stake*D)}</b><span>${K?'About pays':'Pays'}</span></div></div>
+ <div class="kv"><div><b>${amer(D)}</b><span>Odds</span></div><div><b>$${stake}</b><span>Stake</span></div><div><b>${money(stake*D)}</b><span>Pays</span></div></div>
  <p class="gm" style="margin:0;font-size:13px">${foot}</p>
- <div class="acts"><button class="btn red" id="trackit">Track this ticket</button>${(()=>{const sv=book;book=K?'kal':(book==='kal'?'dk':book);const l=betLink(legs);book=sv;return l})()}<button class="btn" data-kclose="1">Close</button></div>`;
+ <div class="acts"><button class="btn red" id="trackit">Track this ticket</button><button class="btn" id="slippic">Save as one picture</button>${betLink(legs)}<button class="btn" data-kclose="1">Close</button></div>`;
  $('#km').classList.add('on');
 }
 const DEFTRACK=[];
@@ -803,7 +743,7 @@ function remFrac(g){if(g.state==='post')return 0;if(!g.period)return 1;const[n,l
 function legLive(b,g){
  if(b.missing&&b.man)return{st:b.man,p:b.man==='won'?1:b.man==='lost'?0:.5,txt:'Marked by you',clk:'',score:g.hsc!=null?`${g.a} ${g.asc} – ${g.h} ${g.hsc}`:''};
  if(b.missing&&b.scan)return{st:'pre',p:.5,txt:`WinStreak can't follow this one automatically. Tap Won, Lost or Push when it settles.${g.hsc!=null?' Score: '+g.a+' '+g.asc+' – '+g.h+' '+g.hsc:''}`,clk:''};
- if(b.missing)return{st:'pre',p:.5,txt:`Couldn't load this leg's details. Check it in your Kalshi or DraftKings app.${g.hsc!=null?' Score: '+g.a+' '+g.asc+' – '+g.h+' '+g.hsc:''}`,clk:''};
+ if(b.missing)return{st:'pre',p:.5,txt:`Couldn't load this leg's details. Check it in your betting app.${g.hsc!=null?' Score: '+g.a+' '+g.asc+' – '+g.h+' '+g.hsc:''}`,clk:''};
  if(b.type==='Prop'){const x=propLive(b,g);return{st:x.st,p:x.p,txt:`#${x.jersey||'—'} ${b.prop.player}: ${x.txt}`,clk:g.state==='post'?'Final':g.state==='in'?`Q${g.period||''} ${g.clock||''}`:'',score:g.hsc!=null?`${g.a} ${g.asc} – ${g.h} ${g.hsc}`:''}}
  if(g.hsc==null||g.state==='pre'||!g.state)return{st:'pre',p:b.p,txt:`Starts ${when(g.t)}`,clk:''};
  const r=remFrac(g),home=b.side===g.h,ts=+(home?g.hsc:g.asc),os=+(home?g.asc:g.hsc),sd=SD[g.lg]||12,tsd=TSD[g.lg]||14;let p,txt;
@@ -905,8 +845,7 @@ function render(){
  $('#rail').innerHTML=picks.length?picks.slice(0,10).map(ticket).join(''):'<p class="gm">Nothing clears the bar. Passing is a winning bet too.</p>';
  {const si=scopeIds();PARL=buildParlays(si.size?si:OPENIDS);$('#labsc').textContent=scopeSel==='tonight'&&si.size?'· tonight':'· all week'}
  PARL;$('#lvchips').innerHTML=[{k:'all',n:'All',s:''},...LV].map(l=>`<button class="chip ${labLv===l.k?'on':''}" data-lv="${l.k}">${l.n}${l.s?' '+l.s:''} <small>${l.k==='all'?PARL.length:PARL.filter(x=>x.lv===l.k).length}</small></button>`).join('');renderLaunch();renderTrack();renderCard();render65();renderProps();
- {const seen=new Set(),ml=Object.values(BETS).filter(b=>b.type==='ML'&&OPENIDS.has(b.gid)&&KSER[b.lg]&&b.edge>0).sort((a,b)=>b.edge-a.edge).filter(b=>!seen.has(b.gid)&&seen.add(b.gid)).slice(0,6);
-  $('#kqg').innerHTML=ml.length?ml.map(b=>`<div class="kqc"><b>${esc(b.side)} to win</b><span>${esc(b.game)} · ${when(b.t)}</span><span>Model ${pct(b.p)} · ${TL[b.tier]}</span><button class="btn" data-kal="${esc(b.k)}">Buy on Kalshi</button></div>`).join(''):'<p>No moneyline edges right now.</p>'}$('#lab').innerHTML=PARL.length?LV.filter(l=>labLv==='all'||labLv===l.k).map(l=>{const cards=PARL.map((x,i)=>x.lv===l.k?parlayCard(x,i):'').join('');return cards?`<h3 class="lvh">${l.n} <span>${l.s} · ${l.d}</span></h3>${cards}`:''}).join(''):'<p class="gm">Not enough edges right now to build a parlay worth betting. Check back after the next refresh.</p>';
+ $('#lab').innerHTML=PARL.length?LV.filter(l=>labLv==='all'||labLv===l.k).map(l=>{const cards=PARL.map((x,i)=>x.lv===l.k?parlayCard(x,i):'').join('');return cards?`<h3 class="lvh">${l.n} <span>${l.s} · ${l.d}</span></h3>${cards}`:''}).join(''):'<p class="gm">Not enough edges right now to build a parlay worth betting. Check back after the next refresh.</p>';
  const lgs=['all',...new Set(G.map(g=>g.lg))];
  $('#lgs').innerHTML=lgs.map(l=>`<button class="chip ${fLg===l?'on':''}" data-lg="${l}">${l==='all'?'All':l.toUpperCase()} <small>${l==='all'?G.length:G.filter(g=>g.lg===l).length}</small></button>`).join('');
  let list=G.filter(g=>(fLg==='all'||g.lg===fLg)&&(!fQ||[g.a,g.h,g.an,g.hn].join(' ').toLowerCase().includes(fQ))&&(!playsOnly||(isOpen(g)&&R[g.id].best&&R[g.id].best.tier!=='Pass')));
@@ -926,7 +865,7 @@ function renderSlip(){
  $('#slipodds').textContent=legs.length?`${legs.length>1?'Parlay ':''}${amer(D)}`:'Tap + on any bet';
  const same=legs.length!==new Set(legs.map(b=>b.gid)).size, vol=legs.some(b=>b.vol), weak=legs.filter(b=>b.tier==='Pass').length;
  $('#slipbody').innerHTML=`<h2 style="font-size:28px">Parlay slip</h2>
- ${legs.length?legs.map(b=>`<div class="leg"><span><b>${esc(b.label)}</b><small>${when(b.t)} · ${esc(b.game)} · ${TL[b.tier]} · ${pct(b.p)} model</small></span><b>${fA(b.odds)}</b><button data-rm="${esc(b.k)}" aria-label="Remove leg">✕</button>${b.type==='ML'&&KSER[b.lg]?`<button class="btn kal" style="grid-column:1/-1" data-kal="${esc(b.k)}">Buy ${esc(b.side)} on Kalshi</button>`:''}</div>`).join(''):'<p class="gm">Empty. Add bets from any game, or let WinStreak build one.</p>'}
+ ${legs.length?legs.map(b=>`<div class="leg"><span><b>${esc(b.label)}</b><small>${when(b.t)} · ${esc(b.game)} · ${TL[b.tier]} · ${pct(b.p)} model</small></span><b>${fA(b.odds)}</b><button data-rm="${esc(b.k)}" aria-label="Remove leg">✕</button></div>`).join(''):'<p class="gm">Empty. Add bets from any game, or let WinStreak build one.</p>'}
  ${legs.length?`<div class="sum"><div><span>Odds</span><b>${amer(D)}</b></div><div><span>Pays on $${stake}</span><b>$${(stake*D).toFixed(2)}</b></div><div><span>Model hit chance</span><b>${pct(P)}</b></div><div><span>Book implies</span><b>${pct(1/D)}</b></div><div><span>Expected value</span><b style="color:${P*D-1>=0?'var(--pos)':'var(--neg)'}">${P*D-1>=0?'+':''}${Math.round((P*D-1)*100)}%</b></div></div>`:''}
  ${same?'<p class="warn">Two legs from the same game. Many books block or reprice same-game legs, and they move together.</p>':''}
  ${weak?`<p class="warn">${weak} leg${weak>1?'s are':' is'} a Pass. Each weak leg drags the whole parlay toward the book's edge.</p>`:''}
@@ -934,7 +873,7 @@ function renderSlip(){
  ${legs.length>4?'<p class="warn">5+ legs: even good picks rarely all hit. Two or three strong legs is the sweet spot.</p>':''}
  ${legs.length?`<div class="acts">${betLink(legs)}<label class="booksel">My book <select id="book">${Object.entries(BOOKS).map(([k,v])=>`<option value="${k}" ${k===book?'selected':''}>${v.n}</option>`).join('')}</select></label></div><p class="gm" style="margin:0;font-size:13px">Tapping copies every leg, then opens ${esc(BOOKS[book].n)}. Find each game, tap the lines, and you're set. Prices can differ a little from book to book.</p>`:''}
  ${legs.length?`<button class="btn red" id="ticket" style="width:100%;min-height:54px;font-size:18px">Show my ticket (to screenshot)</button>`:''}
- <div class="acts"><button class="btn red" id="auto2">Build best 2-leg</button><button class="btn" id="auto3">Build best 3-leg</button><button class="btn" id="copy">Copy slip</button><button class="btn" id="clear">Clear</button>
+ <div class="acts"><button class="btn red" id="auto2">Build best 2-leg</button><button class="btn" id="auto3">Build best 3-leg</button><button class="btn" id="copy">Copy slip</button>${legs.length?'<button class="btn" id="slippic">One picture</button>':''}<button class="btn" id="clear">Clear</button>
  <label class="gm">Stake $ <input id="stake" inputmode="decimal" value="${stake}"></label><label class="gm">Bankroll $ <input id="bank" inputmode="decimal" value="${bank}"></label></div>`;
 }
 function autoBuild(n){
@@ -1035,11 +974,8 @@ document.addEventListener('click',e=>{
  else if(t.dataset.launch){slip=new Set(LT[+t.dataset.launch].legs.map(b=>b.k));render();$('#slip').classList.add('open');$('#slipbar').setAttribute('aria-expanded','true')}
  else if(t.dataset.plan){planSel=t.dataset.plan;store.set('eb-plan',planSel);renderLaunch()}
  else if(t.dataset.scope){scopeSel=t.dataset.scope;store.set('eb-scope',scopeSel);render()}
- else if(t.dataset.kal)openKal(t.dataset.kal);
  else if(t.dataset.kclose){$('#km').classList.remove('on')}
- else if(t.id==='kgo')kalGo();
  else if(t.id==='ticket'){curTk='My ticket';showTicket()}
- else if(t.dataset.tmode){tmode=t.dataset.tmode;store.set('eb-tmode',tmode);showTicket()}
  else if(t.id==='trackit'){const T=tracked();T.unshift({n:curTk,legs:[...slip],st:store.get('eb-stake',10),snap:Object.fromEntries([...slip].filter(k=>BETS[k]).map(k=>[k,JSON.parse(JSON.stringify(BETS[k]))]))});store.set('eb-track',T);render();$('#km').classList.remove('on');toast('Tracking it. See Live tracker at the top.');scrollTo({top:0,behavior:'smooth'})}
  else if(t.id==='alerts'){try{if(!window.Notification){toast('This browser can\'t do pop-up alerts. You\'ll still see flashes and banners here.')}else Notification.requestPermission().then(r=>toast(r==='granted'?'Alerts on. You\'ll get a pop-up when a leg wins or loses.':'Alerts blocked. Flashes and banners still show on this page.'))}catch(e){}}
  else if(t.dataset.untrack){const T=tracked();T.splice(+t.dataset.untrack,1);store.set('eb-track',T);render()}
@@ -1062,11 +998,10 @@ document.addEventListener('change',e=>{
  if(t.dataset.ov){const[id,f]=t.dataset.ov.split('|');const v=num(t.value);ov[id]={...(ov[id]||{}),[f]:v};store.set('eb-ov',ov);render()}
  else if(t.id==='stake'){store.set('eb-stake',num(t.value)||10);renderSlip()}
  else if(t.id==='bank'){bank=num(t.value)||500;store.set('eb-bank',bank);render()}
- else if(t.id==='book'){book=t.value;store.set('eb-book',book);tmode=book==='kal'?'kal':'dk';store.set('eb-tmode',tmode);render()}
+ else if(t.id==='book'){book=t.value;store.set('eb-book',book);render()}
  else if(t.id==='sort'){sortBy=t.value;render()}
  else if(t.id==='plays'){playsOnly=t.checked;render()}
 });
-document.addEventListener('input',e=>{if(e.target.id==='kc'||e.target.id==='kp')kalCost()});
 $('#km').addEventListener('click',e=>{if(e.target.id==='km')$('#km').classList.remove('on')});
 new MutationObserver(()=>{document.documentElement.classList.toggle('kmo',$('#km').classList.contains('on'));if($('#km').classList.contains('on'))$('#km .box')&&($('#km .box').scrollTop=0)}).observe($('#km'),{attributes:true,attributeFilter:['class']});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#km').classList.remove('on')});
@@ -1097,7 +1032,62 @@ async function showSync(){const T=tracked();if(!T.length){toast('Track a ticket 
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.id==='sendph')showSync();else if(t.id==='kclose')$('#km').classList.remove('on')});
 addEventListener('hashchange',importSync);
 
-// ---- Scan a bet slip: snap or pick a photo of any slip (Kalshi, DraftKings, FanDuel…) and track it live ----
+// ---- One-picture ticket: any parlay, even 40+ legs, packed into a single image with a QR code that loads it into WinStreak ----
+function loadQR(){return new Promise(ok=>{if(window.qrcode)return ok(true);const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';sc.onload=()=>ok(!!window.qrcode);sc.onerror=()=>ok(false);document.head.appendChild(sc)})}
+async function ticketLink(legs,name,stake){const T=[{n:name,st:stake,legs:legs.map(b=>b.k),snap:Object.fromEntries(legs.map(b=>[b.k,slim(b)]))}];
+ const z=window.CompressionStream?'z':'p';return `${location.origin}${location.pathname}#sync=${z}${b64u.to(await zip(JSON.stringify(T)))}`}
+const cmp=v=>new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(v);
+const bigOdds=D=>D-1>=1e5?'+'+cmp((D-1)*100):amer(D),bigMoney=v=>v>=1e6?'$'+cmp(v):money(v),chance=p=>p>=.001?pct(p):'1 in '+cmp(Math.round(1/p));
+function fitFont(x,t,w,wt,max,min,fam){let z=max;x.font=`${wt} ${z}px ${fam}`;while(z>min&&x.measureText(t).width>w){z--;x.font=`${wt} ${z}px ${fam}`}return fitText(x,t,w)}
+function fitText(x,t,w){t=String(t);if(x.measureText(t).width<=w)return t;while(t.length>1&&x.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'}
+let PIC=null;
+async function slipPicture(){
+ const legs=[...slip].map(k=>BETS[k]).filter(Boolean).sort(byT);if(!legs.length){toast('Add bets to your slip first');return}
+ const G=games(),D=legs.reduce((m,b)=>m*dec(b.odds),1),P=legs.reduce((m,b)=>m*(b.p||.5),1),stake=store.get('eb-stake',10),n=legs.length;
+ try{await document.fonts?.ready}catch(e){}
+ // QR that opens WinStreak with this ticket loaded (skipped if the ticket is too big for one code)
+ let qr=null;try{if(await loadQR()){const q=qrcode(0,'L');q.addData(await ticketLink(legs,n>1?n+'-leg parlay':'Straight bet',stake),'Byte');q.make();qr=q.getModuleCount()<=105?q:null}}catch(e){qr=null}
+ const W=1080,pad=44,cols=n<=10?1:n<=30?2:3,gap=18,cw=(W-pad*2-gap*(cols-1))/cols,rowH=cols===1?92:cols===2?80:70,rows=Math.ceil(n/cols);
+ const qs=qr?Math.min(440,Math.max(210,qr.getModuleCount()*3.6)):0,headH=268,listH=rows*rowH+16,footH=qr?qs+40:96,H=headH+listH+footH;
+ const c=document.createElement('canvas'),s=2;c.width=W*s;c.height=H*s;const x=c.getContext('2d');x.scale(s,s);
+ const NAVY='#0b1424',ORANGE='#FF5A1F',INK='#0b1424',MUTE='#5b6577',LINE='#e3e7ee',BC='"Barlow Condensed",Barlow,sans-serif',BR='Barlow,system-ui,sans-serif';
+ x.fillStyle='#fff';x.fillRect(0,0,W,H);
+ // header band
+ x.fillStyle=NAVY;x.fillRect(0,0,W,headH);
+ x.textBaseline='alphabetic';x.font=`italic 800 54px ${BC}`;x.fillStyle='#fff';x.fillText('WIN',pad,78);const ww=x.measureText('WIN').width;x.fillStyle=ORANGE;x.fillText('STREAK',pad+ww,78);
+ x.font=`700 30px ${BC}`;x.fillStyle='#ffd27a';x.textAlign='right';x.fillText(n>1?`${n}-LEG PARLAY`:'STRAIGHT BET',W-pad,74);x.textAlign='left';
+ const stats=[[bigOdds(D),'Odds'],['$'+stake,'Stake'],[bigMoney(stake*D),'Pays'],[chance(P),'Model hit chance']],sw=(W-pad*2)/4;
+ stats.forEach(([v,l],i)=>{const sx=pad+i*sw;x.fillStyle='#ffffff14';x.fillRect(sx,112,sw-12,116);x.fillStyle='#fff';x.fillText(fitFont(x,v,sw-36,700,44,26,BC),sx+16,178);x.fillStyle='#b9c3d6';x.font=`500 17px ${BR}`;x.fillText(l,sx+16,210)});
+ // legs, filled down each column
+ legs.forEach((b,i)=>{const col=Math.floor(i/rows),r=i%rows,lx=pad+col*(cw+gap),ly=headH+12+r*rowH,g=G.find(y=>y.id===b.gid)||{};
+  if(r)x.fillStyle=LINE,x.fillRect(lx,ly,cw,1);
+  const big=cols===1?30:cols===2?26:23,small=cols===1?18:cols===2?16:14,top=ly+rowH*.47,bot=ly+rowH*.8;
+  x.fillStyle=ORANGE;x.font=`700 ${big}px ${BC}`;const num=(i+1)+'.';x.fillText(num,lx,top);const nw=Math.max(x.measureText(n+'.').width,x.measureText(num).width)+8;
+  const odds=fA(b.odds);x.font=`700 ${big}px ${BC}`;const ow=x.measureText(odds).width;x.fillStyle=INK;x.textAlign='right';x.fillText(odds,lx+cw,top);x.textAlign='left';
+  const lab=String(b.label).replace(/ [+−-]\d{3,}$/,'');x.fillText(fitFont(x,lab,cw-nw-ow-12,700,big,Math.round(big*.72),BC),lx+nw,top);
+  x.fillStyle=MUTE;x.font=`500 ${small}px ${BR}`;const sub=`${b.game||((g.a||'')+' @ '+(g.h||''))} · ${String(b.lg||'').toUpperCase()} · ${when(b.t)}`;x.fillText(fitText(x,sub,cw-nw),lx+nw,bot)});
+ // footer
+ const fy=headH+listH;x.fillStyle=LINE;x.fillRect(pad,fy,W-pad*2,2);
+ if(qr){const m=qr.getModuleCount(),q=qs,cell=q/(m+4);x.fillStyle='#fff';x.fillRect(pad,fy+20,q,q);x.fillStyle='#000';
+  for(let r=0;r<m;r++)for(let k=0;k<m;k++)if(qr.isDark(r,k))x.fillRect(pad+(k+2)*cell,fy+20+(r+2)*cell,Math.ceil(cell),Math.ceil(cell));
+  x.fillStyle=INK;x.font=`700 30px ${BC}`;x.fillText('Scan to load this ticket in WinStreak',pad+q+28,fy+80);
+  x.fillStyle=MUTE;x.font=`500 18px ${BR}`;x.fillText('Point any phone camera here. Every leg loads into the Live tracker.',pad+q+28,fy+114)}
+ else{x.fillStyle=MUTE;x.font=`500 18px ${BR}`;x.fillText('Upload this picture to WinStreak’s Scan slip to track every leg.',pad,fy+44)}
+ x.fillStyle=MUTE;x.font=`500 15px ${BR}`;const ty=qr?fy+160:fy+76,tx=qr?pad+qs+28:pad;
+ x.fillText(`Made ${new Date().toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})} · winstreak.now · Odds can move. Confirm at your book.`,tx,ty);
+ const blob=await new Promise(ok=>c.toBlob(ok,'image/png'));if(!blob){toast('Couldn’t make the picture on this browser.');return}
+ if(PIC?.url)URL.revokeObjectURL(PIC.url);PIC={blob,url:URL.createObjectURL(blob),name:`winstreak-${n}-leg-${n>1?'parlay':'bet'}.png`};
+ $('#kbox').innerHTML=`<h2>Your ticket, one picture</h2><p class="gm" style="margin:0">All ${n} leg${n>1?'s':''} on one image.${qr?' The QR code loads the whole ticket into WinStreak on any phone.':''}</p>
+ <img src="${PIC.url}" alt="WinStreak ticket with ${n} legs" style="width:100%;border-radius:12px;border:1px solid var(--line)">
+ <div class="acts" style="display:grid;gap:10px"><button class="btn red" id="picsave" style="min-height:50px">Save or share picture</button><button class="btn" id="ticket">Back to ticket</button><button class="btn" id="kclose">Close</button></div>`;
+ $('#km').classList.add('on');
+}
+async function savePicture(){if(!PIC)return;const f=new File([PIC.blob],PIC.name,{type:'image/png'});
+ try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],title:'My WinStreak ticket'});return}}catch(e){if(e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=PIC.url;a.download=PIC.name;document.body.appendChild(a);a.click();a.remove();toast('Picture saved.')}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.id==='slippic')slipPicture();else if(t.id==='picsave')savePicture()});
+
+// ---- Scan a bet slip: snap or pick a photo of any slip (any sportsbook) and track it live ----
 const SALI={JAX:['JAC'],JAC:['JAX'],LAR:['LA'],LA:['LAR'],WSH:['WAS'],WAS:['WSH'],NY:['NYK'],NYK:['NY'],GS:['GSW'],GSW:['GS'],SA:['SAS'],SAS:['SA'],NO:['NOP'],NOP:['NO'],UTAH:['UTA'],UTA:['UTAH'],PHX:['PHO'],PHO:['PHX'],BKN:['BRK'],BRK:['BKN']};
 const sameTm=(x,y)=>{x=String(x||'').toUpperCase().trim();y=String(y||'').toUpperCase().trim();return !!x&&!!y&&(x===y||(SALI[x]||[]).includes(y))};
 let SCAN=null;
@@ -1140,7 +1130,7 @@ async function scanFile(file){
 function showScan(){
  const j=SCAN.raw,G=games().slice().sort((a,b)=>new Date(a.t)-new Date(b.t)),day=new Date().toLocaleDateString([], {month:'short',day:'numeric'});
  const opts=(r)=>`<option value="">Not on WinStreak's board (I'll mark it myself)</option>`+G.filter(g=>!r.l.league||r.l.league==='other'||g.lg===r.l.league).map(g=>`<option value="${esc(g.id)}" ${g.id===r.gid?'selected':''}>${esc(g.a)} @ ${esc(g.h)} · ${esc(when(g.t))}</option>`).join('');
- const rows=SCAN.rows.map((r,i)=>{const b=scanLeg(r.l,G.find(g=>g.id===r.gid),i);return `<li><b>${esc(r.l.text||b.label)}</b>${r.l.odds!=null?`<span class="gm">${esc(fA(num(r.l.odds)))}${r.l.price_cents?` (${esc(r.l.price_cents)}¢ on Kalshi)`:''}</span>`:''}
+ const rows=SCAN.rows.map((r,i)=>{const b=scanLeg(r.l,G.find(g=>g.id===r.gid),i);return `<li><b>${esc(r.l.text||b.label)}</b>${r.l.odds!=null?`<span class="gm">${esc(fA(num(r.l.odds)))}${r.l.price_cents?` (${esc(r.l.price_cents)}¢)`:''}</span>`:''}
   ${b.missing?`<span class="wn">⚠ Can't follow this one live. You'll tap Won or Lost when it settles.</span>`:`<span class="ok">✓ Following ${esc(b.label)} · ${esc(b.game)} live</span>`}
   <select data-sg="${i}" aria-label="Game for this leg">${opts(r)}</select><button class="btn" data-srm="${i}" style="min-height:36px;font-size:14px">Remove leg</button></li>`}).join('');
  const multi=SCAN.rows.length>1;

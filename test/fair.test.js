@@ -40,7 +40,7 @@ const event = {
       { key: 'spreads', outcomes: [{ name: 'Chicago Bears', price: -105, point: -3 }, { name: 'Jacksonville Jaguars', price: -105, point: 3 }] },
       { key: 'totals', outcomes: [{ name: 'Over', price: -102, point: 47.5 }, { name: 'Under', price: -108, point: 47.5 }] },
     ] },
-    { key: 'draftkings', title: 'DraftKings', markets: [
+    { key: 'betmgm', title: 'BetMGM', markets: [
       { key: 'h2h', outcomes: [{ name: 'Chicago Bears', price: -160 }, { name: 'Jacksonville Jaguars', price: 135 }] },
       { key: 'spreads', outcomes: [{ name: 'Chicago Bears', price: -110, point: -3 }, { name: 'Jacksonville Jaguars', price: -110, point: 3 }] },
     ] },
@@ -57,7 +57,7 @@ test('summarize uses Pinnacle as fair and finds the best retail price', () => {
   near(s.fair.ml.home, 0.580);
   assert.deepEqual({ price: s.best.ml.away.price, book: s.best.ml.away.book }, { price: 150, book: 'FanDuel' });
   near(s.best.ml.away.ev, 0.05, 0.002);            // 42% at +150 ≈ +5% EV
-  assert.equal(s.best.spread.home.book, 'DraftKings'); // only books at -3 compare; FanDuel is at -2.5
+  assert.equal(s.best.spread.home.book, 'BetMGM'); // only books at -3 compare; FanDuel is at -2.5
   assert.equal(s.fair.total.point, 47.5);
   assert.deepEqual(s.best.total, {}); // no retail book posted a total: no best price
   assert.equal(s.juice.total, null);
