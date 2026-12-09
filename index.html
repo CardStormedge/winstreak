@@ -299,6 +299,7 @@ h1,h2{font-weight:800;font-style:italic}
 .seg.scope{grid-template-columns:repeat(2,minmax(0,1fr));max-width:380px;margin:12px 0 18px}
 .why1{margin-top:6px;font-size:13.5px;line-height:1.35;color:#c4c9ea;background:rgba(255,255,255,.04);border-left:3px solid #a78bfa;padding:6px 9px;border-radius:6px}.why1 b{color:#fbbf24}
 .tgrp{list-style:none;margin:14px 0 0;padding:6px 10px;border-radius:8px;background:rgba(251,191,36,.14);color:#fbbf24;font:700 15px/1.2 Barlow,sans-serif;letter-spacing:.02em}
+.pt{padding-top:24px}.ptm{margin-top:14px}.ptbar{position:relative;height:16px;overflow:visible}.ptbar u{position:absolute;top:-5px;bottom:-5px;width:3px;background:#fff;border-radius:2px}.ptv{margin:10px 0 0;color:var(--mute)}.ptv b{color:inherit}.pt .acts{margin-top:12px}
 .tsum{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0 2px;font-weight:700;font-size:15px}.tsum .tin{background:#fbbf24;color:#2b1700;padding:3px 10px;border-radius:999px}
 .tnext{font-size:13.5px;color:#c4c9ea;margin-bottom:6px}
 .tdet summary{cursor:pointer;font-weight:700;padding:8px 0;color:#a78bfa;list-style:none}.tdet summary::before{content:'▸ '}.tdet[open] summary::before{content:'▾ '}
@@ -313,6 +314,7 @@ h1,h2{font-weight:800;font-style:italic}
 </div></div>
 
 <section class="wrap trk" id="trks" hidden><h2><i aria-hidden="true"></i>Live tracker <span class="trkb"><button class="btn" id="scanbtn2">📸 Scan slip</button><button class="btn" id="sendph">📲 Send to my phone</button><button class="btn" id="alerts">🔔 Alerts</button></span></h2><p id="trkn"></p><div class="trkg" id="trk"></div></section>
+<section class="wrap pt" id="pts" aria-labelledby="ptt"><h2 id="ptt">Paper test</h2><p>Every ticket you track is graded here when its games end, with no money involved. Single legs tell you more than whole parlays: at standard odds, legs need to win about 52.4% of the time to break even.</p><div id="pt"></div></section>
 <section class="launch" aria-labelledby="ltitle"><svg class="orbits" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.07)"><ellipse cx="980" cy="120" rx="520" ry="150"/><ellipse cx="980" cy="120" rx="360" ry="104"/><ellipse cx="980" cy="120" rx="210" ry="62"/></g><circle cx="980" cy="120" r="26" fill="#fbbf24" opacity=".22"/><circle cx="980" cy="120" r="12" fill="#ffe7a3" opacity=".55"/><circle cx="770" cy="132" r="5" fill="#60a5fa" opacity=".7"/><circle cx="1288" cy="60" r="7" fill="#f472b6" opacity=".6"/><circle cx="525" cy="190" r="4" fill="#a78bfa" opacity=".6"/></svg><div class="wrap">
  <div class="lhd"><svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><defs><radialGradient id="hsS" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#fff7d6"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#b45309"/></radialGradient></defs><ellipse cx="29" cy="29" rx="27" ry="11" fill="none" stroke="rgba(255,255,255,.22)"/><ellipse cx="29" cy="29" rx="18" ry="7" fill="none" stroke="rgba(255,255,255,.3)"/><circle cx="29" cy="29" r="7.5" fill="url(#hsS)"/><circle cx="29" cy="29" r="12" fill="#fbbf24" opacity=".12"/><circle cx="47" cy="25" r="3" fill="#60a5fa"/><circle cx="6" cy="31" r="2.4" fill="#f472b6"/></svg>
  <div><h2 id="ltitle">Today's launch card</h2><p class="lsub" id="lsub">Four $10 tickets, built fresh from today's board.</p></div></div>
@@ -757,6 +759,46 @@ const barCol=p=>p>=.6?'#19c39a':p>=.35?'#ffc531':'#e23b3b';
 const TRK_ST=store.get('eb-trkst',{}),OPENT=new Set();
 function notify(m){toast(m);try{if(window.Notification&&Notification.permission==='granted')new Notification('WinStreak',{body:m})}catch(e){}}
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList?.contains('tdet')){d.open?OPENT.add(d.dataset.tn):OPENT.delete(d.dataset.tn)}},true);
+// ---- Paper test: grade every tracked ticket and leg, keep the history even after a ticket is untracked ----
+let PDIRTY=0,PRESET=0;
+const tid=t=>t.id||(t.n+'|'+t.legs.join(','));
+function paperSettle(t,L){
+ t.res=t.res||{};
+ L.forEach(x=>{if((x.st==='won'||x.st==='lost'||x.st==='push')&&!x.b.missing&&t.res[x.b.k]!==x.st){t.res[x.b.k]=x.st;PDIRTY=1}});
+ if(t.done)return;
+ const dead=L.some(x=>t.res[x.b.k]==='lost'),all=L.every(x=>t.res[x.b.k]);
+ if(!dead&&!all)return;
+ const st=+t.st||10,D=L.reduce((m,x)=>m*(t.res[x.b.k]==='push'?1:dec(x.b.odds??-110)),1),pushes=L.some(x=>t.res[x.b.k]==='push');
+ const result=dead?'L':'W',pay=dead?0:(t.pay&&!pushes?+t.pay:st*D);
+ t.done={result,at:new Date().toLocaleDateString('en-CA')};PDIRTY=1;
+ const A=store.get('eb-paper',[]);if(A.some(a=>a.id===tid(t)))return;
+ A.push({id:tid(t),n:t.n,at:t.done.at,st,result,profit:Math.round((pay-st)*100)/100,pay:Math.round(pay*100)/100,legs:L.map(x=>({k:x.b.k,label:x.b.label,odds:x.b.odds??-110,res:t.res[x.b.k]||null}))});
+ store.set('eb-paper',A);
+}
+function paperStats(){
+ const A=store.get('eb-paper',[]),seen=new Set(A.map(a=>a.id)),legs=[];
+ A.forEach(a=>a.legs.forEach(l=>{if(l.res)legs.push(l)}));
+ tracked().forEach(t=>{if(seen.has(tid(t))||!t.res)return;Object.entries(t.res).forEach(([k,res])=>{const b=BETS[k]||t.snap?.[k];legs.push({k,label:b?.label||k,odds:b?.odds??-110,res})})});
+ const lw=legs.filter(l=>l.res==='won').length,ll=legs.filter(l=>l.res==='lost').length,lp=legs.filter(l=>l.res==='push').length,graded=legs.filter(l=>l.res!=='push');
+ const be=graded.length?graded.reduce((s,l)=>s+imp(l.odds),0)/graded.length:.524;
+ const tw=A.filter(a=>a.result==='W').length,tl=A.length-tw,staked=A.reduce((s,a)=>s+a.st,0),profit=A.reduce((s,a)=>s+a.profit,0);
+ const open=tracked().filter(t=>!t.done&&!seen.has(tid(t))).length,best=A.filter(a=>a.result==='W').sort((x,y)=>y.profit-x.profit)[0];
+ return{A,lw,ll,lp,be,tw,tl,staked,profit,open,best,rate:lw+ll?lw/(lw+ll):null};
+}
+function renderPaper(){
+ const S=paperStats(),n=S.lw+S.ll,sgn=v=>(v>=0?'+':'−')+'$'+Math.abs(Math.round(v)).toLocaleString();
+ if(!S.A.length&&!n){$('#pt').innerHTML=`<p class="gm">No graded tickets yet. Build a parlay, tap <b>Show ticket</b>, then <b>Track this ticket</b>. It's graded here automatically when the games end.${S.open?` ${S.open} ticket${S.open>1?'s are':' is'} waiting on games now.`:''}</p>`;return}
+ const verdict=n<30?`Early days: ${n} leg${n===1?'':'s'} graded. Give it at least 30 before reading much into it.`:S.rate>=S.be+.02?`Beating break-even by ${f1((S.rate-S.be)*100)} points. That's what a real edge looks like.`:S.rate>=S.be?'Right around break-even. Keep tracking.':`Below break-even by ${f1((S.be-S.rate)*100)} points. The picks aren't paying for the juice yet.`;
+ const w=S.rate==null?0:S.rate*100;
+ $('#pt').innerHTML=`<div class="rcs"><div><b>${S.tw}–${S.tl}</b><span>Ticket record</span></div><div><b>${S.rate==null?'—':pct(S.rate)}</b><span>Leg win rate (${S.lw}–${S.ll}${S.lp?'–'+S.lp:''})</span></div><div><b style="color:${S.profit>=0?'var(--pos)':'var(--neg)'}">${sgn(S.profit)}</b><span>Paper profit on ${money(S.staked)} staked</span></div><div><b>${S.open}</b><span>Tickets still in play</span></div></div>
+ <div class="ptm"><div class="bar ptbar" role="img" aria-label="Leg win rate ${S.rate==null?'not yet known':pct(S.rate)}, break-even ${pct(S.be)}"><i style="width:${Math.max(2,w)}%;background:${S.rate!=null&&S.rate>=S.be?'#19c39a':'#e23b3b'}"></i><u style="left:${S.be*100}%"></u></div><p class="ptv"><b>${esc(verdict)}</b> Break-even for these legs is ${pct(S.be)}.${S.best?` Biggest cash: ${esc(S.best.n)}, ${sgn(S.best.profit)}.`:''}</p></div>
+ ${S.A.length?`<details><summary>Every graded ticket (${S.A.length})</summary><ul class="rcl">${[...S.A].reverse().map(a=>`<li><span>${a.result==='W'?'✅':'❌'} ${esc(a.n)} · ${a.legs.length} leg${a.legs.length>1?'s':''}</span><span>${esc(a.at)} · $${a.st} → ${sgn(a.profit)} · legs ${a.legs.filter(l=>l.res==='won').length}–${a.legs.filter(l=>l.res==='lost').length}</span></li>`).join('')}</ul></details>`:''}
+ <div class="acts"><button class="btn" id="ptcopy">Copy results</button><button class="btn" id="ptreset">${PRESET?'Tap again to erase':'Start over'}</button></div>`;
+}
+function paperText(){const S=paperStats();return `WinStreak paper test\nTickets: ${S.tw}-${S.tl}\nLegs: ${S.lw}-${S.ll}${S.lp?'-'+S.lp:''} (${S.rate==null?'n/a':pct(S.rate)} vs ${pct(S.be)} break-even)\nPaper profit: ${(S.profit>=0?'+':'-')}$${Math.abs(Math.round(S.profit))} on $${Math.round(S.staked)} staked`}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id==='ptcopy'){navigator.clipboard?.writeText(paperText()).then(()=>toast('Results copied.'),()=>toast('Copy blocked on this browser.'))}
+ else if(t.id==='ptreset'){if(!PRESET){PRESET=1;renderPaper();setTimeout(()=>{PRESET=0;renderPaper()},4000)}else{PRESET=0;store.set('eb-paper',[]);const T=tracked();T.forEach(x=>{delete x.res;delete x.done});if(store.get('eb-track',null))store.set('eb-track',T);renderPaper();toast('Paper test cleared.')}}});
 function renderTrack(){
  const T=tracked(),G=games();let live=0;
  let dirty=0;T.forEach(t=>{t.snap=t.snap||{};t.legs.forEach(k=>{if(BETS[k]&&!t.snap[k]){t.snap[k]=JSON.parse(JSON.stringify(BETS[k]));dirty=1}})});if(dirty&&store.get('eb-track',null))store.set('eb-track',T);
@@ -764,6 +806,7 @@ function renderTrack(){
  const cards=T.map((t,i)=>{const legs=t.legs.map(k=>BETS[k]||t.snap?.[k]||stub(k)).sort(byT);if(!legs.length)return'';
   const L=legs.map(b=>({b,...legLive(b,G.find(x=>x.id===b.gid)||{})}));
   if(L.some(x=>x.st!=='pre'))live++;
+  if(LIVE)paperSettle(t,L);
   const D=legs.reduce((m,b)=>m*dec(b.odds),1),P=L.reduce((m,x)=>m*x.p,1),dead=L.some(x=>x.st==='lost'),cash=L.every(x=>x.st==='won');
   const head=dead?`Busted · ${esc(L.find(x=>x.st==='lost').b.label)} lost`:cash?'Cashed!':`${L.filter(x=>x.st==='up'||x.st==='won').length} of ${L.length} legs on track`;
   const won=L.filter(x=>x.st==='won'||x.st==='push').length,lost=L.filter(x=>x.st==='lost').length,inN=won+lost,liveN=L.filter(x=>x.st==='up'||x.st==='down').length,pre=L.filter(x=>x.st==='pre');
@@ -781,6 +824,7 @@ function renderTrack(){
    <div class="bar s"><i style="width:${Math.max(2,x.p*100)}%;background:${x.st==='lost'?'#e23b3b':x.st==='won'?'#19c39a':barCol(x.p)}"></i></div>${x.b.scan&&x.b.missing?`<div class="manb">${['won','lost','push'].map(v=>`<button class="btn ${x.b.man===v?'on':''}" data-man="${i}|${esc(x.b.k)}|${v}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('')}</div>`:''}</li>`).join('')}</ul>${/^data:image\/jpeg;base64,/.test(t.img||'')?`<img class="slipimg" src="${esc(t.img)}" alt="Your bet slip photo">`:''}</details>
   <button class="btn" data-untrack="${i}" style="min-height:40px">Stop tracking</button></div>`}).join('');
  store.set('eb-trkst',TRK_ST);$('#trks').hidden=!cards;$('#trk').innerHTML=cards;
+ if(PDIRTY){PDIRTY=0;if(store.get('eb-track',null))store.set('eb-track',T)}renderPaper();
  $('#trkn').textContent=LIVE?`Updates automatically every 2 minutes. ${live} ticket${live===1?'':'s'} in play.`:`Scores as of ${SCORES_AT}. Live updates every 2 minutes once WinStreak is on your own site.`;
 }
 function logAndGrade(G){
@@ -975,7 +1019,7 @@ document.addEventListener('click',e=>{
  else if(t.dataset.scope){scopeSel=t.dataset.scope;store.set('eb-scope',scopeSel);render()}
  else if(t.dataset.kclose){$('#km').classList.remove('on')}
  else if(t.id==='ticket'){curTk='My ticket';showTicket()}
- else if(t.id==='trackit'){const T=tracked();T.unshift({n:curTk,legs:[...slip],st:store.get('eb-stake',10),snap:Object.fromEntries([...slip].filter(k=>BETS[k]).map(k=>[k,JSON.parse(JSON.stringify(BETS[k]))]))});store.set('eb-track',T);render();$('#km').classList.remove('on');toast('Tracking it. See Live tracker at the top.');scrollTo({top:0,behavior:'smooth'})}
+ else if(t.id==='trackit'){const T=tracked();T.unshift({id:'t'+Date.now(),n:curTk,legs:[...slip],st:store.get('eb-stake',10),snap:Object.fromEntries([...slip].filter(k=>BETS[k]).map(k=>[k,JSON.parse(JSON.stringify(BETS[k]))]))});store.set('eb-track',T);render();$('#km').classList.remove('on');toast('Tracking it. See Live tracker at the top.');scrollTo({top:0,behavior:'smooth'})}
  else if(t.id==='alerts'){try{if(!window.Notification){toast('This browser can\'t do pop-up alerts. You\'ll still see flashes and banners here.')}else Notification.requestPermission().then(r=>toast(r==='granted'?'Alerts on. You\'ll get a pop-up when a leg wins or loses.':'Alerts blocked. Flashes and banners still show on this page.'))}catch(e){}}
  else if(t.dataset.untrack){const T=tracked();T.splice(+t.dataset.untrack,1);store.set('eb-track',T);render()}
  else if(t.dataset.tk){curTk=PARL[+t.dataset.tk].n;slip=new Set(PARL[+t.dataset.tk].legs.map(b=>b.k));render();showTicket()}
@@ -1145,8 +1189,8 @@ function saveScan(){
  if(!SCAN?.rows.length){toast('No legs left on this slip.');return}
  const G=games(),n=$('#sn').value.trim()||'My slip',st=num($('#ss').value)||10,pay=num($('#sp').value),T=tracked();
  const legs=SCAN.rows.map((r,i)=>scanLeg(r.l,G.find(g=>g.id===r.gid),i));
- if($('#sstr')?.checked&&legs.length>1)legs.slice().reverse().forEach((b,i)=>T.unshift({n:`${n} · ${b.label}`,st:Math.round(st/legs.length*100)/100,legs:[b.k],snap:{[b.k]:b},img:SCAN.img}));
- else T.unshift({n,st,pay:pay||undefined,legs:legs.map(b=>b.k),snap:Object.fromEntries(legs.map(b=>[b.k,b])),img:SCAN.img});
+ if($('#sstr')?.checked&&legs.length>1)legs.slice().reverse().forEach((b,i)=>T.unshift({id:'t'+Date.now()+'-'+i,n:`${n} · ${b.label}`,st:Math.round(st/legs.length*100)/100,legs:[b.k],snap:{[b.k]:b},img:SCAN.img}));
+ else T.unshift({id:'t'+Date.now(),n,st,pay:pay||undefined,legs:legs.map(b=>b.k),snap:Object.fromEntries(legs.map(b=>[b.k,b])),img:SCAN.img});
  store.set('eb-track',T);SCAN=null;$('#km').classList.remove('on');render();toast('Tracking it. See Live tracker at the top.');scrollTo({top:0,behavior:'smooth'})}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
  if(t.id==='scanbtn'||t.id==='scanbtn2'){$('#scanf').value='';$('#scanf').click()}
