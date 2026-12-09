@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WinStreak Pro</title>
+<meta name="description" content="WinStreak Pro: the fair price on every line, the slip scanner, unlimited live tracking and big one-picture tickets.">
+<meta property="og:title" content="WinStreak Pro"><meta property="og:description" content="See what the book is really charging you, on every bet."><meta property="og:image" content="https://winstreak.now/thumb.png"><meta property="og:url" content="https://winstreak.now/pro">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{--night:#070a1c;--deep:#0d1233;--panel:#131a45;--ink:#eef0fa;--mute:#a3abc9;--line:#2a3366;--flame:#ff5a1f;--gold:#fbbf24;--fair:#67e8f9;--violet:#a78bfa}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--fair);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px)}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;margin:0;line-height:1.02}
+h1{font-style:italic;font-weight:800;font-size:clamp(42px,6.4vw,80px);letter-spacing:-.5px;max-width:14ch}
+h2{font-style:italic;font-weight:800;font-size:clamp(34px,4.6vw,54px);max-width:18ch}
+h3{font-weight:700;font-size:24px}
+p{margin:0}
+.lead{font-size:clamp(18px,2vw,21px);color:#d6daee;max-width:56ch}
+.mute{color:var(--mute)}
+
+/* top bar */
+.bar{border-bottom:1px solid #ffffff14}
+.bar .wrap{display:flex;align-items:center;gap:16px;min-height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.wm{font:italic 800 32px/0.9 "Barlow Condensed",sans-serif;letter-spacing:.5px;display:flex;flex-wrap:wrap;align-items:baseline}.wm i{font-style:inherit;color:#fff}.wm b{color:var(--flame);font-weight:800}
+.wm small{flex-basis:100%;font:600 12px/1.3 Barlow,sans-serif;letter-spacing:.3px;color:#e8c9b0;margin-top:4px}
+.bar nav{margin-left:auto;display:flex;gap:10px;align-items:center}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font:700 17px Barlow,sans-serif;text-decoration:none;border:1px solid #ffffff38;background:#ffffff0d;color:#fff;cursor:pointer}
+.btn:hover{background:#ffffff1a}
+.btn.hot{background:var(--flame);border-color:var(--flame);color:#fff}
+.btn.hot:hover{background:#ff6f3a}
+.bar .btn{min-height:42px;padding:0 16px;font-size:15px}
+
+
+.top{padding:clamp(48px,7vw,88px) 0 24px;background:radial-gradient(1000px 420px at 80% -10%,#3b2a8a55,transparent 70%)}
+.top .lead{margin-top:20px}
+.launch{display:inline-block;margin-top:26px;padding:10px 16px;border-radius:12px;background:#fbbf241a;border:1px solid #fbbf2466;color:#ffe3a3;font-weight:600}
+.cycle{display:inline-flex;margin-top:40px;border:1px solid var(--line);border-radius:14px;padding:4px;background:var(--deep)}
+.cycle button{border:0;background:none;color:var(--mute);font:700 17px Barlow,sans-serif;padding:10px 18px;border-radius:10px;cursor:pointer;min-height:44px}
+.cycle button[aria-pressed=true]{background:#fff;color:var(--night)}
+.cycle small{font-weight:600;color:var(--gold);margin-left:6px}
+.cycle button[aria-pressed=true] small{color:#b45309}
+.plans{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px;margin-top:22px;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:22px;padding:30px;background:var(--deep);display:flex;flex-direction:column}
+.plan.pro{background:linear-gradient(165deg,#24164a,#121a4a 55%,#0f1640);border-color:#6d4fd1;box-shadow:0 30px 80px #0009}
+.plan h2{font-size:40px;max-width:none}
+.price{margin-top:14px;display:flex;align-items:baseline;gap:8px}
+.price b{font:italic 800 64px/1 "Barlow Condensed",sans-serif}
+.price span{color:var(--mute)}
+.per{color:var(--mute);min-height:1.6em}
+.plan ul{list-style:none;margin:26px 0 28px;padding:0;display:grid;gap:14px}
+.plan li{padding-left:30px;position:relative;color:#d6daee}
+.plan li::before{content:"";position:absolute;left:2px;top:.45em;width:14px;height:8px;border-left:3px solid var(--fair);border-bottom:3px solid var(--fair);transform:rotate(-45deg)}
+.plan li b{color:#fff}
+.plan li.soon{color:var(--mute)}
+.plan li.soon::before{width:10px;height:10px;border:2px solid var(--mute);border-radius:50%;transform:none;top:.5em;left:3px}
+.plan li em{font-style:normal;font-size:14px;color:var(--gold);margin-left:6px}
+.plan .btn{margin-top:auto;width:100%}
+.pro .everything{color:#fff;font-weight:600;margin-top:22px}
+.qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
+.qa p{color:#c9cee6;margin-top:8px}
+#waitlist{display:none;margin-top:22px;padding:18px 20px;border-radius:14px;border:1px solid #67e8f966;background:#67e8f912}
+#waitlist.on{display:block}
+#waitlist a{color:var(--fair);font-weight:600}
+footer{padding:36px 0 56px;border-top:1px solid #ffffff10;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+section{padding:clamp(56px,8vw,96px) 0;border-top:1px solid #ffffff10;margin-top:clamp(56px,8vw,96px)}
+@media (max-width:900px){.plans,.qa{grid-template-columns:1fr}}
+@media (max-width:640px){.bar nav .btn:not(.hot){display:none}.wm{font-size:26px;flex-wrap:nowrap}.wm small{display:none}.plan{padding:24px 20px}}
+</style></head>
+<body>
+<header class="bar"><div class="wrap">
+ <a class="logo" href="/" aria-label="WinStreak home"><svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="lgP" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff1c1"/><stop offset=".35" stop-color="#fbbf24"/><stop offset=".7" stop-color="#ea580c"/><stop offset="1" stop-color="#431407"/></radialGradient><linearGradient id="lgR" x1="0" x2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient><radialGradient id="lgG"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><path d="M4 30 A21 8 -18 0 1 44 18" fill="none" stroke="url(#lgR)" stroke-width="2.2" opacity=".55"/><circle cx="24" cy="24" r="13" fill="url(#lgP)"/><path d="M44 18 A21 8 -18 0 1 4 30" fill="none" stroke="url(#lgR)" stroke-width="2.6"/><circle cx="41.5" cy="24.2" r="4" fill="url(#lgG)"/><circle cx="41.5" cy="24.2" r="1.4" fill="#fff"/></svg><span class="wm"><i>WIN</i><b>STREAK</b><small>Smarter bets. Every game.</small></span></a>
+ <nav><a class="btn" href="/">Open the app</a><a class="btn hot" href="#plans">See plans</a></nav>
+</div></header>
+
+<main>
+<div class="top"><div class="wrap">
+ <h1>See what every bet really costs you.</h1>
+ <p class="lead">WinStreak is free for picks, parlays and the scoreboard. Pro adds the tools that show you the house's cut on every line, track every ticket you play and read any slip from a photo.</p>
+ <p class="launch">Launch offer: every Pro feature is free while WinStreak launches. Sign up now and your price is locked in for as long as you stay.</p>
+
+ <div class="cycle" role="group" aria-label="Billing"><button type="button" data-cycle="monthly" aria-pressed="false">Monthly</button><button type="button" data-cycle="yearly" aria-pressed="true">Yearly<small id="save"></small></button></div>
+
+ <div class="plans" id="plans">
+  <div class="plan">
+   <h2>Free</h2>
+   <div class="price"><b>$0</b></div>
+   <p class="per">Always free</p>
+   <ul>
+    <li><b>Every game, every line</b> for the NFL, NBA, college football and basketball, NHL and MLB</li>
+    <li><b>Star-rated picks</b> with the reasons: injuries, rest, weather and the model</li>
+    <li><b>Parlay Lab</b> with ready-made 2 to 10 leg tickets</li>
+    <li><b>The parlay slip</b> with the true chance of hitting</li>
+    <li><b>Live tracking</b> for one ticket at a time</li>
+   </ul>
+   <a class="btn" href="/">Use WinStreak free</a>
+  </div>
+  <div class="plan pro">
+   <h2>Pro</h2>
+   <div class="price"><b id="amt"></b><span id="unit"></span></div>
+   <p class="per" id="per"></p>
+   <p class="everything">Everything in Free, plus:</p>
+   <ul>
+    <li><b>The fair price on every line</b>, with the juice stripped out and the book's cut shown</li>
+    <li><b>The best price</b> across the apps you use, side by side</li>
+    <li><b>The slip scanner:</b> snap any bet slip and every leg is tracked</li>
+    <li><b>Unlimited live tracking</b> for every ticket you play</li>
+    <li><b>One-picture tickets</b> for parlays up to 40+ legs, with a QR code to share</li>
+    <li class="soon">Beat-the-close tracking on every bet you log <em>Coming soon</em></li>
+    <li class="soon">Alerts when a price moves in your favor <em>Coming soon</em></li>
+   </ul>
+   <a class="btn hot" id="go" href="/api/pro?plan=yearly">Get Pro</a>
+   <div id="waitlist" role="status">Pro checkout opens in a few days. Every Pro feature is already free in the app, so <a href="/">jump in now</a>. Want your locked-in price? <a href="mailto:michaeldavis.wm@gmail.com?subject=WinStreak%20Pro%20founding%20price">Email Michael</a> and you're on the list.</div>
+  </div>
+ </div>
+</div></div>
+
+<section><div class="wrap">
+ <h2>Before you sign up</h2>
+ <div class="qa">
+  <div><h3>Will Pro make me win?</h3><p>No app can promise that, and WinStreak won't. Pro shows you the real price, so you stop overpaying and only bet when the number is worth it.</p></div>
+  <div><h3>Can I cancel?</h3><p>Anytime. You keep Pro until the end of the period you already paid for.</p></div>
+  <div><h3>Does WinStreak take my bets?</h3><p>No. WinStreak never holds your money. You place every bet yourself in the app you choose.</p></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <p>WinStreak, Orange Beach, Alabama. For people 21 and over. Bet only what you can afford to lose.</p>
+ <p>Problem gambling help: 1-800-522-4700</p>
+</div></footer>
+
+<script>
+(()=>{
+ // Edit prices here.
+ const PRICE={monthly:14.99,yearly:119};
+ const $=id=>document.getElementById(id);
+ const save=Math.round((1-PRICE.yearly/(PRICE.monthly*12))*100);
+ $('save').textContent=' save '+save+'%';
+ function set(c){
+  document.querySelectorAll('[data-cycle]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cycle===c));
+  $('amt').textContent='$'+(c==='yearly'?PRICE.yearly:PRICE.monthly);
+  $('unit').textContent=c==='yearly'?'a year':'a month';
+  $('per').textContent=c==='yearly'?'That’s $'+(PRICE.yearly/12).toFixed(2)+' a month, billed once a year':'Billed monthly. Cancel anytime.';
+  $('go').href='/api/pro?plan='+c;
+ }
+ document.querySelectorAll('[data-cycle]').forEach(b=>b.addEventListener('click',()=>set(b.dataset.cycle)));
+ set('yearly');
+ if(new URLSearchParams(location.search).has('waitlist')){$('waitlist').classList.add('on');$('plans').scrollIntoView()}
+})();
+</script>
+</body></html>
