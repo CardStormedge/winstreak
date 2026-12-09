@@ -5,6 +5,8 @@ Smarter bets. Every game.
 ## Files
 - `index.html` — the whole app
 - `partners.html` — the partner pitch page at winstreak.now/partners (add `?for=prophetx` or `?for=novig` to personalize it)
+- `pro.html` — the WinStreak Pro pricing page at winstreak.now/pro (prices are set at the top of its script)
+- `api/pro.js` — sends "Get Pro" to your checkout page
 - `vercel.json` — serves pages without the .html ending
 - `api/espn.js` — backup proxy for live ESPN data
 - `api/scan.js` — bet-slip scanner (reads a photo of any slip so the Live tracker can follow it)
@@ -44,3 +46,9 @@ Cost: each fresh pull is 3 credits per league (moneyline, spread, total from 9 b
 With the 10-minute cache that's at most about 18 credits an hour per league while people are
 on the site. Raise `ODDS_CACHE_SECONDS` if the free credits run out too fast.
 Without the key, the site works exactly as before.
+
+## Turn on Pro checkout
+1. In Stripe: Product catalog → add "WinStreak Pro" with a $14.99 monthly price and a $119 yearly price
+   (or whatever pro.html shows), then create a Payment Link for each.
+2. Vercel → Environment Variables: `PRO_MONTHLY_URL` and `PRO_YEARLY_URL` = those two links. Redeploy.
+Until then, "Get Pro" shows a note that every Pro feature is free during launch, with a way to email you.
