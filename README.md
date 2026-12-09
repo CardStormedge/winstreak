@@ -7,6 +7,8 @@ Smarter bets. Every game.
 - `api/espn.js` — backup proxy for live ESPN data
 - `api/kalshi.js` — Kalshi bridge (finds the game market, places your orders)
 - `api/scan.js` — bet-slip scanner (reads a photo of any slip so the Live tracker can follow it)
+- `api/odds.js` — sharp odds feed (fair no-vig price, juice and best price at each book)
+- `lib/fair.js` — the fair-odds math (`npm test` checks it)
 - `package.json` — tells Vercel the API files are modern JavaScript
 
 ## Put it online (Vercel)
@@ -37,3 +39,16 @@ max price, and per-order and daily dollar limits are enforced on the server.
 
 Legs on games WinStreak follows update live. Anything else (another sport, a market WinStreak
 doesn't list) still goes in the ticket, and you tap Won, Lost or Push when it settles.
+
+## Turn on the sharp odds feed (fair prices)
+1. Sign up at the-odds-api.com and copy your API key. The free plan is fine for testing.
+2. Vercel → Project → Settings → Environment Variables, add `ODDS_API_KEY` = that key.
+   Optional: `ODDS_CACHE_SECONDS` (default 600) sets how long one pull is reused.
+3. Redeploy. Each game card gets a **No-vig fair** row (the true odds with the juice removed,
+   from Pinnacle when it has the game, otherwise the median of all books) and a line under it
+   with the juice you're paying and the best moneyline price at each book, with its EV.
+
+Cost: each fresh pull is 3 credits per league (moneyline, spread, total from 10 books).
+With the 10-minute cache that's at most about 18 credits an hour per league while people are
+on the site. Raise `ODDS_CACHE_SECONDS` if the free credits run out too fast.
+Without the key, the site works exactly as before.

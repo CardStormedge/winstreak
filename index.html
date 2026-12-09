@@ -192,6 +192,7 @@ button{cursor:pointer}
 .sc{font:700 22px "Barlow Condensed",sans-serif}
 .r.md{border-top:1px dashed var(--line);font-size:14px;color:var(--pos);font-weight:600}
 .r.md span:first-child{color:var(--mute);font-weight:500}
+.r.mkf{color:var(--ink)}.mkl{padding:2px 14px 8px;font-size:12.5px;line-height:1.5;color:var(--mute)}.mkl .hj{color:var(--neg);font-weight:600}.mkl .pe{color:var(--pos);font-weight:700}.mkl .te{color:var(--gold);font-weight:600}
 .bets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 14px 12px}
 .bt{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:7px 8px;text-align:left;display:flex;flex-direction:column;gap:1px;min-height:64px}
 .bt .k{font-size:12px;color:var(--mute)}
@@ -559,6 +560,13 @@ function factor(f,g){
  return `<li><span class="fk">${esc(f.k)}</span><span>${esc(f.t)}</span><span class="fv ${c}">${esc(v)}</span></li>`;
 }
 function chip(b){return `<button class="bt t-${b.tier.toLowerCase()} ${slip.has(b.k)?'on':''}" data-add="${esc(b.k)}" aria-pressed="${slip.has(b.k)}"><span class="k">${b.type} · ${TL[b.tier]}</span><b>${esc(b.label)}</b><span>${pct(b.p)} hit · ${b.ev>=0?'+':''}${Math.round(b.ev*100)}% EV</span></button>`}
+const P0=p=>Math.round(p*100)+'%';
+function mkRow(g){const f=g.mk?.fair;if(!f)return'';const H=g.h;
+ return `<div class="r md mkf"><span>No-vig fair</span><span title="${f.spread?esc(H+' '+fS(f.spread.point)+' covers'):''}">${f.spread?`${esc(H)} ${P0(f.spread.home)}`:'—'}</span><span title="${f.total?'Over '+f.total.point:''}">${f.total?`o ${P0(f.total.over)}`:'—'}</span><span>${f.ml?`${P0(f.ml.home)} ${esc(H)}`:'—'}</span></div>`}
+function mkLine(g){const m=g.mk;if(!m?.fair)return'';const src=(m.fair.ml||m.fair.spread||m.fair.total).src,bits=[`Fair via ${esc(src)}`];
+ const ju=m.juice?.ml??m.juice?.spread;if(ju!=null)bits.push(`<span class="${ju>.05?'hj':''}">Juice ~${f1(ju*100)}%</span>`);
+ const bm=m.best?.ml||{};[['away',g.a],['home',g.h]].forEach(([s,ab])=>{const b=bm[s];if(b)bits.push(`Best ${esc(ab)} ${fA(b.price)} ${esc(b.book)} <span class="${b.ev>=.03?'pe':b.ev>=0?'te':''}">${b.ev>=0?'+':'−'}${f1(Math.abs(b.ev*100))}% EV</span>`)});
+ return `<div class="mkl">${bits.join(' · ')}</div>`}
 function card(g){
  const r=R[g.id],best=r.best,open=isOpen(g),H=g.h,A=g.a;
  const cls=open&&best?.tier==='Strong'?'fire':open&&best&&best.tier!=='Pass'?'hot':'';
@@ -569,8 +577,8 @@ function card(g){
  <div class="tb"><div class="r hd"><span></span><span>Spread</span><span>Total</span><span>Money</span></div>
  <div class="r"><span class="tm">${esc(g.an||A)} ${sc('a',g.asc)}<small>${esc(A)}${g.ar?' · '+esc(g.ar):''}</small></span><span>${fS(g.hs!=null?-g.hs:null)}</span><span>${g.tot!=null?'o'+g.tot:'—'}</span><span>${fA(g.mla)}</span></div>
  <div class="r"><span class="tm">${esc(g.hn||H)} ${sc('h',g.hsc)}<small>@ ${esc(H)}${g.hr?' · '+esc(g.hr):''}</small></span><span>${fS(g.hs)}</span><span>${g.tot!=null?'u'+g.tot:'—'}</span><span>${fA(g.mlh)}</span></div>
- <div class="r md"><span>Model fair</span><span>${esc(H)} ${fS(Math.round(-r.proj*2)/2)}</span><span>${r.pTot!=null?f1(r.pTot):'—'}</span><span>${pct(r.pH)} ${esc(H)}</span></div></div>
- ${open&&r.B.length?`<div class="bets">${r.B.map(chip).join('')}</div>`:''}${open?(()=>{const m=r.B.find(b=>b.type==='ML');return m&&KSER[g.lg]?`<div class="kalrow"><button class="btn kal" data-kal="${esc(m.k)}">Buy ${esc(m.side)} to win on Kalshi</button></div>`:''})():''}
+ ${mkRow(g)}<div class="r md"><span>Model fair</span><span>${esc(H)} ${fS(Math.round(-r.proj*2)/2)}</span><span>${r.pTot!=null?f1(r.pTot):'—'}</span><span>${pct(r.pH)} ${esc(H)}</span></div></div>
+ ${mkLine(g)}${open&&r.B.length?`<div class="bets">${r.B.map(chip).join('')}</div>`:''}${open?(()=>{const m=r.B.find(b=>b.type==='ML');return m&&KSER[g.lg]?`<div class="kalrow"><button class="btn kal" data-kal="${esc(m.k)}">Buy ${esc(m.side)} to win on Kalshi</button></div>`:''})():''}
  <details><summary>Why — ${r.F.length} factors${r.risk>1.2?' · volatile':''}</summary><ul class="fx">${r.F.map(f=>factor(f,g)).join('')}</ul>
  <div class="shop"><label>${esc(H)} spread<input inputmode="decimal" data-ov="${g.id}|hs" value="${g.hs??''}"></label><label>Total<input inputmode="decimal" data-ov="${g.id}|tot" value="${g.tot??''}"></label><label>${esc(A)} ML<input inputmode="numeric" data-ov="${g.id}|mla" value="${g.mla??''}"></label><label>${esc(H)} ML<input inputmode="numeric" data-ov="${g.id}|mlh" value="${g.mlh??''}"></label>
  <p>Line shop: type your book's numbers and the picks recalculate. ${ov[g.id]?`<button class="btn" data-reset="${g.id}">Reset</button>`:''}</p></div></details></article>`;
@@ -948,7 +956,7 @@ const posV=(lg,p)=>lg==='nfl'?({QB:6,RB:1,WR:1.2,TE:.8,OT:.7,G:.4,C:.5,DE:.8,DT:
 function parseEv(ev,lg){
  const c=ev.competitions?.[0];if(!c)return null;
  const hc=c.competitors?.find(x=>x.homeAway==='home'),ac=c.competitors?.find(x=>x.homeAway==='away');if(!hc||!ac)return null;
- const o=c.odds?.[0]||{},g={lg,id:lg+ev.id,eid:ev.id,t:ev.date,h:hc.team?.abbreviation,a:ac.team?.abbreviation,hn:hc.team?.shortDisplayName,an:ac.team?.shortDisplayName,hr:hc.records?.[0]?.summary||'',ar:ac.records?.[0]?.summary||'',venue:c.venue?.fullName||'',indoor:!!c.venue?.indoor,state:ev.status?.type?.state,st:ev.status?.type?.shortDetail,period:ev.status?.period,clock:ev.status?.displayClock,hsc:hc.score,asc:ac.score,inj:[],notes:[]};
+ const o=c.odds?.[0]||{},g={lg,id:lg+ev.id,eid:ev.id,t:ev.date,h:hc.team?.abbreviation,a:ac.team?.abbreviation,hn:hc.team?.shortDisplayName,an:ac.team?.shortDisplayName,hf:hc.team?.displayName,af:ac.team?.displayName,hr:hc.records?.[0]?.summary||'',ar:ac.records?.[0]?.summary||'',venue:c.venue?.fullName||'',indoor:!!c.venue?.indoor,state:ev.status?.type?.state,st:ev.status?.type?.shortDetail,period:ev.status?.period,clock:ev.status?.displayClock,hsc:hc.score,asc:ac.score,inj:[],notes:[]};
  if(o.details){const m=/EVEN|PK/i.test(o.details)?['',g.h,'0']:o.details.match(/^(\S+)\s+([+-]?\d+(?:\.\d+)?)/);if(m){const v=+m[2];g.hs=m[1]===g.h?v:m[1]===g.a?-v:null}}
  // Hockey/baseball: ESPN's "details" is often the moneyline (e.g. NYR -175), not the puck/run line. Only keep real spreads.
  const MAXS={nhl:3.5,mlb:3.5,nba:30,nfl:30,ncaaf:60,ncaab:50};
@@ -999,9 +1007,19 @@ async function loadLive(){
  await pool(out.filter(g=>g.state!=='post'||LOG.some(x=>x.gid===g.id&&!x.res)).sort((a,b)=>new Date(a.t)-new Date(b.t)).slice(0,120),8,enrich);
  return out;
 }
+// ---- Sharp odds feed (api/odds.js): no-vig fair price, juice and best price per game. Silent if not set up. ----
+const nmT=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const sameT=(full,short,o)=>{o=nmT(o);const f=nmT(full),sh=nmT(short);return !!o&&((f&&(f===o||o.startsWith(f)||f.startsWith(o)))||(sh.length>=4&&o.includes(sh)))};
+async function loadOdds(G){
+ const lgs=[...new Set(G.filter(g=>g.state!=='post').map(g=>g.lg))];
+ await Promise.allSettled(lgs.map(async lg=>{const d=await j('/api/odds?lg='+lg);
+  (d.games||[]).forEach(o=>{const t=new Date(o.t).getTime();
+   const g=G.find(x=>x.lg===lg&&Math.abs(new Date(x.t).getTime()-t)<6*36e5&&sameT(x.hf,x.hn,o.home)&&sameT(x.af,x.an,o.away));
+   if(g){g.mk=o;g.mkAt=d.at}})}));
+}
 async function goLive(){
  $('#mode').textContent='Checking live feed…';
- try{BASE=await loadLive();LIVE=true;UPDATED=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
+ try{BASE=await loadLive();try{await loadOdds(BASE)}catch(e){}LIVE=true;UPDATED=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
  catch(e){LIVE=false}
  render();
 }
