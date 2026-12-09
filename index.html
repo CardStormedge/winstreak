@@ -106,6 +106,7 @@ button{cursor:pointer}
 @keyframes pl{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.trk h2 i{animation:none}}
 .trk>p{margin:4px 0 0;color:var(--mute)}
 .trkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;margin-top:14px}
+.tc.pend{border-color:#ff7a1a}.pendb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pendb .btn{margin:0;min-height:42px;justify-content:center}.pendb .go{background:linear-gradient(90deg,#ff5a1f,#ff2d6f);color:#fff;border:0}
 .tc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
 .tc.dead{opacity:.7}.tc.cash{border:2px solid #19c39a}
 .tch{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.tch h3{font-size:24px}.tch span{font-size:13px;color:var(--mute);white-space:nowrap}
@@ -840,7 +841,9 @@ function renderTrack(){
    <div class="r2"><span>${esc(x.txt)}</span><span>${esc(x.clk)}</span></div>${x.st!=='pre'?`<div class="r2"><span>${esc(x.score||'')}</span><span>${pct(x.p)} to hit</span></div>`:''}
    <div class="bar s"><i style="width:${Math.max(2,x.p*100)}%;background:${x.st==='lost'?'#e23b3b':x.st==='won'?'#19c39a':barCol(x.p)}"></i></div>${x.b.scan&&x.b.missing?`<div class="manb">${['won','lost','push'].map(v=>`<button class="btn ${x.b.man===v?'on':''}" data-man="${i}|${esc(x.b.k)}|${v}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('')}</div>`:''}</li>`).join('')}</ul>${/^data:image\/jpeg;base64,/.test(t.img||'')?`<img class="slipimg" src="${esc(t.img)}" alt="Your bet slip photo">`:''}</details>
   ${t.auto&&L.every(x=>x.st==='pre')?`<p class="gm" style="margin:8px 0 6px">Saved when you tapped Bet on ${esc(t.auto)}. Didn't place it? Remove it so your record stays honest.</p><button class="btn" data-untrack="${i}" style="min-height:40px">Didn't place it, remove</button>`:`<button class="btn" data-untrack="${i}" style="min-height:40px">Stop tracking</button>`}</div>`}).join('');
- store.set('eb-trkst',TRK_ST);$('#trks').hidden=!cards;$('#trk').innerHTML=cards;
+ const PD=store.get('eb-pend',null),pend=PD&&Date.now()-PD.at<864e5&&PD.keys.some(k=>BETS[k])?`<div class="tc pend"><div class="tch"><h3>Did you place ${esc(PD.n)}?</h3></div><p class="gm" style="margin:0">You opened ${esc((BOOKS[PD.bk]||BOOKS[book]).n)} with these ${PD.keys.length} legs. Track it only if you placed the bet.</p><div class="pendb"><button class="btn go" data-pend="yes">Yes, track it</button><button class="btn" data-pend="no">No, skip it</button></div></div>`:'';
+ if(PD&&!pend)localStorage.removeItem('eb-pend');
+ store.set('eb-trkst',TRK_ST);$('#trks').hidden=!(cards||pend);$('#trk').innerHTML=pend+cards;
  if(PDIRTY){PDIRTY=0;if(store.get('eb-track',null))store.set('eb-track',T)}renderPaper();
  $('#trkn').textContent=LIVE?`Updates automatically every 2 minutes. ${live} ticket${live===1?'':'s'} in play.`:`Scores as of ${SCORES_AT}. Live updates every 2 minutes once WinStreak is on your own site.`;
 }
@@ -931,7 +934,7 @@ function renderSlip(){
  ${weak?`<p class="warn">${weak} leg${weak>1?'s are':' is'} a Pass. Each weak leg drags the whole parlay toward the book's edge.</p>`:''}
  ${vol?'<p class="warn">A leg depends on a game-time injury decision. Wait for the final status if you can.</p>':''}
  ${legs.length>4?'<p class="warn">5+ legs: even good picks rarely all hit. Two or three strong legs is the sweet spot.</p>':''}
- ${legs.length?`<div class="acts">${betLink(legs)}</div><p class="gm" style="margin:0;font-size:13px">Pick Novig or ProphetX. Tapping copies every leg, saves the ticket to your Live tracker, and opens the app. Find each game, tap the lines, and you're set. Prices can differ a little between the two.</p>`:''}
+ ${legs.length?`<div class="acts">${betLink(legs)}</div><p class="gm" style="margin:0;font-size:13px">Pick Novig or ProphetX. Tapping copies every leg and opens the app. Find each game, tap the lines, and you're set. Prices can differ a little between the two.</p>`:''}
  ${legs.length?`<button class="btn red" id="ticket" style="width:100%;min-height:54px;font-size:18px">Show my ticket (to screenshot)</button>`:''}
  <div class="acts"><button class="btn red" id="auto2">Build best 2-leg</button><button class="btn" id="auto3">Build best 3-leg</button><button class="btn" id="copy">Copy slip</button>${legs.length?'<button class="btn" id="slippic">One picture</button>':''}<button class="btn" id="clear">Clear</button>
  <label class="gm">Stake $ <input id="stake" inputmode="decimal" value="${stake}"></label><label class="gm">Bankroll $ <input id="bank" inputmode="decimal" value="${bank}"></label></div>`;
@@ -1026,9 +1029,11 @@ async function goLive(){
 // ---- events ----
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[data-copy]');
- if(a){const txt=a.dataset.copy,bk=(BOOKS[a.dataset.bk]||BOOKS[book]).n,tr=autoTrack((a.dataset.legs||'').split(',').filter(Boolean),a.dataset.n,a.dataset.bk);
-  const msg=tr===true?` Saved to your Live tracker.`:tr==='dup'?' Already in your Live tracker.':'';
-  if(tr===true){$('#km').classList.remove('on');safeRender()}
+ if(a){const txt=a.dataset.copy,bk=(BOOKS[a.dataset.bk]||BOOKS[book]).n,keys=(a.dataset.legs||'').split(',').filter(k=>BETS[k]),sig=[...keys].sort().join(',');
+  const have=tracked().some(t=>!t.done&&[...t.legs].sort().join(',')===sig);
+  // Ask before saving: nothing goes in the tracker until the user says they placed it.
+  if(keys.length&&!have){store.set('eb-pend',{keys,n:a.dataset.n||'My ticket',bk:a.dataset.bk,at:Date.now()});$('#km').classList.remove('on');safeRender()}
+  const msg=have?' Already in your Live tracker.':keys.length?' Legs copied. Come back here to track it.':'';
   try{navigator.clipboard.writeText(txt).then(()=>toast(`Opening ${bk}.${msg}`),()=>toast(`Opening ${bk}.${msg}`))}catch(err){toast(`Opening ${bk}.${msg}`)}return}
  const t=e.target.closest('button');if(!t)return;
  if(t.dataset.add){const k=t.dataset.add;slip.has(k)?slip.delete(k):slip.add(k);render()}
@@ -1041,6 +1046,7 @@ document.addEventListener('click',e=>{
  else if(t.id==='ticket'){curTk='My ticket';showTicket()}
  else if(t.id==='trackit'){const T=tracked();T.unshift({id:'t'+Date.now(),n:curTk,legs:[...slip],st:store.get('eb-stake',10),snap:Object.fromEntries([...slip].filter(k=>BETS[k]).map(k=>[k,JSON.parse(JSON.stringify(BETS[k]))]))});store.set('eb-track',T);render();$('#km').classList.remove('on');toast('Tracking it. See Live tracker at the top.');scrollTo({top:0,behavior:'smooth'})}
  else if(t.id==='alerts'){try{if(!window.Notification){toast('This browser can\'t do pop-up alerts. You\'ll still see flashes and banners here.')}else Notification.requestPermission().then(r=>toast(r==='granted'?'Alerts on. You\'ll get a pop-up when a leg wins or loses.':'Alerts blocked. Flashes and banners still show on this page.'))}catch(e){}}
+ else if(t.dataset.pend){const P=store.get('eb-pend',null);localStorage.removeItem('eb-pend');if(P&&t.dataset.pend==='yes'){const r=autoTrack(P.keys,P.n,P.bk);toast(r===true?'Tracking it. Good luck.':'Already in your Live tracker.')}render()}
  else if(t.dataset.untrack){const T=tracked();T.splice(+t.dataset.untrack,1);store.set('eb-track',T);render()}
  else if(t.dataset.tk){curTk=PARL[+t.dataset.tk].n;slip=new Set(PARL[+t.dataset.tk].legs.map(b=>b.k));safeRender();showTicket()}
  else if(t.dataset.ltk){curTk=LT[+t.dataset.ltk].n;slip=new Set(LT[+t.dataset.ltk].legs.map(b=>b.k));safeRender();showTicket()}
