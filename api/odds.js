@@ -7,6 +7,8 @@
 // Optional:
 //   ODDS_CACHE_SECONDS   how long Vercel reuses one answer per league (default 600, minimum 60).
 //                        Each fresh pull costs 3 credits per league (3 markets × 1 region).
+//   ODDS_LEAGUES         optional comma list of leagues that may use credits, e.g. "nfl,nba".
+//                        Other leagues get no fair-price row. Leave it out to allow all six.
 //
 // GET /api/odds?lg=nfl  (nfl, nba, ncaaf, ncaab, nhl, mlb)
 import { summarize, SHARP, RETAIL } from '../lib/fair.js';
@@ -28,6 +30,8 @@ export default async function handler(req, res) {
   if (!key) return res.status(503).json({ error: 'Odds feed is off: add ODDS_API_KEY in Vercel.' });
   const sport = SPORT[lg];
   if (!sport) return res.status(400).json({ error: 'Unknown league. Use nfl, nba, ncaaf, ncaab, nhl or mlb.' });
+  const allow = String(process.env.ODDS_LEAGUES || '').toLowerCase().split(',').map(x => x.trim()).filter(Boolean);
+  if (allow.length && !allow.includes(lg)) return res.status(204).end();
 
   const url = `https://api.the-odds-api.com/v4/sports/${sport}/odds/?apiKey=${encodeURIComponent(key)}`
     + `&bookmakers=${BOOKS}&markets=h2h,spreads,totals&oddsFormat=american`;

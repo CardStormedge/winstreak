@@ -37,7 +37,9 @@ doesn't list) still goes in the ticket, and you tap Won, Lost or Push when it se
 ## Turn on the sharp odds feed (fair prices)
 1. Sign up at the-odds-api.com and copy your API key. The free plan is fine for testing.
 2. Vercel → Project → Settings → Environment Variables, add `ODDS_API_KEY` = that key.
-   Optional: `ODDS_CACHE_SECONDS` (default 600) sets how long one pull is reused.
+   Optional: `ODDS_CACHE_SECONDS` (default 600) sets how long one pull is reused, and
+   `ODDS_LEAGUES` (for example `nfl,nba`) limits which leagues use credits.
+   On the free 500-credit plan, use `ODDS_LEAGUES=nfl,nba` and `ODDS_CACHE_SECONDS=43200`.
 3. Redeploy. Each game card gets a **No-vig fair** row (the true odds with the juice removed,
    from Pinnacle when it has the game, otherwise the median of all books) and a line under it
    with the juice you're paying and the best moneyline price at each book, with its EV.
