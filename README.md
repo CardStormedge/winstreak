@@ -13,7 +13,18 @@ Smarter bets. Every game.
 - `api/odds.js` — sharp odds feed (fair no-vig price, juice and best price at each book)
 - `api/sky.js` — the visitor's local weather (Vercel IP city + Open-Meteo, no key) so the day sky matches outside
 - `lib/fair.js` — the fair-odds math (`npm test` checks it)
+- `sim.js` — the game simulator screen (court, field and rink animation, bet guide)
+- `lib/sim.js` — the simulator math: 10,000 games per matchup, aimed at the model's projection (`npm test` checks it)
 - `package.json` — tells Vercel the API files are modern JavaScript
+
+## Game simulator (VS button)
+Tap **VS Simulate** on any NFL, college football, NBA, college basketball or NHL game that hasn't started.
+It plays the game 10,000 times, shows the most likely version on the court or field in about a minute
+(less at 2× or 4×), then compares the win rates with the betting price.
+- It starts from the same projection as the picks: line, power rating, injuries, rest and weather.
+- Home field is always counted: once, because the betting line already includes it. With no line, it's added.
+- Day/night and last-five form come from ESPN's season results and can only nudge the number (1 to 1.5 points at most).
+- A bet turns green only when the simulation and the model's own pick agree.
 
 ## Put it online (Vercel)
 1. Create a GitHub repo and upload everything, keeping the `api` folder.
