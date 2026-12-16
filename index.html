@@ -603,9 +603,12 @@ function analyze(g){
  const H=g.hn||g.h, A=g.an||g.a;
  const lean=m=>m>=0?`${H} by ${f1(m)}`:`${A} by ${f1(-m)}`;
  const nvM=(g.mlh!=null&&g.mla!=null)?imp(g.mlh)/(imp(g.mlh)+imp(g.mla)):null, runLine=(g.lg==='nhl'||g.lg==='mlb');
- const mkt=runLine&&nvM!=null?sd*probit(Math.min(.97,Math.max(.03,nvM))):g.hs!=null?-g.hs:null, ext=g.ext!=null?sd*probit(g.ext/100):null;
+ // Start from Pinnacle when its price is fresh (under 3 hours). Older than that, the live line knows more.
+ const pin=!runLine&&g.mkAt&&Date.now()-new Date(g.mkAt)<108e5?g.mk?.fair:null,sharp=x=>x&&x.point!=null&&x.src&&!/median/i.test(x.src),pS=g.hs!=null&&sharp(pin?.spread)?-pin.spread.point+sd*probit(pin.spread.home):null,pT=g.tot!=null&&sharp(pin?.total)?pin.total.point+tsd*probit(pin.total.over):null;
+ const mkt=runLine&&nvM!=null?sd*probit(Math.min(.97,Math.max(.03,nvM))):pS!=null?pS:g.hs!=null?-g.hs:null, ext=g.ext!=null?sd*probit(g.ext/100):null;
  const cap=MCAP[g.lg]??2,mAdj=(mkt!=null&&ext!=null)?Math.max(-cap,Math.min(cap,W*LW.Model.m*(ext-mkt))):0;
  let base=mkt!=null?mkt+mAdj:(ext??0);
+ if(pS!=null)F.push({k:'Pinnacle',t:`Starting point: ${lean(pS)} after removing the juice. The line here says ${lean(-g.hs)}.`,p:0,i:1});
  if(mkt!=null&&ext!=null&&Math.abs(ext-mkt)>=.5)F.push({k:'Model',t:`${g.extSrc} makes it ${lean(ext)}; the line says ${lean(mkt)}. Trusted lightly: capped at ${cap} pts.`,p:mAdj});
  else if(mkt==null&&ext!=null)F.push({k:'Model',t:`${g.extSrc}: ${lean(ext)} (${Math.round(Math.max(g.ext,100-g.ext))}% to win).`,p:0,i:1});
  F.push({k:'Home',t:`${H} at home — worth ~${HFA[g.lg]??1} pts, already inside the line.`,p:0,i:1});
@@ -626,8 +629,9 @@ function analyze(g){
   tadj+=d;F.push({k:'Weather',t:`${w.c||'Forecast'}${w.tmp!=null?', '+Math.round(w.tmp)+'°F':''}${bits.length?' — '+bits.join(', ')+'. Wet ball, more running, fewer points.':'. No real impact.'}`,p:0,tt:d,i:d===0});
  }else if(!g.indoor&&(g.lg==='nfl'||g.lg==='ncaaf'))F.push({k:'Weather',t:'Outdoors — forecast loads in live mode.',p:0,i:1});
  if(g.open!=null&&g.tot!=null&&Math.abs(g.tot-g.open)>=1.5){const d=g.tot-g.open;F.push({k:'Line move',t:`Total ${d<0?'dropped':'rose'} ${Math.abs(d)} from the ${g.open} open — the market already moved ${d<0?'Under':'Over'}. Some of the edge may be gone.`,p:0,i:1})}
+ if(!runLine&&g.ohs!=null&&g.hs!=null&&Math.abs(g.ohs-g.hs)>=1)F.push({k:'Line move',t:`Opened ${H} ${fS(g.ohs)}, now ${fS(g.hs)}: ${f1(Math.abs(g.ohs-g.hs))} toward ${g.ohs>g.hs?H:A}. Tap VS to see why.`,p:0,i:1});
  (g.notes||[]).forEach(n=>F.push({k:'Market',t:n,p:0,i:1}));
- const proj=base+adj, pTot=g.tot!=null?g.tot+tadj:null, pH=Phi(proj/sd), B=[];
+ const proj=base+adj, pTot=g.tot!=null?(pT??g.tot)+tadj:null, pH=Phi(proj/sd), B=[];
  if(g.hs!=null&&!runLine){const ph=Phi((proj+g.hs)/sd),h=ph>=.5;B.push({type:'Spread',side:h?g.h:g.a,line:h?g.hs:-g.hs,odds:-110,p:h?ph:1-ph})}
  if(pTot!=null){const po=Phi((pTot-g.tot)/tsd),o=po>=.5;B.push({type:'Total',side:o?'Over':'Under',line:g.tot,odds:-110,p:o?po:1-po})}
  if(g.mlh!=null&&g.mla!=null){const eh=pH*dec(g.mlh)-1,ea=(1-pH)*dec(g.mla)-1,h=eh>=ea;B.push({type:'ML',side:h?g.h:g.a,odds:h?g.mlh:g.mla,p:h?pH:1-pH})}
@@ -650,14 +654,14 @@ function analyze(g){
   if(!b.bad)BETS[b.k]=b});
  const best=[...B].sort((x,y)=>y.edge-x.edge)[0]||null;
  const top=F.filter(f=>!f.i).sort((x,y)=>Math.abs(y.p||0)+Math.abs(y.tt||0)-Math.abs(x.p||0)-Math.abs(x.tt||0))[0];
- return {F,proj,mkt,pTot,pH,B,best,risk,why:top?top.t:(F.find(f=>f.k==='Model')?.t||'Small edge from the blended projection.')};
+ return {F,proj,mkt,mktTot:pT??g.tot,pin:pS!=null,pTot,pH,B,best,risk,why:top?top.t:(F.find(f=>f.k==='Model')?.t||'Small edge from the blended projection.')};
 }
 
 // ---- game simulator (sim.js draws it, lib/sim.js does the math). Loaded the first time VS is tapped. ----
 const SIMLG={nfl:1,ncaaf:1,nba:1,ncaab:1,nhl:1};
 async function simGame(id){const g=games().find(x=>x.id===id),r=R[id];if(!g||!r)return;
  try{const m=await import('./sim.js');
-  await m.openSim(g,r,{json:j,base:ESPN+LG[g.lg],bets:r.B.filter(b=>BETS[b.k]),imp,label:fA,line:fS,tier:t=>TL[t]||'',inSlip:k=>slip.has(k),toggle:k=>{slip.has(k)?slip.delete(k):slip.add(k);render();return slip.has(k)}})}
+  await m.openSim(g,r,{json:j,base:ESPN+LG[g.lg],lines:store.get('eb-lines',{})[g.id]||[],bets:r.B.filter(b=>BETS[b.k]),imp,label:fA,line:fS,tier:t=>TL[t]||'',inSlip:k=>slip.has(k),toggle:k=>{slip.has(k)?slip.delete(k):slip.add(k);render();return slip.has(k)}})}
  catch(e){console.error(e);toast("The simulator didn't load. Check your connection and tap VS again.")}}
 
 // ---- rendering ----
@@ -1116,7 +1120,8 @@ function parseEv(ev,lg){
  const MAXS={nhl:3.5,mlb:3.5,nba:30,nfl:30,ncaaf:60,ncaab:50};
  if(g.hs!=null&&Math.abs(g.hs)>(MAXS[lg]??60)){const alt=[num(o.pointSpread?.home?.close?.line),num(o.spread)].find(x=>x!=null&&Math.abs(x)<=(MAXS[lg]??60));g.hs=alt??null}
  g.tot=num(o.overUnder);g.mlh=num(o.homeTeamOdds?.moneyLine??o.moneyline?.home?.close?.odds);g.mla=num(o.awayTeamOdds?.moneyLine??o.moneyline?.away?.close?.odds);
- g.open=num(o.total?.open?.line);if(o.provider?.name)g.notes.push(`Lines via ${o.provider.name}. Compare your book with the line-shop boxes.`);
+ g.open=num(o.total?.open?.line)??num(String(o.total?.over?.open?.line??'').replace(/^[ou]/i,''));g.ohs=num(o.pointSpread?.home?.open?.line);g.omlh=num(o.moneyline?.home?.open?.odds);g.omla=num(o.moneyline?.away?.open?.odds);if(g.ohs!=null&&Math.abs(g.ohs)>(MAXS[lg]??60))g.ohs=null;
+ if(o.provider?.name)g.notes.push(`Lines via ${o.provider.name}. Compare your book with the line-shop boxes.`);
  if(ev.weather&&!g.indoor)g.wx={tmp:num(ev.weather.temperature),c:ev.weather.displayValue,pr:0};
  return g;
 }
@@ -1132,7 +1137,7 @@ async function enrich(g){
   const pr=num(s.predictor?.homeTeam?.gameProjection);if(pr!=null){g.ext=pr;g.extSrc='ESPN predictor'}
   (s.injuries||[]).forEach(t=>{const ab=t.team?.abbreviation,tm=ab===g.h?'h':ab===g.a?'a':null;if(!tm)return;
    (t.injuries||[]).slice(0,10).forEach(i=>{const pos=i.athlete?.position?.abbreviation||'',st=stMap(i.status||i.type?.description||'');
-    g.inj.push({tm,p:i.athlete?.displayName||'Player',pos,s:st,n:[i.details?.type,i.details?.detail].filter(Boolean).join(' — ')||i.status||'',v:posV(g.lg,pos)})})});
+    g.inj.push({tm,p:i.athlete?.displayName||'Player',pos,s:st,n:[i.details?.type,i.details?.detail].filter(Boolean).join(' — ')||i.status||'',d:i.date||null,v:posV(g.lg,pos)})})});
  }catch(e){}
  const c=STAD[g.h];
  if(g.lg==='nfl'&&!g.indoor&&c){try{
@@ -1171,9 +1176,14 @@ async function loadOdds(G){
    const g=G.find(x=>x.lg===lg&&Math.abs(new Date(x.t).getTime()-t)<6*36e5&&sameT(x.hf,x.hn,o.home)&&sameT(x.af,x.an,o.away));
    if(g&&o.fair&&Object.keys(o.fair).length){g.mk=o;g.mkAt=d.at}})}));
 }
+// Remember each line change this browser sees, with the injury report at that moment, so VS can say what changed together.
+function logLines(G){const H=store.get('eb-lines',{}),N={};G.forEach(g=>{if(!isOpen(g)||(g.hs==null&&g.tot==null))return;const L=H[g.id]||[],p=L[L.length-1],s={};
+ (g.inj||[]).forEach(x=>{if((x.v||0)>=.5)s[x.tm+'|'+x.p]=x.s});const c={t:Date.now(),hs:g.hs??null,tot:g.tot??null,pr:g.wx?.pr??null,s};
+ // An empty injury list usually means the report didn't load, so keep the last good one.
+ if(p&&!Object.keys(s).length)c.s=p.s;if(!p||p.hs!==c.hs||p.tot!==c.tot)L.push(c);N[g.id]=L.slice(-10)});store.set('eb-lines',N)}
 async function goLive(){
  $('#mode').textContent='Checking live feed…';
- try{BASE=await loadLive();try{await loadOdds(BASE)}catch(e){}LIVE=true;UPDATED=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
+ try{BASE=await loadLive();try{await loadOdds(BASE)}catch(e){}LIVE=true;try{logLines(BASE)}catch(e){console.error(e)}UPDATED=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
  catch(e){LIVE=false}
  render();
 }

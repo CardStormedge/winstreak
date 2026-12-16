@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { LEAGUE, aim, betProb, extras, fairProb, footballPlays, playGame, simulate, slotOf, teamSplits, typicalSeed, verdict } from '../lib/sim.js';
+import { LEAGUE, aim, betProb, extras, fairProb, footballPlays, playGame, sharpProb, simulate, slotOf, teamSplits, typicalSeed, verdict } from '../lib/sim.js';
 
 const CASES = [['nfl', 3, 44], ['nfl', -10, 43.5], ['ncaaf', 7, 52], ['nba', 10.5, 231.5], ['ncaab', -6, 145]];
 
@@ -76,4 +76,25 @@ test('a bet goes green only when the sim and the model agree', () => {
   assert.equal(verdict({ simP: 0.56, need: 0.524, pickSide: 'home', simSide: 'home', tier: 'Pass' }).k, 'pass');
   assert.equal(verdict({ simP: 0.47, need: 0.524, pickSide: 'home', simSide: 'other', tier: 'Play' }).k, 'split');
   assert.ok(betProb({ n: 2, a: [10, 20], h: [13, 10] }, 'Spread', 'home', -3) === 0, 'a push does not count as a win');
+});
+
+test('a green bet must also beat the sharp price', () => {
+  const bet = { simP: 0.221, need: 0.17, pickSide: 'home', simSide: 'home', tier: 'Lean' };
+  assert.equal(verdict({ ...bet, sharp: { p: 0.16, src: 'Pinnacle' } }).k, 'sharp');
+  assert.equal(verdict({ ...bet, sharp: { p: 0.19, src: 'Pinnacle' } }).k, 'go');
+  assert.equal(verdict(bet).k, 'go', 'no sharp price: the old rule still applies');
+  assert.equal(verdict({ ...bet, tier: 'Pass', sharp: { p: 0.3, src: 'Pinnacle' } }).k, 'pass', 'a good sharp price cannot rescue a pass');
+});
+
+test('the sharp price is moved to your number, for the right side', async () => {
+  const { b } = await simulate('nfl', { margin: -10.5, total: 50 });
+  const fair = { ml: { home: 0.16, away: 0.84, src: 'Pinnacle' }, spread: { point: 11.5, home: 0.54, away: 0.46, src: 'Pinnacle' }, total: { point: 50, over: 0.5, under: 0.5, src: '7-book median' } };
+  assert.equal(sharpProb(b, fair, 'ML', 'home').p, 0.16);
+  assert.equal(sharpProb(b, fair, 'Spread', 'home', 11.5).p, 0.54);
+  assert.equal(sharpProb(b, fair, 'Spread', 'away', -11.5).p, 0.46);
+  const h = sharpProb(b, fair, 'Spread', 'home', 10.5).p, a = sharpProb(b, fair, 'Spread', 'away', -10.5).p;
+  assert.ok(h < 0.54 && h > 0.45, 'fewer points is worth less');
+  assert.ok(a > 0.46 && Math.abs(h + a - 1) < 1e-9);
+  assert.equal(sharpProb(b, fair, 'Total', 'over', 50), null, 'a retail median is not a sharp price');
+  assert.equal(sharpProb(b, undefined, 'ML', 'home'), null);
 });

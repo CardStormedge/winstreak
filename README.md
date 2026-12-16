@@ -15,6 +15,7 @@ Smarter bets. Every game.
 - `lib/fair.js` — the fair-odds math (`npm test` checks it)
 - `sim.js` — the game simulator screen (court, field and rink animation, bet guide)
 - `lib/sim.js` — the simulator math: 10,000 games per matchup, aimed at the model's projection (`npm test` checks it)
+- `lib/moves.js` — explains line movement (open vs now) from injuries, weather, results and Pinnacle
 - `package.json` — tells Vercel the API files are modern JavaScript
 
 ## Game simulator (VS button)
@@ -23,8 +24,11 @@ It plays the game 10,000 times, shows the most likely version on the court or fi
 (less at 2× or 4×), then compares the win rates with the betting price.
 - It starts from the same projection as the picks: line, power rating, injuries, rest and weather.
 - Home field is always counted: once, because the betting line already includes it. With no line, it's added.
+- **Why the line moved** shows open vs now and the facts that fit. ESPN refreshes the line about every 3 minutes.
+  Pinnacle updates as often as `ODDS_CACHE_SECONDS` allows. Under 3 hours old, it's the starting point for the projection.
 - Day/night and last-five form come from ESPN's season results and can only nudge the number (1 to 1.5 points at most).
-- A bet turns green only when the simulation and the model's own pick agree.
+- A bet turns green only when the simulation and the model's own pick agree, and it also beats the sharp
+  book's (Pinnacle's) fair price when the odds feed has one.
 
 ## Put it online (Vercel)
 1. Create a GitHub repo and upload everything, keeping the `api` folder.

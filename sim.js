@@ -1,6 +1,7 @@
 // WinStreak game simulator: the screen you watch. index.html loads this the first time VS is tapped.
 // The math lives in lib/sim.js. This file only draws it.
-import { LEAGUE, rng, aim, extras, teamSplits, slotOf, simulate, playGame, footballPlays, typicalSeed, betProb, fairProb, marginBins, verdict } from './lib/sim.js';
+import { LEAGUE, rng, aim, extras, teamSplits, slotOf, simulate, playGame, footballPlays, typicalSeed, betProb, fairProb, marginBins, sharpProb, verdict } from './lib/sim.js';
+import { explainMove, timeline } from './lib/moves.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -41,7 +42,7 @@ const CSS = `
 #sim .hist{display:block;width:100%;max-width:560px;margin-top:14px}
 #sim .br{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px;border-radius:12px;background:#111842;margin-top:8px;align-items:center}#sim .br.go1{background:#0f3a33}
 #sim .br b{font:700 22px/1.1 "Barlow Condensed",sans-serif}#sim .br span{font-size:14px;color:#c3cae3}#sim .br .m{grid-column:1/-1;height:8px;border-radius:4px;background:#2a3266;position:relative}#sim .br .m i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:#8d9ad8}#sim .br.go1 .m i{background:#2dd4a7}#sim .br .m u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:#fff;border-radius:2px}
-#sim ul{list-style:none;margin:0;padding:0}#sim .fx li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-top:1px solid #222a57;font-size:15px}#sim .fx li:first-child{border-top:0}#sim .fx b{font-weight:600}#sim .fx em{font:700 18px/1.2 "Barlow Condensed",sans-serif;text-align:right}#sim .fx span{grid-column:1/-1;color:#a3acc9;font-size:14px}
+#sim h4{font:700 19px/1.2 "Barlow Condensed",sans-serif;margin:18px 0 2px;color:#fff}#sim ul{list-style:none;margin:0;padding:0}#sim .fx li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-top:1px solid #222a57;font-size:15px}#sim .fx li:first-child{border-top:0}#sim .fx b{font-weight:600}#sim .fx em{font:700 18px/1.2 "Barlow Condensed",sans-serif;text-align:right}#sim .fx span{grid-column:1/-1;color:#a3acc9;font-size:14px}
 #sim table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}#sim th,#sim td{padding:9px 4px;text-align:right;border-top:1px solid #222a57;font-weight:500}#sim th:first-child,#sim td:first-child{text-align:left;color:#b9c1dc}#sim thead th{border-top:0;font:700 17px/1.1 "Barlow Condensed",sans-serif;color:#fff}#sim td small{display:block;color:#a3acc9;font-size:13px}
 #sim .chk{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}#sim .chk span{background:#111842;border-radius:8px;padding:6px 10px;font-weight:600;font-size:14px}
 @media(max-width:420px){#sim .tm{padding:8px;gap:6px}#sim .tm b{font-size:34px}#sim .tm span{font-size:22px}#sim .tm span small{font-size:11px;white-space:nowrap}#sim .ck{min-width:76px;padding:6px 4px;font-size:18px}#sim .ctl button{padding:0 11px;font-size:15px}}`;
@@ -385,7 +386,7 @@ export async function openSim(g, a, env) {
   <svg class="flow" id="sfl" viewBox="0 0 300 54" preserveAspectRatio="none" aria-hidden="true"></svg>
   <div class="cap" id="scap" aria-live="off">Tap simulate to watch it play out.</div>
   <div class="ctl" id="sctl" hidden><button data-s="pp" id="spp">Pause</button><span class="sp" role="group" aria-label="Speed"><button data-v="1" aria-pressed="true">1×</button><button data-v="2" aria-pressed="false">2×</button><button data-v="4" aria-pressed="false">4×</button></span><button data-s="skip">Skip to final</button></div>
-  <div id="sres"></div><section id="sin"></section><section id="ssp"></section>
+  <div id="sres"></div><section id="smv"></section><section id="sin"></section><section id="ssp"></section>
   <section><p>This is an estimate, not a forecast of what will happen. One game you watch is one possible version. The 10,000-game percentages are what to bet from. Bet only what you can afford to lose. Help: 1-800-522-4700.</p></section></div>`;
   root.classList.add('on'); document.documentElement.classList.add('simo'); root.scrollTop = 0;
   const me = live = { root, g, seed: 0 };
@@ -401,7 +402,7 @@ export async function openSim(g, a, env) {
       for (const r in s.stars) s.stars[r] = s.stars[r].filter(p => !out.has(p.full.toLowerCase())); S[i] = s; } catch (e) { /* the sim still runs on the line and the model */ } }));
   const ready = load.then(() => {
     if (live !== me) return; const x = extras(g.lg, S[1], S[0]); me.x = x;
-    $('#sin').innerHTML = inputs(g, a, x, L, T); $('#ssp').innerHTML = splitTable(S, T, g);
+    $('#sin').innerHTML = inputs(g, a, x, L, T); $('#ssp').innerHTML = splitTable(S, T, g); $('#smv').innerHTML = moveBox(g, S, T, env, k);
   });
 
   async function start(pick) {
@@ -409,7 +410,7 @@ export async function openSim(g, a, env) {
     await Promise.race([ready, new Promise(ok => setTimeout(ok, 6000))]); if (live !== me) return;
     if (!me.R) {
       if (!me.x) { me.x = { slot: 0, form: 0, sum: 0 }; $('#sin').innerHTML = inputs(g, a, me.x, L, T); }
-      const tgt = aim({ lg: g.lg, mkt: a.mkt, proj: a.proj, mktTot: g.tot, projTot: a.pTot, extra: me.x.sum, blind: a.mkt == null && g.ext == null });
+      const tgt = aim({ lg: g.lg, mkt: a.mkt, proj: a.proj, mktTot: a.mktTot ?? g.tot, projTot: a.pTot, extra: me.x.sum, blind: a.mkt == null && g.ext == null });
       const nv = g.mlh != null && g.mla != null ? env.imp(g.mlh) / (env.imp(g.mlh) + env.imp(g.mla)) : null;
       const pWin = k === 'hk' ? clamp((nv ?? a.pH) + 0.6 * (a.pH - (nv ?? a.pH)), 0.08, 0.92) : null;
       me.tgt = tgt; me.nv = nv; me.R = await simulate(g.lg, tgt, { n: GAMES, pWin, pause: () => new Promise(ok => setTimeout(ok, 0)) });
@@ -460,13 +461,13 @@ function results(me, env, g, T, ab, pal, k) {
     if (tot) p = fairProb(b, 'Total', side, x.line, me.tgt.total);
     else if (x.type === 'Spread') p = fairProb(b, 'Spread', side, x.line, side === 'home' ? -me.tgt.margin : me.tgt.margin);
     else { const raw = side === 'home' ? win[1] : win[0], nv = me.nv == null ? raw : side === 'home' ? me.nv : 1 - me.nv; p = nv + 0.6 * (raw - nv); } // same pull toward the market the picks use
-    const simSide = x.type === 'ML' || p >= 0.4999 ? side : 'other', v = verdict({ simP: p, need, pickSide: side, simSide, tier: x.tier });
+    const simSide = x.type === 'ML' || p >= 0.4999 ? side : 'other', v = verdict({ simP: p, need, pickSide: side, simSide, tier: x.tier, sharp: sharpProb(b, g.mk?.fair, x.type, side, x.line) });
     return `<div class="br ${v.k === 'go' ? 'go1' : ''}"><b>${esc(x.label)}${x.type === 'ML' ? '' : ` (${env.label(x.odds)})`}</b>${v.k === 'go' ? `<button class="go" data-slip="${esc(x.k)}">${env.inSlip(x.k) ? 'On slip ✓' : '+ Slip'}</button>` : '<span>Pass</span>'}<div class="m" aria-hidden="true"><i style="width:${p * 100}%"></i><u style="left:${need * 100}%"></u></div><span style="grid-column:1/-1">Hits ${p1(p)}, needs ${p1(need)}. ${esc(v.text)}${v.k === 'go' ? ' ' + esc(env.tier(x.tier)) : ''}</span></div>`;
   });
   return `<section><h3>After 10,000 games</h3><div class="wb">${bar(0)}${bar(1)}</div>
   <div class="kv"><div><b>${avg[0]}–${avg[1]}</b><span>Average score, ${esc(ab[0])}–${esc(ab[1])}</span></div><div><b>${esc(by(sum.q1))} to ${esc(by(sum.q3))}</b><span>Where half the games land</span></div><div><b>${pct(close)}</b><span>${k === 'hk' ? 'Decided by one goal' : 'Decided by 8 or less'}</span></div></div>
   ${hist(b, size, g, ab, pal, k)}</section>
-  <section id="sbet"><h3>How to bet it</h3>${rows.length ? rows.join('') + '<p>The white tick is the win rate the price needs. A bet turns green only when the 10,000 games and WinStreak\'s own pick agree it beats that.</p>' : '<p>No betting line is posted for this game yet, so there is no price to compare with.</p>'}</section>`;
+  <section id="sbet"><h3>How to bet it</h3>${rows.length ? rows.join('') + '<p>The white tick is the win rate the price needs. A bet turns green only when the 10,000 games and WinStreak\'s own pick beat that, and Pinnacle\'s fair price does too when there is one.</p>' : '<p>No betting line is posted for this game yet, so there is no price to compare with.</p>'}</section>`;
 }
 function hist(b, size, g, ab, pal, k) {
   let B = marginBins(b, size); const cut = b.n * 0.0015; while (B.length > 6 && B[0].n < cut) B.shift(); while (B.length > 6 && B[B.length - 1].n < cut) B.pop();
@@ -484,6 +485,16 @@ function inputs(g, a, x, L, T) {
   rows.push(li(slot.n, side(x.slot), 'How each team plays at this time of day compared with its season average. Kept small because there are only a few games to go on.'));
   rows.push(li('Recent form', side(x.form), 'Last five games against the season average.'));
   return `<h3>What went into it</h3><ul class="fx">${rows.join('')}</ul>`;
+}
+function moveBox(g, S, T, env, k) {
+  const m = explainMove(g, S), tl = timeline(env.lines, g), rows = [], li = (n, v, t) => `<li><b>${esc(n)}</b><em>${esc(v)}</em>${t ? `<span>${esc(t)}</span>` : ''}</li>`, pt = x => (Math.round(Math.abs(x) * 10) / 10) + (Math.abs(x) === 1 ? ' point' : ' points');
+  if (m.spread) rows.push(li('Spread', `${g.h} ${env.line(m.spread.open)} → ${env.line(m.spread.now)}`, m.spread.to == null ? "Hasn't moved since it opened." : `Moved ${pt(m.spread.d)} toward the ${T[m.spread.to]}.`));
+  if (m.total) rows.push(li('Total', `${m.total.open} → ${m.total.now}`, m.total.d ? `${m.total.d > 0 ? 'Up' : 'Down'} ${pt(m.total.d)}.` : "Hasn't moved since it opened."));
+  if (m.win) rows.push(li(`${g.h} win chance`, `${pct(m.win.open)} → ${pct(m.win.now)}`, "From the moneyline, with the book's cut removed."));
+  if (!rows.length) return '';
+  const why = m.reasons.map(r => li(r.guess ? `${r.k} (our read)` : r.k, '', r.t)).concat(m.against.map(r => li(`${r.k}, the other way`, '', r.t))), when = t => new Date(t).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+  const seen = tl.slice(0, 5).map(x => li(when(x.t), [x.spread ? `${g.h} ${env.line(x.spread.from)} → ${env.line(x.spread.to)}` : '', x.total ? `Total ${x.total.from} → ${x.total.to}` : ''].filter(Boolean).join(' · '), x.news.length ? `Changed at the same time: ${x.news.slice(0, 3).join('; ')}.` : 'No injury or weather change at the same time.'));
+  return `<h3>Why the line moved</h3><ul class="fx">${rows.join('')}</ul>${why.length ? `<h4>Likely reasons</h4><ul class="fx">${why.join('')}</ul>` : ''}${m.money ? `<h4>Where the sharp money leans</h4><p>${esc(m.money.t)}${g.mkAt ? ` Pinnacle price from ${esc(when(g.mkAt))}.` : ''}</p>` : ''}${seen.length ? `<h4>Moves you've seen</h4><ul class="fx">${seen.join('')}</ul>` : ''}<p>Books don't say why they move a line. These are the facts that fit. WinStreak doesn't have the share of bets or money on each side.</p>`;
 }
 function splitTable(S, T, g) {
   if (!S[0].season && !S[1].season) return '';
