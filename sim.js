@@ -44,7 +44,7 @@ const CSS = `
 #sim ul{list-style:none;margin:0;padding:0}#sim .fx li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-top:1px solid #222a57;font-size:15px}#sim .fx li:first-child{border-top:0}#sim .fx b{font-weight:600}#sim .fx em{font:700 18px/1.2 "Barlow Condensed",sans-serif;text-align:right}#sim .fx span{grid-column:1/-1;color:#a3acc9;font-size:14px}
 #sim table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}#sim th,#sim td{padding:9px 4px;text-align:right;border-top:1px solid #222a57;font-weight:500}#sim th:first-child,#sim td:first-child{text-align:left;color:#b9c1dc}#sim thead th{border-top:0;font:700 17px/1.1 "Barlow Condensed",sans-serif;color:#fff}#sim td small{display:block;color:#a3acc9;font-size:13px}
 #sim .chk{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}#sim .chk span{background:#111842;border-radius:8px;padding:6px 10px;font-weight:600;font-size:14px}
-@media(max-width:420px){#sim .tm{padding:8px 10px;gap:8px}#sim .tm b{font-size:38px}#sim .ck{min-width:76px}#sim .ctl button{padding:0 11px;font-size:15px}}`;
+@media(max-width:420px){#sim .tm{padding:8px;gap:6px}#sim .tm b{font-size:34px}#sim .tm span{font-size:22px}#sim .tm span small{font-size:11px;white-space:nowrap}#sim .ck{min-width:76px;padding:6px 4px;font-size:18px}#sim .ctl button{padding:0 11px;font-size:15px}}`;
 
 // ---------------------------------------------------------------- colors
 const rgb = h => { h = String(h || '').replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); return /^[0-9a-f]{6}$/i.test(h) ? [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)) : null; };
