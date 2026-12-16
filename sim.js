@@ -1,6 +1,6 @@
 // WinStreak game simulator: the screen you watch. index.html loads this the first time VS is tapped.
 // The math lives in lib/sim.js. This file only draws it.
-import { LEAGUE, rng, aim, extras, teamSplits, slotOf, simulate, playGame, footballPlays, typicalSeed, betProb, fairProb, marginBins, sharpProb, verdict } from './lib/sim.js';
+import { LEAGUE, rng, aim, extras, teamSplits, slotOf, simulate, playGame, footballPlays, typicalSeed, betProb, fairProb, marginBins, sharpProb, slipPicks, verdict } from './lib/sim.js';
 import { explainMove, timeline } from './lib/moves.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -44,6 +44,7 @@ const CSS = `
 #sim .br b{font:700 22px/1.1 "Barlow Condensed",sans-serif}#sim .br span{font-size:14px;color:#c3cae3}#sim .br .m{grid-column:1/-1;height:8px;border-radius:4px;background:#2a3266;position:relative}#sim .br .m i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:#8d9ad8}#sim .br.go1 .m i{background:#2dd4a7}#sim .br .m u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:#fff;border-radius:2px}
 #sim h4{font:700 19px/1.2 "Barlow Condensed",sans-serif;margin:18px 0 2px;color:#fff}#sim ul{list-style:none;margin:0;padding:0}#sim .fx li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-top:1px solid #222a57;font-size:15px}#sim .fx li:first-child{border-top:0}#sim .fx b{font-weight:600}#sim .fx em{font:700 18px/1.2 "Barlow Condensed",sans-serif;text-align:right}#sim .fx span{grid-column:1/-1;color:#a3acc9;font-size:14px}
 #sim table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}#sim th,#sim td{padding:9px 4px;text-align:right;border-top:1px solid #222a57;font-weight:500}#sim th:first-child,#sim td:first-child{text-align:left;color:#b9c1dc}#sim thead th{border-top:0;font:700 17px/1.1 "Barlow Condensed",sans-serif;color:#fff}#sim td small{display:block;color:#a3acc9;font-size:13px}
+#sim .mys{margin-top:14px;padding:14px;border-radius:12px;background:#161e49;display:grid;gap:10px}#sim .mys h4{margin:0;font-size:22px}#sim .mys p{margin:0}#sim .mys .ln{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600}#sim .mys .ln button{min-height:44px;min-width:44px;padding:0}#sim .mys label{display:flex;align-items:center;gap:8px;font-weight:600}#sim .mys input{width:92px;min-height:44px;border-radius:10px;border:1px solid #36407a;background:#0a0f28;color:#fff;font:600 16px Barlow,sans-serif;padding:0 10px}#sim .mys .go{min-height:54px;font-size:18px}#sim .mys .kv{margin:0}#sim .mys .kv div{background:#0e1433}
 #sim .chk{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}#sim .chk span{background:#111842;border-radius:8px;padding:6px 10px;font-weight:600;font-size:14px}
 @media(max-width:420px){#sim .tm{padding:8px;gap:6px}#sim .tm b{font-size:34px}#sim .tm span{font-size:22px}#sim .tm span small{font-size:11px;white-space:nowrap}#sim .ck{min-width:76px;padding:6px 4px;font-size:18px}#sim .ctl button{padding:0 11px;font-size:15px}}`;
 
@@ -393,7 +394,7 @@ export async function openSim(g, a, env) {
   const S = [{ stars: env.stars?.[0] }, { stars: env.stars?.[1] }];
   const stage = me.stage = makeStage(root, g, pal, fx, S);
   me.close = () => { stage.kill(); root.classList.remove('on'); root.innerHTML = ''; document.documentElement.classList.remove('simo'); root.onclick = null; document.removeEventListener('keydown', key, true); live = null; back?.focus?.(); };
-  const key = e => { if (e.key === 'Escape') { e.stopPropagation(); me.close(); } else if (e.key === 'Tab') { const f = [...root.querySelectorAll('button')].filter(b => b.offsetParent), i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } } };
+  const key = e => { if ($('#km.on')) return; if (e.key === 'Escape') { e.stopPropagation(); me.close(); } else if (e.key === 'Tab') { const f = [...root.querySelectorAll('button')].filter(b => b.offsetParent), i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } } };
   document.addEventListener('keydown', key, true); $('[data-s=go]', root).focus({ preventScroll: true });
 
   // Season results for both teams: day/night, home/road, last five. Real scores from ESPN.
@@ -414,7 +415,7 @@ export async function openSim(g, a, env) {
       const nv = g.mlh != null && g.mla != null ? env.imp(g.mlh) / (env.imp(g.mlh) + env.imp(g.mla)) : null;
       const pWin = k === 'hk' ? clamp((nv ?? a.pH) + 0.6 * (a.pH - (nv ?? a.pH)), 0.08, 0.92) : null;
       me.tgt = tgt; me.nv = nv; me.R = await simulate(g.lg, tgt, { n: GAMES, pWin, pause: () => new Promise(ok => setTimeout(ok, 0)) });
-      if (live !== me) return; me.typ = typicalSeed(me.R.b); $('#sres').innerHTML = results(me, env, g, T, ab, pal, k);
+      if (live !== me) return; me.typ = typicalSeed(me.R.b); $('#sres').innerHTML = results(me, env, g, T, ab, pal, k); drawSlip();
     }
     const seed = me.seed = pick === 'new' ? 1 + Math.floor(Math.random() * GAMES) : me.typ, rec = [], fin = playGame(me.R.m, seed, rec);
     me.fin = fin; me.rec = rec; me.scenes = (k === 'bb' ? bbScenes : k === 'hk' ? hkScenes : fbScenes)(rec, seed, S, g, fx);
@@ -439,8 +440,25 @@ export async function openSim(g, a, env) {
     if (s === 'x') me.close(); else if (s === 'go') start('typ'); else if (s === 'new') start('new'); else if (s === 'typ') start('typ');
     else if (s === 'pp') { const on = !stage.st.playing; stage.play(on); b.textContent = on ? 'Pause' : 'Play'; } else if (s === 'skip') stage.skip(); else if (s === 'down') $('#sres').scrollIntoView({ behavior: 'smooth' });
     else if (b.dataset.v) { stage.st.speed = +b.dataset.v; root.querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-pressed', x === b)); }
-    else if (b.dataset.slip) b.textContent = env.toggle(b.dataset.slip) ? 'On slip ✓' : '+ Slip'; };
-  me.start = start; return me;
+    else if (b.dataset.slip) { env.toggle(b.dataset.slip); drawSlip(); } else if (s === 'mk') makeSlip(); else if (s === 'tix') env.ticket(`${A} at ${H}`); };
+  root.onchange = e => { if (e.target.id === 'sstk') { env.setStake(e.target.value); drawSlip(); } };
+  // ---- my bet slip: the same slip the rest of WinStreak uses, so tracking and the bet buttons just work
+  function drawSlip() {
+    root.querySelectorAll('.br [data-slip]').forEach(b => { const on = env.inSlip(b.dataset.slip); b.textContent = on ? 'On slip ✓' : b.dataset.go ? '+ Slip' : 'Add anyway'; b.setAttribute('aria-pressed', on); });
+    const box = $('#smy'); if (!box) return; const S = env.slip(), bad = S.legs.filter(l => (me.rows.find(r => r.key === l.k)?.k ?? (l.pass ? 'pass' : 'go')) !== 'go').length, one = new Set(S.legs.map(l => l.gid)).size < S.legs.length;
+    box.innerHTML = !S.legs.length ? `<h4>My bet slip</h4><p>${me.picks.length ? 'Empty. Tap below to add every green bet.' : "Empty. Nothing in this game beats the price, so WinStreak's advice is to pass. You can still add one above."}</p>${me.picks.length ? '<button class="go" data-s="mk">Make my bet slip</button>' : ''}`
+      : `<h4>My bet slip (${S.legs.length})</h4>${S.legs.map(l => `<div class="ln"><span>${esc(l.label)}<br><small style="color:#a3acc9;font-weight:500">${esc(l.game)}</small></span><button data-slip="${esc(l.k)}" aria-label="Remove ${esc(l.label)}">✕</button></div>`).join('')}
+      <label>Stake $ <input id="sstk" inputmode="decimal" value="${esc(S.stake)}"></label><div class="kv"><div><b>${esc(S.odds)}</b><span>${S.legs.length > 1 ? 'Parlay odds' : 'Odds'}</span></div><div><b>${esc(S.pays)}</b><span>Pays if ${S.legs.length > 1 ? 'all win' : 'it wins'}</span></div><div><b>${esc(S.hit)}</b><span>Model's chance</span></div></div>
+      ${bad ? `<p>${bad === S.legs.length ? (bad === 1 ? 'WinStreak would pass on this bet.' : 'WinStreak would pass on all of these.') : `WinStreak would pass on ${bad} of these.`}</p>` : ''}${one ? '<p>Some of these are from the same game. They tend to win or lose together, so your app may pay less than this.</p>' : ''}
+      <button class="go" data-s="tix">Track it or bet it</button>`;
+  }
+  function makeSlip() {
+    if (me.picks.length) { me.picks.forEach(k => { if (!env.inSlip(k)) env.toggle(k); }); drawSlip();
+      // Bets from other games already on the slip? Show the whole slip first, so a parlay is never a surprise.
+      if (env.slip().legs.some(l => l.gid !== g.id)) $('#smy').scrollIntoView({ behavior: 'smooth', block: 'center' }); else env.ticket(`${A} at ${H}`); }
+    else $('#sbet').scrollIntoView({ behavior: 'smooth' });
+  }
+  me.redraw = drawSlip; me.start = start; return me;
 }
 export function close() { live?.close(); }
 export const current = () => live;
@@ -450,24 +468,25 @@ function final(me, env, g, T, ab, k) {
   if (g.hs != null && k !== 'hk') { const m = h - a + g.hs; chk.push(m === 0 ? 'Spread pushes' : `${m > 0 ? ab[1] + ' ' + env.line(g.hs) : ab[0] + ' ' + env.line(-g.hs)} covers`); }
   if (g.tot != null) { const s = a + h; chk.push(s === g.tot ? 'Total pushes' : `${s > g.tot ? 'Over' : 'Under'} ${g.tot} hits`); }
   const typ = me.seed === me.typ;
-  return `<div class="fs">${tie ? `Tie game, ${a}–${h}` : `${esc(T[w])} win ${Math.max(a, h)}–${Math.min(a, h)}`}</div><p>${typ ? 'The most likely version of this game.' : `Random game #${me.seed.toLocaleString()} of 10,000.`}</p><div class="chk">${chk.map(c => `<span>${esc(c)}</span>`).join('')}</div><button class="go" data-s="down">How to bet it ↓</button><div class="chk"><button data-s="new">Play another</button>${typ ? '<button data-s="typ">Replay</button>' : '<button data-s="typ">Most likely</button>'}</div>`;
+  return `<div class="fs">${tie ? `Tie game, ${a}–${h}` : `${esc(T[w])} win ${Math.max(a, h)}–${Math.min(a, h)}`}</div><p>${typ ? 'The most likely version of this game.' : `Random game #${me.seed.toLocaleString()} of 10,000.`}</p><div class="chk">${chk.map(c => `<span>${esc(c)}</span>`).join('')}</div>${me.picks.length ? '<button class="go" data-s="mk">Make my bet slip</button>' : me.rows.length ? '<button class="go" data-s="down">No bet beats the price. See why ↓</button>' : ''}<div class="chk"><button data-s="new">Play another</button>${typ ? '<button data-s="typ">Replay</button>' : '<button data-s="typ">Most likely</button>'}</div>`;
 }
 
 function results(me, env, g, T, ab, pal, k) {
-  const { sum, b } = me.R, win = sum.win, size = k === 'hk' ? 1 : k === 'fb' ? 3 : 3, by = d => d === 0 ? 'Even' : `${ab[d > 0 ? 1 : 0]} by ${Math.abs(d)}`, close = k === 'hk' ? betProb(b, 'Spread', 'home', 1.5) + betProb(b, 'Spread', 'away', 1.5) - 1 : sum.close;
+  me.rows = []; me.picks = []; const { sum, b } = me.R, win = sum.win, size = k === 'hk' ? 1 : k === 'fb' ? 3 : 3, by = d => d === 0 ? 'Even' : `${ab[d > 0 ? 1 : 0]} by ${Math.abs(d)}`, close = k === 'hk' ? betProb(b, 'Spread', 'home', 1.5) + betProb(b, 'Spread', 'away', 1.5) - 1 : sum.close;
   const avg = sum.avg.map(x => k === 'hk' ? x.toFixed(1) : Math.round(x)), bar = i => `<div style="flex:${Math.max(win[i], 0.16) * 100};background:${pal.ui[i]};color:${inkOn(rgb(pal.ui[i]))}">${esc(ab[i])} ${p1(win[i])}</div>`;
   const rows = env.bets.filter(x => ['Spread', 'Total', 'ML'].includes(x.type)).map(x => {
     const tot = x.type === 'Total', side = tot ? x.side.toLowerCase() : x.side === g.h ? 'home' : 'away', need = env.imp(x.odds); let p;
     if (tot) p = fairProb(b, 'Total', side, x.line, me.tgt.total);
     else if (x.type === 'Spread') p = fairProb(b, 'Spread', side, x.line, side === 'home' ? -me.tgt.margin : me.tgt.margin);
     else { const raw = side === 'home' ? win[1] : win[0], nv = me.nv == null ? raw : side === 'home' ? me.nv : 1 - me.nv; p = nv + 0.6 * (raw - nv); } // same pull toward the market the picks use
-    const simSide = x.type === 'ML' || p >= 0.4999 ? side : 'other', v = verdict({ simP: p, need, pickSide: side, simSide, tier: x.tier, sharp: sharpProb(b, g.mk?.fair, x.type, side, x.line) });
-    return `<div class="br ${v.k === 'go' ? 'go1' : ''}"><b>${esc(x.label)}${x.type === 'ML' ? '' : ` (${env.label(x.odds)})`}</b>${v.k === 'go' ? `<button class="go" data-slip="${esc(x.k)}">${env.inSlip(x.k) ? 'On slip ✓' : '+ Slip'}</button>` : '<span>Pass</span>'}<div class="m" aria-hidden="true"><i style="width:${p * 100}%"></i><u style="left:${need * 100}%"></u></div><span style="grid-column:1/-1">Hits ${p1(p)}, needs ${p1(need)}. ${esc(v.text)}${v.k === 'go' ? ' ' + esc(env.tier(x.tier)) : ''}</span></div>`;
+    const simSide = x.type === 'ML' || p >= 0.4999 ? side : 'other', v = verdict({ simP: p, need, pickSide: side, simSide, tier: x.tier, sharp: sharpProb(b, g.mk?.fair, x.type, side, x.line) }); me.rows.push({ key: x.k, type: x.type, k: v.k, edge: v.edge });
+    return `<div class="br ${v.k === 'go' ? 'go1' : ''}"><b>${esc(x.label)}${x.type === 'ML' ? '' : ` (${env.label(x.odds)})`}</b><button ${v.k === 'go' ? 'class="go" data-go="1"' : ''} data-slip="${esc(x.k)}">+ Slip</button><div class="m" aria-hidden="true"><i style="width:${p * 100}%"></i><u style="left:${need * 100}%"></u></div><span style="grid-column:1/-1">Hits ${p1(p)}, needs ${p1(need)}. ${esc(v.text)}${v.k === 'go' ? ' ' + esc(env.tier(x.tier)) : ''}</span></div>`;
   });
+  me.picks = slipPicks(me.rows);
   return `<section><h3>After 10,000 games</h3><div class="wb">${bar(0)}${bar(1)}</div>
   <div class="kv"><div><b>${avg[0]}–${avg[1]}</b><span>Average score, ${esc(ab[0])}–${esc(ab[1])}</span></div><div><b>${esc(by(sum.q1))} to ${esc(by(sum.q3))}</b><span>Where half the games land</span></div><div><b>${pct(close)}</b><span>${k === 'hk' ? 'Decided by one goal' : 'Decided by 8 or less'}</span></div></div>
   ${hist(b, size, g, ab, pal, k)}</section>
-  <section id="sbet"><h3>How to bet it</h3>${rows.length ? rows.join('') + '<p>The white tick is the win rate the price needs. A bet turns green only when the 10,000 games and WinStreak\'s own pick beat that, and Pinnacle\'s fair price does too when there is one.</p>' : '<p>No betting line is posted for this game yet, so there is no price to compare with.</p>'}</section>`;
+  <section id="sbet"><h3>How to bet it</h3>${rows.length ? rows.join('') + '<p>The white tick is the win rate the price needs. A bet turns green only when the 10,000 games and WinStreak\'s own pick beat that, and Pinnacle\'s fair price does too when there is one.</p>' : '<p>No betting line is posted for this game yet, so there is no price to compare with.</p>'}${rows.length ? '<div class="mys" id="smy"></div>' : ''}</section>`;
 }
 function hist(b, size, g, ab, pal, k) {
   let B = marginBins(b, size); const cut = b.n * 0.0015; while (B.length > 6 && B[0].n < cut) B.shift(); while (B.length > 6 && B[B.length - 1].n < cut) B.pop();

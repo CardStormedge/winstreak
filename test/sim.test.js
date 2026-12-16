@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { LEAGUE, aim, betProb, extras, fairProb, footballPlays, playGame, sharpProb, simulate, slotOf, teamSplits, typicalSeed, verdict } from '../lib/sim.js';
+import { LEAGUE, aim, betProb, extras, fairProb, footballPlays, playGame, sharpProb, simulate, slipPicks, slotOf, teamSplits, typicalSeed, verdict } from '../lib/sim.js';
 
 const CASES = [['nfl', 3, 44], ['nfl', -10, 43.5], ['ncaaf', 7, 52], ['nba', 10.5, 231.5], ['ncaab', -6, 145]];
 
@@ -97,4 +97,10 @@ test('the sharp price is moved to your number, for the right side', async () => 
   assert.ok(a > 0.46 && Math.abs(h + a - 1) < 1e-9);
   assert.equal(sharpProb(b, fair, 'Total', 'over', 50), null, 'a retail median is not a sharp price');
   assert.equal(sharpProb(b, undefined, 'ML', 'home'), null);
+});
+
+test('one-tap slip takes green bets, but not a spread and moneyline together', () => {
+  const r = (key, type, k, edge) => ({ key, type, k, edge });
+  assert.deepEqual(slipPicks([r('s', 'Spread', 'go', 0.03), r('t', 'Total', 'go', 0.02), r('m', 'ML', 'go', 0.05)]), ['m', 't']);
+  assert.deepEqual(slipPicks([r('s', 'Spread', 'pass', 0.03), r('m', 'ML', 'sharp', 0.05)]), []);
 });
