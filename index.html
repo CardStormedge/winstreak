@@ -172,6 +172,7 @@ button{cursor:pointer}
 .day{grid-column:1/-1;font:700 22px "Barlow Condensed",sans-serif;margin-top:8px}
 .g{background:var(--card);border-radius:14px;border:1px solid var(--line);display:flex;flex-direction:column}
 .g.hot{border-color:var(--pos)}
+.vsb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 5px;border-radius:22px;border:0;background:#ff5a1f;color:#1a0b05;font:600 15px/1 Barlow,sans-serif;text-transform:none;letter-spacing:0;white-space:nowrap}.vsb b{display:grid;place-content:center;width:34px;height:34px;border-radius:50%;background:#1a0b05;color:#fff;font:italic 800 17px/1 "Barlow Condensed",sans-serif}
 .g.fire{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
 .gh{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 14px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line)}
 .lg{background:var(--navy);color:#fff;border-radius:5px;padding:1px 7px;font:700 13px "Barlow Condensed",sans-serif;letter-spacing:.5px}
@@ -460,6 +461,7 @@ h1,h2{font-weight:800;font-style:italic}
 <section class="wrap rc" aria-labelledby="rct"><h2 id="rct">Model report card</h2><p>Every pick is logged and graded when its game ends, and the factor weights adjust to what actually wins. Grading is automatic once WinStreak is on your own site. Tonight (Dec 2) is the first entry.</p><div id="rc"></div></section>
 <section class="how"><div class="wrap">
  <h2>How WinStreak picks</h2>
+ <div><h3>Simulate it first</h3><p>Tap VS on any game to play it 10,000 times and watch the most likely version. It uses the same projection as the picks, with home field, injuries, rest, weather, time of day and recent form.</p></div>
  <div><h3>Start from the market</h3><p>The sportsbook line is the sharpest single number there is, so every projection starts there. Home field is already inside it (about 1.5 pts NFL, 2.5 NBA), so it's shown but never double-counted.</p></div>
  <div><h3>Trust the power rating lightly</h3><p>An outside rating (ESPN FPI, ESPN's predictor or Sportradar) gets only 25% weight, and it can never move a line more than 1.5 pts in the NFL or 2 in the NBA. Every chance is then pulled 40% back toward the market, because the book is usually right.</p></div>
  <div><h3>Demand agreement</h3><p>A ★★ pick needs at least one independent reason (an injury, rest, weather) on its side. A ★★★ needs two. The power rating alone can never make a big pick.</p></div>
@@ -648,8 +650,15 @@ function analyze(g){
   if(!b.bad)BETS[b.k]=b});
  const best=[...B].sort((x,y)=>y.edge-x.edge)[0]||null;
  const top=F.filter(f=>!f.i).sort((x,y)=>Math.abs(y.p||0)+Math.abs(y.tt||0)-Math.abs(x.p||0)-Math.abs(x.tt||0))[0];
- return {F,proj,pTot,pH,B,best,risk,why:top?top.t:(F.find(f=>f.k==='Model')?.t||'Small edge from the blended projection.')};
+ return {F,proj,mkt,pTot,pH,B,best,risk,why:top?top.t:(F.find(f=>f.k==='Model')?.t||'Small edge from the blended projection.')};
 }
+
+// ---- game simulator (sim.js draws it, lib/sim.js does the math). Loaded the first time VS is tapped. ----
+const SIMLG={nfl:1,ncaaf:1,nba:1,ncaab:1,nhl:1};
+async function simGame(id){const g=games().find(x=>x.id===id),r=R[id];if(!g||!r)return;
+ try{const m=await import('./sim.js');
+  await m.openSim(g,r,{json:j,base:ESPN+LG[g.lg],bets:r.B.filter(b=>BETS[b.k]),imp,label:fA,line:fS,tier:t=>TL[t]||'',inSlip:k=>slip.has(k),toggle:k=>{slip.has(k)?slip.delete(k):slip.add(k);render();return slip.has(k)}})}
+ catch(e){console.error(e);toast("The simulator didn't load. Check your connection and tap VS again.")}}
 
 // ---- rendering ----
 const isOpen=g=>(g.state?g.state==='pre':Date.now()<new Date(g.t).getTime());
@@ -673,7 +682,7 @@ function card(g){
  const wx=g.indoor?' · Indoor':g.wx?` · ${Math.round(g.wx.tmp)}° ${esc(g.wx.c||'')}`:'';
  const sc=(s,v)=>v!=null&&g.state&&g.state!=='pre'?`<span class="sc">${esc(v)}</span>`:'';
  return `<article class="g ${cls}"><div class="gh"><span class="lg">${g.lg.toUpperCase()}</span><span>${when(g.t)}</span><span>${esc(g.venue||'')}${wx}</span>${st?`<span class="st">${esc(st)}</span>`:''}</div>
- <div class="tb"><div class="r hd"><span></span><span>Spread</span><span>Total</span><span>Money</span></div>
+ <div class="tb"><div class="r hd"><span>${open&&SIMLG[g.lg]?`<button class="vsb" data-sim="${esc(g.id)}" aria-label="Simulate ${esc(g.an||A)} at ${esc(g.hn||H)}"><b>VS</b>Simulate</button>`:''}</span><span>Spread</span><span>Total</span><span>Money</span></div>
  <div class="r"><span class="tm">${esc(g.an||A)} ${sc('a',g.asc)}<small>${esc(A)}${g.ar?' · '+esc(g.ar):''}</small></span><span>${fS(g.hs!=null?-g.hs:null)}</span><span>${g.tot!=null?'o'+g.tot:'—'}</span><span>${fA(g.mla)}</span></div>
  <div class="r"><span class="tm">${esc(g.hn||H)} ${sc('h',g.hsc)}<small>@ ${esc(H)}${g.hr?' · '+esc(g.hr):''}</small></span><span>${fS(g.hs)}</span><span>${g.tot!=null?'u'+g.tot:'—'}</span><span>${fA(g.mlh)}</span></div>
  ${mkRow(g)}<div class="r md"><span>Model fair</span><span>${esc(H)} ${fS(Math.round(-r.proj*2)/2)}</span><span>${r.pTot!=null?f1(r.pTot):'—'}</span><span>${pct(r.pH)} ${esc(H)}</span></div></div>
@@ -1101,7 +1110,7 @@ const posV=(lg,p)=>lg==='nfl'?({QB:6,RB:1,WR:1.2,TE:.8,OT:.7,G:.4,C:.5,DE:.8,DT:
 function parseEv(ev,lg){
  const c=ev.competitions?.[0];if(!c)return null;
  const hc=c.competitors?.find(x=>x.homeAway==='home'),ac=c.competitors?.find(x=>x.homeAway==='away');if(!hc||!ac)return null;
- const o=c.odds?.[0]||{},g={lg,id:lg+ev.id,eid:ev.id,t:ev.date,h:hc.team?.abbreviation,a:ac.team?.abbreviation,hn:hc.team?.shortDisplayName,an:ac.team?.shortDisplayName,hf:hc.team?.displayName,af:ac.team?.displayName,hr:hc.records?.[0]?.summary||'',ar:ac.records?.[0]?.summary||'',venue:c.venue?.fullName||'',indoor:!!c.venue?.indoor,state:ev.status?.type?.state,st:ev.status?.type?.shortDetail,period:ev.status?.period,clock:ev.status?.displayClock,hsc:hc.score,asc:ac.score,inj:[],notes:[]};
+ const o=c.odds?.[0]||{},g={lg,id:lg+ev.id,eid:ev.id,t:ev.date,h:hc.team?.abbreviation,a:ac.team?.abbreviation,hn:hc.team?.shortDisplayName,an:ac.team?.shortDisplayName,hf:hc.team?.displayName,af:ac.team?.displayName,hr:hc.records?.[0]?.summary||'',ar:ac.records?.[0]?.summary||'',hid:hc.team?.id,aid:ac.team?.id,hc:hc.team?.color,hc2:hc.team?.alternateColor,ac:ac.team?.color,ac2:ac.team?.alternateColor,venue:c.venue?.fullName||'',indoor:!!c.venue?.indoor,state:ev.status?.type?.state,st:ev.status?.type?.shortDetail,period:ev.status?.period,clock:ev.status?.displayClock,hsc:hc.score,asc:ac.score,inj:[],notes:[]};
  if(o.details){const m=/EVEN|PK/i.test(o.details)?['',g.h,'0']:o.details.match(/^(\S+)\s+([+-]?\d+(?:\.\d+)?)/);if(m){const v=+m[2];g.hs=m[1]===g.h?v:m[1]===g.a?-v:null}}
  // Hockey/baseball: ESPN's "details" is often the moneyline (e.g. NYR -175), not the puck/run line. Only keep real spreads.
  const MAXS={nhl:3.5,mlb:3.5,nba:30,nfl:30,ncaaf:60,ncaab:50};
@@ -1179,7 +1188,8 @@ document.addEventListener('click',e=>{
   const msg=have?' Already in your Live tracker.':keys.length?' Legs copied. Come back here to track it.':'';
   try{navigator.clipboard.writeText(txt).then(()=>toast(`Opening ${bk}.${msg}`),()=>toast(`Opening ${bk}.${msg}`))}catch(err){toast(`Opening ${bk}.${msg}`)}return}
  const t=e.target.closest('button');if(!t)return;
- if(t.dataset.add){const k=t.dataset.add;slip.has(k)?slip.delete(k):slip.add(k);render()}
+ if(t.dataset.sim)simGame(t.dataset.sim);
+ else if(t.dataset.add){const k=t.dataset.add;slip.has(k)?slip.delete(k):slip.add(k);render()}
  else if(t.dataset.rm){slip.delete(t.dataset.rm);render()}
  else if(t.dataset.slot){slotSel=t.dataset.slot;renderSlots()}
  else if(t.dataset.slotp){slip=new Set(SLOTP[+t.dataset.slotp].legs.map(b=>b.k));render();$('#slip').classList.add('open');$('#slipbar').setAttribute('aria-expanded','true')}
