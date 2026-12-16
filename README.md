@@ -27,6 +27,8 @@ It plays the game 10,000 times, shows the most likely version on the court or fi
 - **Why the line moved** shows open vs now and the facts that fit. ESPN refreshes the line about every 3 minutes.
   Pinnacle updates as often as `ODDS_CACHE_SECONDS` allows. Under 3 hours old, it's the starting point for the projection.
 - Day/night and last-five form come from ESPN's season results and can only nudge the number (1 to 1.5 points at most).
+- **Make my bet slip** puts the green bets on your slip. From there you can track the ticket, save it as a picture,
+  or tap Bet on Novig / ProphetX, which copies the legs and opens the app (neither app lets a website fill in the bet).
 - A bet turns green only when the simulation and the model's own pick agree, and it also beats the sharp
   book's (Pinnacle's) fair price when the odds feed has one.
 

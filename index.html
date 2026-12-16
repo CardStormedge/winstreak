@@ -91,7 +91,7 @@ button{cursor:pointer}
 #toast.on{opacity:1}
 .booksel{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}.booksel select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px}
 #km{position:fixed;inset:0;z-index:40;background:#0009;display:none;align-items:flex-end;justify-content:center}
-#km.on{display:flex}html.kmo,html.kmo body{overflow:hidden}
+#km.on{display:flex}html.simo #km{z-index:70}html.simo #toast{z-index:80}html.kmo,html.kmo body{overflow:hidden}
 #km .box{background:var(--card);width:min(560px,100%);max-height:92vh;max-height:calc(100dvh - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(28px + env(safe-area-inset-bottom)) !important;border-radius:18px 18px 0 0;padding:18px 18px 24px;display:grid;gap:12px}
 @media(min-width:700px){#km{align-items:center}#km .box{border-radius:18px}}
 #km h2{font-size:30px}#km .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -658,10 +658,13 @@ function analyze(g){
 }
 
 // ---- game simulator (sim.js draws it, lib/sim.js does the math). Loaded the first time VS is tapped. ----
+let SIM=null;
 const SIMLG={nfl:1,ncaaf:1,nba:1,ncaab:1,nhl:1};
 async function simGame(id){const g=games().find(x=>x.id===id),r=R[id];if(!g||!r)return;
  try{const m=await import('./sim.js');
-  await m.openSim(g,r,{json:j,base:ESPN+LG[g.lg],lines:store.get('eb-lines',{})[g.id]||[],bets:r.B.filter(b=>BETS[b.k]),imp,label:fA,line:fS,tier:t=>TL[t]||'',inSlip:k=>slip.has(k),toggle:k=>{slip.has(k)?slip.delete(k):slip.add(k);render();return slip.has(k)}})}
+  await m.openSim(g,r,{json:j,base:ESPN+LG[g.lg],lines:store.get('eb-lines',{})[g.id]||[],bets:r.B.filter(b=>BETS[b.k]),imp,label:fA,line:fS,tier:t=>TL[t]||'',inSlip:k=>slip.has(k),toggle:k=>{slip.has(k)?slip.delete(k):slip.add(k);render();return slip.has(k)},
+   slip:()=>{const L=[...slip].map(k=>BETS[k]).filter(Boolean).sort(byT),D=L.reduce((m,b)=>m*dec(b.odds),1),st=store.get('eb-stake',10);return{legs:L.map(b=>({k:b.k,gid:b.gid,label:b.label,game:gm(b),pass:b.tier==='Pass'})),stake:st,odds:L.length?amer(D):'—',pays:money(st*D),hit:pct(L.reduce((m,b)=>m*b.p,1))}},
+   setStake:v=>{store.set('eb-stake',Math.max(1,num(v)||10));renderSlip()},ticket:n=>{curTk=n;showTicket()}});SIM=m}
  catch(e){console.error(e);toast("The simulator didn't load. Check your connection and tap VS again.")}}
 
 // ---- rendering ----
@@ -896,7 +899,8 @@ function showTicket(){
    how=`Under <b>${col}</b> tap ${hl(tap)}`}
   const tm=new Date(b.t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}),head=i===0||tm!==new Date(legs[i-1].t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})?`<li class="tgrp">🕒 ${esc(tm)} start</li>`:'';
   return `${head}<li style="padding:12px 0;border-bottom:1px solid var(--line)"><div style="font:700 22px/1.1 'Barlow Condensed',sans-serif">${i+1}. ${esc(A)} @ ${esc(H)}</div><div class="gm">${esc(g.lg?.toUpperCase()||'')} · ${when(b.t)}</div><div style="margin-top:6px;font-size:17px">${how}</div><div class="win1"><b>To win:</b> ${esc(toWin(b))}</div><div class="why1"><b>Why:</b> ${esc(whyLeg(b))}</div></li>`};
- const foot=`Find each game in the app and add every leg${legs.length>1?' to one parlay (some apps call it a combo)':''}, enter $${stake}, then review the price before you confirm. Prices move, so take the leg only if it's still at or better than the number here.`;
+ const sameG=new Set(legs.map(b=>b.gid)).size<legs.length;
+ const foot=`${sameG?'Some legs are from the same game, so your app may pay less than shown here. ':''}Find each game in the app and add every leg${legs.length>1?' to one parlay (some apps call it a combo)':''}, enter $${stake}, then review the price before you confirm. Prices move, so take the leg only if it's still at or better than the number here.`;
  $('#kbox').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>My ticket</h2><span class="lg">${legs.length>1?legs.length+'-LEG PARLAY':'STRAIGHT BET'}</span></div>
  <p class="gm" style="margin:0">Screenshot this or save it as one picture, open your app, and add each leg.${legs.length>2?` <b>Scroll down to see all ${legs.length} legs ↓</b>`:''}</p>
  <ol style="list-style:none;margin:0;padding:0">${legs.map(row).join('')}</ol>
@@ -1211,7 +1215,7 @@ document.addEventListener('click',e=>{
  else if(t.dataset.scope){scopeSel=t.dataset.scope;store.set('eb-scope',scopeSel);render()}
  else if(t.dataset.kclose){$('#km').classList.remove('on')}
  else if(t.id==='ticket'){curTk='My ticket';showTicket()}
- else if(t.id==='trackit'){const T=tracked();T.unshift({id:'t'+Date.now(),n:curTk,legs:[...slip],st:store.get('eb-stake',10),snap:Object.fromEntries([...slip].filter(k=>BETS[k]).map(k=>[k,JSON.parse(JSON.stringify(BETS[k]))]))});store.set('eb-track',T);render();$('#km').classList.remove('on');toast('Tracking it. See Live tracker at the top.');scrollTo({top:0,behavior:'smooth'})}
+ else if(t.id==='trackit'){const T=tracked();T.unshift({id:'t'+Date.now(),n:curTk,legs:[...slip],st:store.get('eb-stake',10),snap:Object.fromEntries([...slip].filter(k=>BETS[k]).map(k=>[k,JSON.parse(JSON.stringify(BETS[k]))]))});store.set('eb-track',T);if(SIM?.current())slip.clear();render();$('#km').classList.remove('on');SIM?.close();toast('Tracking it. See Live tracker at the top.');scrollTo({top:0,behavior:'smooth'})}
  else if(t.id==='alerts'){try{if(!window.Notification){toast('This browser can\'t do pop-up alerts. You\'ll still see flashes and banners here.')}else Notification.requestPermission().then(r=>toast(r==='granted'?'Alerts on. You\'ll get a pop-up when a leg wins or loses.':'Alerts blocked. Flashes and banners still show on this page.'))}catch(e){}}
  else if(t.dataset.pend){const P=store.get('eb-pend',null);localStorage.removeItem('eb-pend');if(P&&t.dataset.pend==='yes'){const r=autoTrack(P.keys,P.n,P.bk);toast(r===true?'Tracking it. Good luck.':'Already in your Live tracker.')}render()}
  else if(t.dataset.untrack){const T=tracked();T.splice(+t.dataset.untrack,1);store.set('eb-track',T);render()}
