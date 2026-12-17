@@ -1477,7 +1477,7 @@ const WXI={clear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 async function loadWx(){let w=null;try{const c=JSON.parse(sessionStorage.getItem('eb-wx')||'null');if(c&&Date.now()-c.at<9e5)w=c.w}catch(e){}
  if(!w){try{const r=await fetch('/api/sky');if(!r.ok)return;w=await r.json();try{sessionStorage.setItem('eb-wx',JSON.stringify({at:Date.now(),w}))}catch(e){}}catch(e){return}}
  if(!w||!w.kind)return;document.documentElement.dataset.wx=w.kind;
- if(w.isDay!=null&&store.get('eb-sky',null)==null){document.documentElement.dataset.sky=w.isDay?'day':'night';skyBtn()}
+ if(!window.EMBED&&w.isDay!=null&&store.get('eb-sky',null)==null){document.documentElement.dataset.sky=w.isDay?'day':'night';skyBtn()}
  const el=$('#wx');if(el&&w.temp!=null){el.innerHTML=`${WXI[w.kind]||WXI.clear}<b>${w.temp}°</b><span class="wl">${esc(w.label)}</span>${w.city?`<span class="wc">· ${esc(w.city)}</span>`:''}`;el.setAttribute('aria-label',`${w.temp} degrees, ${w.label}${w.city?', '+w.city:''}`);el.title=`${w.label}, ${w.temp}°F${w.city?' in '+w.city:''}`;el.hidden=false}}
 loadWx();setInterval(()=>{try{sessionStorage.removeItem('eb-wx')}catch(e){}loadWx()},15*60*1000);
 
