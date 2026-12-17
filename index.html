@@ -812,8 +812,10 @@ function renderLaunch(){
  if(scopeSel==='tonight'&&!ids.size){ids=new Set(OPENIDS);note='No games left to bet today, so this card uses the rest of the week.'}
  const tn=scopeSel==='tonight'&&todayG.length,multi=tn&&todayG.length<8;
  const used={k:{},g:{}};
- // First try games no other ticket has touched; only reuse a game if there's no other way to reach the payout.
- LT=LAUNCH.map(t=>{let r=null,loose=0;for(const [me,st] of [[0,1],[-.025,1],[0,0],[-.025,0]]){r=buildTarget(t.x,me,ids,multi,used,!!st);if(r){loose=me<0?1:0;break}}if(!r)return null;
+ // Every ticket uses only games no other ticket has touched, so one bad game can sink at most one ticket.
+ // If a ticket can't reach its payout from the games left, it may stack legs within one of those games; if that still isn't enough, the ticket is skipped.
+ const skipped=[];
+ LT=LAUNCH.map(t=>{let r=null,loose=0;for(const [me,mu] of [[0,multi],[0,true],[-.025,multi],[-.025,true]]){r=buildTarget(t.x,me,ids,mu,used,true);if(r){loose=me<0?1:0;break}}if(!r){skipped.push(t.n);return null}
   r.legs.sort(byT);r.legs.forEach(b=>{used.k[b.k]=(used.k[b.k]||0)+1;used.g[b.gid]=(used.g[b.gid]||0)+1});return{...t,...r,loose}}).filter(Boolean);
  if(LIVE&&tn&&LT.length)try{launchSave(LT)}catch(e){console.error(e)}
  LT.forEach(t=>{t.sharedG=new Set(t.legs.filter(b=>LT.some(o=>o!==t&&o.legs.some(x=>x.gid===b.gid))).map(b=>b.gid)).size});
@@ -824,7 +826,8 @@ function renderLaunch(){
  $('#tonite').innerHTML=todayG.length?`🚀 You've got <b>${todayG.length} game${todayG.length>1?'s':''} today</b> to win some: ${esc(list)}.${first?` First one starts ${esc(first.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))}.`:''}${liveG.length?` ${liveG.length} already live.`:''} Let's go to the moon.`:'';
  $('#ltitle').innerHTML=scopeSel==='tonight'&&todayG.length?`Tonight's the night: <b>${esc(day)}</b>`:`This week's launch card <b>${esc(day)}</b>`;
  $('#lsub').textContent=note||(LT.length?`${LT.length} ticket${LT.length>1?'s':''} built from ${ids.size} ${scopeSel==='tonight'&&todayG.length?"of today's":'open'} games, from Liftoff to Moonshot. Pick one ticket or a few.`:'Not enough value on the board right now to build a launch card. Check back after the next refresh.');
- if(scopeSel==='tonight'&&todayG.length&&LT.length<LAUNCH.length)$('#lsub').textContent+=` The biggest payouts need more games than today has. Tap "This week" for those.`;
+ if(skipped.length&&LT.length)$('#lsub').textContent+=` ${skipped.join(', ')} ${skipped.length>1?'were':'was'} left off: every ticket gets its own games, and there aren't enough games left to build ${skipped.length>1?'them':'it'} without sharing.`;
+ else if(scopeSel==='tonight'&&todayG.length&&LT.length<LAUNCH.length)$('#lsub').textContent+=` The biggest payouts need more games than today has. Tap "This week" for those.`;
  document.querySelectorAll('[data-scope]').forEach(b=>{b.classList.toggle('on',b.dataset.scope===scopeSel);b.setAttribute('aria-pressed',b.dataset.scope===scopeSel)});
  $('#lt').innerHTML=LT.map((t,i)=>`<div class="ltc lt-${t.n.toLowerCase().replace(/\s+/g,'')}">${orb(t.n)}<div class="ltn">${esc(t.n)}</div>
   <div class="ltk">Bet $${t.st||10} to win</div><div class="ltx">${money((t.st||10)*t.D)}</div>${t.loose?'<div class="ltm" style="color:#ffc531">Big swing: includes fair-price legs, not just edges</div>':''}
