@@ -63,6 +63,10 @@ p{margin:0}
 section{padding:clamp(64px,9vw,110px) 0;border-top:1px solid #ffffff10}
 section .lead{margin-top:18px}
 
+/* live picks */
+#picks{width:100%;height:560px;border:1px solid var(--line);border-radius:22px;background:#0b1030;margin-top:36px;display:block}
+#live .acts{margin-top:24px}
+
 /* what bettors get */
 .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 56px;margin-top:44px;max-width:980px}
 .feat div{border-left:3px solid var(--line);padding-left:20px}
@@ -126,6 +130,7 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
 @media (max-width:640px){
  .feat{grid-template-columns:1fr;gap:26px}
  .bar nav .btn:not(.hot){display:none}
+ .bar .btn{padding:0 13px}.bar .wrap{gap:10px}
  .steps li{grid-template-columns:48px 1fr}.steps li::before{font-size:44px}
  .gap .pick{font-size:32px}
  .gap{padding:22px 18px 18px}
@@ -134,17 +139,17 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
 </style></head>
 <body>
 <header class="bar"><div class="wrap">
- <a class="logo" href="/" aria-label="WinStreak home"><svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="lgP" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff1c1"/><stop offset=".35" stop-color="#fbbf24"/><stop offset=".7" stop-color="#ea580c"/><stop offset="1" stop-color="#431407"/></radialGradient><linearGradient id="lgR" x1="0" x2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient><radialGradient id="lgG"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><path d="M4 30 A21 8 -18 0 1 44 18" fill="none" stroke="url(#lgR)" stroke-width="2.2" opacity=".55"/><circle cx="24" cy="24" r="13" fill="url(#lgP)"/><path d="M44 18 A21 8 -18 0 1 4 30" fill="none" stroke="url(#lgR)" stroke-width="2.6"/><circle cx="41.5" cy="24.2" r="4" fill="url(#lgG)"/><circle cx="41.5" cy="24.2" r="1.4" fill="#fff"/></svg><span class="wm"><i>WIN</i><b>STREAK</b><small>Smarter bets. Every game.</small></span></a>
- <nav><a class="btn" href="/">Open the app</a><a class="btn hot" href="#talk">Talk to Michael</a></nav>
+ <a class="logo" href="/" data-home aria-label="WinStreak home"><svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="lgP" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff1c1"/><stop offset=".35" stop-color="#fbbf24"/><stop offset=".7" stop-color="#ea580c"/><stop offset="1" stop-color="#431407"/></radialGradient><linearGradient id="lgR" x1="0" x2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient><radialGradient id="lgG"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><path d="M4 30 A21 8 -18 0 1 44 18" fill="none" stroke="url(#lgR)" stroke-width="2.2" opacity=".55"/><circle cx="24" cy="24" r="13" fill="url(#lgP)"/><path d="M44 18 A21 8 -18 0 1 4 30" fill="none" stroke="url(#lgR)" stroke-width="2.6"/><circle cx="41.5" cy="24.2" r="4" fill="url(#lgG)"/><circle cx="41.5" cy="24.2" r="1.4" fill="#fff"/></svg><span class="wm"><i>WIN</i><b>STREAK</b><small>Smarter bets. Every game.</small></span></a>
+ <nav><a class="btn" href="/" data-app>Open the app</a><a class="btn hot" href="#talk">Talk to Michael</a></nav>
 </div></header>
 
 <main>
 <div class="hero"><div class="wrap">
  <div>
   <p class="for" id="for"></p>
-  <h1>Bettors who see the real price, sent to exchanges.</h1>
+  <h1>Bettors who see the real price, sent to <span id="h1to">exchanges</span>.</h1>
   <p class="lead">WinStreak shows every line with the juice stripped out, flags only the bets that are worth the price, and sends the trade to a peer-to-peer exchange. There are no sportsbook buttons anywhere in the app. <span id="forline">We're looking for exchange partners to send that traffic to.</span></p>
-  <div class="acts"><a class="btn hot" href="#money">See the numbers</a><a class="btn" href="/">Open the app</a></div>
+  <div class="acts"><a class="btn hot" href="#money">See the numbers</a><a class="btn" href="/" data-app>Open the app</a></div>
  </div>
  <figure class="gap" aria-label="Example: a sportsbook price compared with the fair price">
   <div class="game"><span>NFL moneyline</span><span>Jaguars at Bears</span></div>
@@ -155,6 +160,13 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
   <p class="note">Example with sample prices. In the app, fair prices come from the sharpest market available.</p>
  </figure>
 </div></div>
+
+<section id="live" hidden><div class="wrap">
+ <h2>What WinStreak likes right now</h2>
+ <p class="lead" id="livelead"></p>
+ <iframe id="picks" title="Today's WinStreak picks" loading="lazy"></iframe>
+ <div class="acts"><a class="btn hot" id="liveapp" href="/"></a></div>
+</div></section>
 
 <section id="product"><div class="wrap">
  <h2>What bettors get</h2>
@@ -173,7 +185,7 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
  <h2>Why these are customers you want</h2>
  <div class="why">
   <div><h3>They shop price</h3><p>Someone who has just seen a 3 to 5% house cut on a single bet goes looking for a better price. Exchanges win that comparison by design, and WinStreak makes it on every pick.</p></div>
-  <div><h3>They aren't sent anywhere else</h3><p>WinStreak doesn't link to sportsbooks or other prediction apps. Every "bet this" button goes to an exchange partner, so the traffic it builds is yours.</p></div>
+  <div><h3>They aren't sent to sportsbooks</h3><p id="whynot">WinStreak doesn't link to sportsbooks or other prediction apps. Every "bet this" button goes to an exchange partner, so the traffic it builds is yours.</p></div>
   <div><h3>They live where sportsbooks can't go</h3><p>WinStreak is built in Alabama, which has no legal sportsbook. Federally regulated exchanges are the legal option there and in other states without sportsbooks.</p></div>
  </div>
 </div></section>
@@ -186,7 +198,7 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
    <label><span class="row">Active traders WinStreak sends you each month <output id="o-users"></output></span><input type="range" id="users" min="100" max="20000" step="100" value="1000"></label>
    <label><span class="row">Trades per trader each month <output id="o-trades"></output></span><input type="range" id="trades" min="1" max="60" step="1" value="12"></label>
    <label><span class="row">Average trade size <output id="o-size"></output></span><input type="range" id="size" min="5" max="200" step="5" value="25"></label>
-   <label><span class="row">Your revenue per $1 traded <output id="o-take"></output></span><input type="range" id="take" min="0.25" max="5" step="0.25" value="1.5"><small>Your take rate, after payouts, on the volume WinStreak sends.</small></label>
+   <label><span class="row">Your revenue per $1 traded <output id="o-take"></output></span><input type="range" id="take" min="0.25" max="5" step="0.25" value="1.5"><small id="takenote">Your take rate, after payouts, on the volume WinStreak sends.</small></label>
    <label><span class="row">Share paid to WinStreak <output id="o-share"></output></span><input type="range" id="share" min="0" max="50" step="5" value="30"></label>
   </form>
   <div class="result" aria-live="polite">
@@ -232,7 +244,7 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
   <h3>Let's set up 20 minutes</h3>
   <p>Email me directly and I'll set up a call around your schedule.</p>
   <p><a class="mail" id="mail" href="mailto:michaeldavis.wm@gmail.com?subject=WinStreak%20partnership">michaeldavis.wm@gmail.com</a></p>
-  <div class="acts"><a class="btn hot" id="mailbtn" href="mailto:michaeldavis.wm@gmail.com?subject=WinStreak%20partnership">Email Michael</a><a class="btn" href="/">Open the app</a></div>
+  <div class="acts"><a class="btn hot" id="mailbtn" href="mailto:michaeldavis.wm@gmail.com?subject=WinStreak%20partnership">Email Michael</a><a class="btn" href="/" data-app>Open the app</a></div>
  </aside>
 </div></section>
 </main>
@@ -249,7 +261,21 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
  const key=new URLSearchParams(location.search).get('for');const name=P[(key||'').toLowerCase()];
  if(name){
   document.getElementById('for').textContent='Prepared for '+name;
-  document.getElementById('forline').textContent=name+' is one of two exchanges on every pick in the app today.';
+  // Their own version of the app, their picks, and the calculator starting at their posted fee.
+  const X={novig:{t:1.5},prophetx:{t:1.25}}[key.toLowerCase()];
+  if(X){
+   const $=id=>document.getElementById(id),app='/?for='+key.toLowerCase();
+   $('h1to').textContent=name;
+   $('forline').textContent=`This is the ${name} version: every bet button goes to ${name}, and every payout has your fee taken out.`;
+   document.querySelectorAll('[data-app],[data-home]').forEach(a=>{a.href=app;if(a.dataset.app!=null)a.textContent=`Open the ${name} version`});
+   $('whynot').textContent=`WinStreak has no sportsbook links. In your version of the app, every "Bet on" button goes to ${name}.`;
+   $('takenote').textContent=`Starts at your posted pre-game fee on an even-money single bet. Change it to your real take rate.`;
+   $('take').value=X.t;
+   $('livelead').textContent=`These are live from the app, with a Bet on ${name} button on each one. The win rate each bet needs already includes your fee.`;
+   $('liveapp').textContent=`Open the ${name} version`;$('liveapp').href=app;
+   $('live').hidden=false;$('picks').src=app+'&embed=picks';
+   addEventListener('message',e=>{if(e.origin===location.origin&&e.source===$('picks').contentWindow&&e.data?.ws==='height'&&e.data.h>0)$('picks').style.height=Math.min(1400,e.data.h+4)+'px'});
+  }
   document.title='WinStreak for '+name;
   const sub=encodeURIComponent('WinStreak and '+name);
   ['mail','mailbtn'].forEach(id=>document.getElementById(id).href='mailto:michaeldavis.wm@gmail.com?subject='+sub);

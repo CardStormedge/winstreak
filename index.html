@@ -279,6 +279,8 @@ h1,h2{font-weight:800;font-style:italic}
 .duo .btn,.pl .duo .btn{width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;padding:0 12px}
 .ltc .btn[data-ltk]{background:linear-gradient(135deg,#ff5a1f,#ff2d75)!important;border:0!important;color:#fff!important}
 .bet{background:rgba(255,255,255,.08)!important;border:1px solid rgba(var(--c,255,197,49),.7)!important;color:#fff!important}
+.forbar{position:relative;z-index:2;display:flex;gap:6px 18px;flex-wrap:wrap;justify-content:center;align-items:baseline;padding:9px 16px;background:#131a45;color:#fff;font-size:15px;text-align:center}.forbar a{color:#7dd3fc;font-weight:600}
+.embed,.embed body{background:#0b1030!important;overflow:hidden}.embed body>*:not(section.hero){display:none!important}.embed section.hero{padding:22px 20px 18px;box-sizing:border-box;margin:0;width:100%;max-width:none}.embed [data-add],.embed #sub{display:none}.embed .hero h1{font-size:clamp(24px,3.4vw,34px);max-width:none}
 .bookbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));gap:8px;width:100%;padding:0}.bookbtns .bk{display:grid;gap:4px;align-content:start;min-width:0}.bookbtns small{font-size:12px;line-height:1.25;text-align:center;opacity:.8}.bookbtns .btn{margin:0;width:100%;min-width:0;white-space:nowrap;justify-content:center;text-align:center;padding-inline:10px}.acts .bookbtns{flex-basis:100%}
 .duo:has(.bookbtns),.pl .duo:has(.bookbtns){grid-template-columns:minmax(0,1fr)!important}
 .tk .row2{flex-wrap:wrap}.tk .btn{white-space:nowrap}.tk .bet{width:100%;margin-top:6px}
@@ -469,9 +471,9 @@ h1,h2{font-weight:800;font-style:italic}
  <div><h3>Demand agreement</h3><p>A ★★ pick needs at least one independent reason (an injury, rest, weather) on its side. A ★★★ needs two. The power rating alone can never make a big pick.</p></div>
  <div><h3>Learn from results</h3><p>Every pick is logged and graded. Factors that keep losing get less weight and factors that win get more, slowly, so one bad night can't swing the model.</p></div>
  <div><h3>Price what's uncertain</h3><p>Players already ruled out are priced in. Questionable, doubtful, day-to-day and sick players are charged their value × the chance they sit. Back-to-backs cost 1.5 pts. Rain, wind and cold pull totals down in outdoor football.</p></div>
- <div><h3>Bet only real edges</h3><p>A −110 bet needs to win 52.4% to break even, or about 53.1% once the exchange's fee is added. ★ = 1–3% over that, after fees, ★★ = 3–5%, ★★★ = 5% or more. Stakes use quarter-Kelly, capped at 3% of bankroll. Shop lines: half a point matters.</p></div>
+ <div><h3>Bet only real edges</h3><p>A −110 bet needs to win 52.4% to break even, or about <span id="be110">53.1%</span> once the exchange's fee is added. ★ = 1–3% over that, after fees, ★★ = 3–5%, ★★★ = 5% or more. Stakes use quarter-Kelly, capped at 3% of bankroll. Shop lines: half a point matters.</p></div>
 </div></section>
-<footer class="wrap foot"><p>For entertainment and research. No model wins every bet, and the snapshot lines change. Always confirm the number at your book before betting. Bet only what you can afford to lose. Problem gambling help: 1-800-522-4700 (National Problem Gambling Helpline, US).</p><p><a href="/pro">WinStreak Pro</a> · <a href="/partners">Partner with WinStreak</a></p></footer>
+<footer class="wrap foot"><p>For entertainment and research. No model wins every bet, and the snapshot lines change. Always confirm the number at your book before betting. Bet only what you can afford to lose. Problem gambling help: 1-800-522-4700 (National Problem Gambling Helpline, US).</p><p><a href="/pro">WinStreak Pro</a> · <a href="/partners" id="plink">Partner with WinStreak</a></p></footer>
 
 <button id="slipbar" aria-expanded="false" aria-controls="slip"><span><span class="n" id="slipn">0</span>Parlay slip</span><span id="slipodds">Tap + on any bet</span></button>
 <div id="km" role="dialog" aria-modal="true" aria-label="Details"><div class="box" id="kbox"></div></div>
@@ -480,6 +482,13 @@ h1,h2{font-weight:800;font-style:italic}
 <aside id="slip" aria-label="Parlay slip"><div class="wrap" id="slipbody"></div></aside>
 
 <script src="/fees.js"></script>
+<script>
+// Partner version: /?for=novig or /?for=prophetx shows only that exchange's buttons, fees and payouts.
+// &embed=picks shows just the picks, for the partner page. Nothing is remembered: the plain link is always the full app.
+(()=>{const q=new URLSearchParams(location.search),f=(q.get('for')||'').toLowerCase(),k={novig:'novig',prophetx:'px'}[f]||null;
+ window.PARTNER=k&&{k,f,n:k==='px'?'ProphetX':'Novig',q:'?for='+f};
+ if(k&&q.get('embed')==='picks'){window.EMBED=1;document.documentElement.classList.add('embed');document.documentElement.dataset.sky='night'}})();
+</script>
 <script>
 {
 const SNAP='Dec 3, 2026 · 1:35 PM CT';
@@ -531,7 +540,8 @@ const probit=p=>{p=Math.min(.995,Math.max(.005,p));let lo=-4,hi=4;for(let i=0;i<
 const imp=ml=>ml<0?-ml/(-ml+100):100/(ml+100);
 const dec=ml=>ml<0?1+100/-ml:1+ml/100;
 // Exchange fees (fees.js): win rate a straight bet needs after the fee, and what a ticket really pays.
-const need=ml=>FEES.worst(imp(ml)),netD=(D,n)=>FEES.net(D,n>1);
+const ONLY=window.PARTNER?.k||null;
+const need=ml=>ONLY?FEES.cost(ONLY,imp(ml)):FEES.worst(imp(ml)),netD=(D,n)=>FEES.net(D,n>1,ONLY);
 const amer=d=>d>=2?'+'+Math.round((d-1)*100):'−'+Math.round(100/(d-1));
 const fA=ml=>ml==null||isNaN(ml)?'—':(ml>0?'+'+ml:'−'+(-ml));
 const fS=x=>x==null||isNaN(x)?'—':x===0?'PK':(x>0?'+'+x:'−'+(-x));
@@ -821,7 +831,7 @@ function renderLaunch(){
  const skipped=[];
  LT=LAUNCH.map(t=>{let r=null,loose=0;for(const [me,mu] of [[0,multi],[0,true],[-.025,multi],[-.025,true]]){r=buildTarget(t.x,me,ids,mu,used,true);if(r){loose=me<0?1:0;break}}if(!r){skipped.push(t.n);return null}
   r.legs.sort(byT);r.legs.forEach(b=>{used.k[b.k]=(used.k[b.k]||0)+1;used.g[b.gid]=(used.g[b.gid]||0)+1});return{...t,...r,loose}}).filter(Boolean);
- if(LIVE&&tn&&LT.length)try{launchSave(LT)}catch(e){console.error(e)}
+ if(LIVE&&tn&&LT.length&&!PARTNER)try{launchSave(LT)}catch(e){console.error(e)}
  LT.forEach(t=>{t.sharedG=new Set(t.legs.filter(b=>LT.some(o=>o!==t&&o.legs.some(x=>x.gid===b.gid))).map(b=>b.gid)).size});
  const day=new Date().toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'}),nm={nfl:'NFL',nba:'NBA',ncaaf:'college football',ncaab:'college hoops',nhl:'NHL',mlb:'MLB'};
  const cnt={};todayG.forEach(g=>cnt[g.lg]=(cnt[g.lg]||0)+1);
@@ -851,7 +861,8 @@ const BOOKS={novig:{n:'Novig',home:'https://www.novig.us'},px:{n:'ProphetX',home
  // straight into the installed app on Android (Play Store if it isn't installed).
  ios:'https://apps.apple.com/app/id6504584166',android:'intent://#Intent;package=com.prophetxsweepstake;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.prophetxsweepstake;end'}};
 const DEV=/android/i.test(navigator.userAgent)?'android':/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'ios':'';
-let book=store.get('eb-book','novig');if(!BOOKS[book])book='novig';
+if(ONLY)for(const k of Object.keys(BOOKS))if(k!==ONLY)delete BOOKS[k];
+let book=ONLY||store.get('eb-book','novig');if(!BOOKS[book])book='novig';
 // Sport name on every leg, so a printed or copied ticket says where to find it.
 const LGN={nfl:'NFL',nba:'NBA',ncaaf:'NCAAF',ncaab:'NCAAB',nhl:'NHL',mlb:'MLB'};
 const gm=b=>(LGN[b.lg]||String(b.lg||'').toUpperCase())?`${LGN[b.lg]||String(b.lg).toUpperCase()} · ${b.game}`:b.game;
@@ -1149,7 +1160,7 @@ function renderSlip(){
  ${weak?`<p class="warn">${weak} leg${weak>1?'s are':' is'} a Pass. Each weak leg drags the whole parlay toward the book's edge.</p>`:''}
  ${vol?'<p class="warn">A leg depends on a game-time injury decision. Wait for the final status if you can.</p>':''}
  ${legs.length>4?'<p class="warn">5+ legs: even good picks rarely all hit. Two or three strong legs is the sweet spot.</p>':''}
- ${legs.length?`<div class="acts">${betLink(legs)}</div><p class="gm" style="margin:0;font-size:13px">Pick Novig or ProphetX. Tapping copies every leg and opens the app. Find each game, tap the lines, and you're set. Payouts here assume the app has the same odds shown above. Its price may be better or worse, so check it before you confirm.</p>`:''}
+ ${legs.length?`<div class="acts">${betLink(legs)}</div><p class="gm" style="margin:0;font-size:13px">${PARTNER?'':'Pick Novig or ProphetX. '}Tapping copies every leg and opens the app. Find each game, tap the lines, and you're set. Payouts here assume the app has the same odds shown above. Its price may be better or worse, so check it before you confirm.</p>`:''}
  ${legs.length?`<button class="btn red" id="ticket" style="width:100%;min-height:54px;font-size:18px">Show my ticket (to screenshot)</button>`:''}
  <div class="acts"><button class="btn red" id="auto2">Build best 2-leg</button><button class="btn" id="auto3">Build best 3-leg</button><button class="btn" id="copy">Copy slip</button>${legs.length?'<button class="btn" id="slippic">One picture</button>':''}<button class="btn" id="clear">Clear</button>
  <label class="gm">Stake $ <input id="stake" inputmode="decimal" value="${stake}"></label><label class="gm">Bankroll $ <input id="bank" inputmode="decimal" value="${bank}"></label></div>`;
@@ -1309,12 +1320,12 @@ async function zip(str,inv){const data=inv?str:new TextEncoder().encode(str);if(
  const cs=inv?new DecompressionStream('deflate-raw'):new CompressionStream('deflate-raw');const out=new Response(new Blob([data]).stream().pipeThrough(cs));const buf=new Uint8Array(await out.arrayBuffer());return inv?new TextDecoder().decode(buf):buf}
 const slim=b=>{const o={};['k','gid','t','lg','type','side','line','odds','label','missing','scan','man'].forEach(f=>{if(b[f]!=null)o[f]=b[f]});o.p=Math.round((b.p||.5)*1000)/1000;if(b.prop){const{player,jersey,stat,line,side,odds,adj,team,pos}=b.prop;o.prop={player,jersey,stat,line,side,odds,adj:adj||0,team,pos,note:''}}return o};
 async function syncLink(){const T=tracked().map(t=>({n:t.n,st:t.st,pay:t.pay,legs:t.legs,snap:Object.fromEntries(t.legs.map(k=>[k,BETS[k]||t.snap?.[k]]).filter(x=>x[1]).map(([k,b])=>[k,slim(b)]))}));
- const z=window.CompressionStream?'z':'p';return `${location.origin}${location.pathname}#sync=${z}${b64u.to(await zip(JSON.stringify(T)))}`}
+ const z=window.CompressionStream?'z':'p';return `${location.origin}${location.pathname}${PARTNER?PARTNER.q:''}#sync=${z}${b64u.to(await zip(JSON.stringify(T)))}`}
 async function importSync(){const m=location.hash.match(/^#sync=([zp])(.+)$/);if(!m)return;
  try{const raw=b64u.from(m[2]),json=m[1]==='z'?await zip(raw,1):new TextDecoder().decode(raw),inc=JSON.parse(json),T=store.get('eb-track',null)||[];
-  if(!confirm(`This link has ${inc.length} tracked ticket${inc.length>1?'s':''} from another device. Add ${inc.length>1?'them':'it'} to this phone's Live tracker?\n\nTap Cancel if these aren't your bets.`)){history.replaceState(null,'',location.pathname);return}
+  if(!confirm(`This link has ${inc.length} tracked ticket${inc.length>1?'s':''} from another device. Add ${inc.length>1?'them':'it'} to this phone's Live tracker?\n\nTap Cancel if these aren't your bets.`)){history.replaceState(null,'',location.pathname+location.search);return}
   let add=0;inc.forEach(t=>{const sig=t.n+'|'+t.legs.join(',');if(!T.some(x=>x.n+'|'+x.legs.join(',')===sig)){T.push(t);add++}});
-  store.set('eb-track',T);history.replaceState(null,'',location.pathname);render();toast(add?`Loaded ${add} ticket${add>1?'s':''} onto this device. They're in the Live tracker.`:'Those tickets are already on this device.');scrollTo({top:0,behavior:'smooth'})}
+  store.set('eb-track',T);history.replaceState(null,'',location.pathname+location.search);render();toast(add?`Loaded ${add} ticket${add>1?'s':''} onto this device. They're in the Live tracker.`:'Those tickets are already on this device.');scrollTo({top:0,behavior:'smooth'})}
  catch(e){toast('That sync link didn\'t open. Send it again from the other device.')}}
 async function showSync(){const T=tracked();if(!T.length){toast('Track a ticket first, then send it to your phone.');return}
  const url=await syncLink();$('#kbox').innerHTML=`<h2>Send to my phone</h2><p class="gm" style="margin:0">Scan this with your phone's camera, or text yourself the link. Your ${T.length} tracked ticket${T.length>1?'s':''} will load there and keep updating live.</p>
@@ -1330,7 +1341,7 @@ addEventListener('hashchange',importSync);
 // ---- One-picture ticket: any parlay, even 40+ legs, packed into a single image with a QR code that loads it into WinStreak ----
 function loadQR(){return new Promise(ok=>{if(window.qrcode)return ok(true);const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';sc.onload=()=>ok(!!window.qrcode);sc.onerror=()=>ok(false);document.head.appendChild(sc)})}
 async function ticketLink(legs,name,stake){const T=[{n:name,st:stake,legs:legs.map(b=>b.k),snap:Object.fromEntries(legs.map(b=>[b.k,slim(b)]))}];
- const z=window.CompressionStream?'z':'p';return `${location.origin}${location.pathname}#sync=${z}${b64u.to(await zip(JSON.stringify(T)))}`}
+ const z=window.CompressionStream?'z':'p';return `${location.origin}${location.pathname}${PARTNER?PARTNER.q:''}#sync=${z}${b64u.to(await zip(JSON.stringify(T)))}`}
 const cmp=v=>new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(v);
 const bigOdds=D=>D-1>=1e5?'+'+cmp((D-1)*100):amer(D),bigMoney=v=>v>=1e6?'$'+cmp(v):money(v),chance=p=>p>=.001?pct(p):'1 in '+cmp(Math.round(1/p));
 function fitFont(x,t,w,wt,max,min,fam){let z=max;x.font=`${wt} ${z}px ${fam}`;while(z>min&&x.measureText(t).width>w){z--;x.font=`${wt} ${z}px ${fam}`}return fitText(x,t,w)}
@@ -1452,6 +1463,12 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
 document.addEventListener('change',e=>{if(e.target.id==='scanf')scanFile(e.target.files?.[0]);else if(e.target.dataset.sg&&SCAN){SCAN.rows[+e.target.dataset.sg].gid=e.target.value;showScan()}});
 
 render();
+if(PARTNER){
+ document.title='WinStreak for '+PARTNER.n;$('#be110').textContent=pct(need(-110));$('#plink').href='/partners'+PARTNER.q;
+ const bar=document.createElement('div');bar.className='forbar';bar.innerHTML=`<b>WinStreak for ${esc(PARTNER.n)}</b><a href="/partners${PARTNER.q}">How we'd work together</a>`;$('.strip').after(bar);
+}
+// Tell the partner page how tall the picks are, so its frame fits them.
+if(window.EMBED){const say=()=>parent.postMessage({ws:'height',h:Math.ceil($('section.hero').getBoundingClientRect().height)},location.origin);new ResizeObserver(say).observe($('section.hero'));say()}
 importSync();
 goLive();
 let lastFull=Date.now();setInterval(()=>{if(!LIVE)return;const inPlay=BASE.some(g=>g.state==='in');if(inPlay||Date.now()-lastFull>180000){lastFull=Date.now();goLive()}},60*1000);
@@ -1460,7 +1477,7 @@ const WXI={clear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 async function loadWx(){let w=null;try{const c=JSON.parse(sessionStorage.getItem('eb-wx')||'null');if(c&&Date.now()-c.at<9e5)w=c.w}catch(e){}
  if(!w){try{const r=await fetch('/api/sky');if(!r.ok)return;w=await r.json();try{sessionStorage.setItem('eb-wx',JSON.stringify({at:Date.now(),w}))}catch(e){}}catch(e){return}}
  if(!w||!w.kind)return;document.documentElement.dataset.wx=w.kind;
- if(w.isDay!=null&&store.get('eb-sky',null)==null){document.documentElement.dataset.sky=w.isDay?'day':'night';skyBtn()}
+ if(!window.EMBED&&w.isDay!=null&&store.get('eb-sky',null)==null){document.documentElement.dataset.sky=w.isDay?'day':'night';skyBtn()}
  const el=$('#wx');if(el&&w.temp!=null){el.innerHTML=`${WXI[w.kind]||WXI.clear}<b>${w.temp}°</b><span class="wl">${esc(w.label)}</span>${w.city?`<span class="wc">· ${esc(w.city)}</span>`:''}`;el.setAttribute('aria-label',`${w.temp} degrees, ${w.label}${w.city?', '+w.city:''}`);el.title=`${w.label}, ${w.temp}°F${w.city?' in '+w.city:''}`;el.hidden=false}}
 loadWx();setInterval(()=>{try{sessionStorage.removeItem('eb-wx')}catch(e){}loadWx()},15*60*1000);
 

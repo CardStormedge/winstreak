@@ -5,6 +5,7 @@ Smarter bets. Every game.
 ## Files
 - `index.html` — the whole app
 - `partners.html` — the partner pitch page at winstreak.now/partners (add `?for=prophetx` or `?for=novig` to personalize it)
+- `/?for=novig` and `/?for=prophetx` — that partner's version of the app: only its buttons, fees and payouts. The plain link always shows both
 - `pro.html` — the WinStreak Pro pricing page at winstreak.now/pro (prices are set at the top of its script)
 - `api/pro.js` — sends "Get Pro" to your checkout page
 - `vercel.json` — serves pages without the .html ending
