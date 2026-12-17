@@ -373,7 +373,7 @@ function makeStage(root, g, pal, fx, S) {
 // ---------------------------------------------------------------- the screen
 let live = null;
 export async function openSim(g, a, env) {
-  // g = the game, a = WinStreak's analysis of it, env = { json, base, bets, imp, label, stars, inSlip, toggle }
+  // g = the game, a = WinStreak's analysis of it, env = { json, base, bets, imp, need, label, stars, inSlip, toggle }
   close(); if (!$('#simcss')) { const s = document.createElement('style'); s.id = 'simcss'; s.textContent = CSS; document.head.append(s); }
   let root = $('#sim'); if (!root) { root = document.createElement('div'); root.id = 'sim'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Game simulator'); document.body.append(root); }
   const L = LEAGUE[g.lg], k = L.kind, A = g.an || g.a, H = g.hn || g.h, T = [A, H], ab = [g.a, g.h], wxs = `${g.wx?.c || ''}`, cold = g.wx?.tmp != null && g.wx.tmp <= 33;
@@ -475,7 +475,7 @@ function results(me, env, g, T, ab, pal, k) {
   me.rows = []; me.picks = []; const { sum, b } = me.R, win = sum.win, size = k === 'hk' ? 1 : k === 'fb' ? 3 : 3, by = d => d === 0 ? 'Even' : `${ab[d > 0 ? 1 : 0]} by ${Math.abs(d)}`, close = k === 'hk' ? betProb(b, 'Spread', 'home', 1.5) + betProb(b, 'Spread', 'away', 1.5) - 1 : sum.close;
   const avg = sum.avg.map(x => k === 'hk' ? x.toFixed(1) : Math.round(x)), bar = i => `<div style="flex:${Math.max(win[i], 0.16) * 100};background:${pal.ui[i]};color:${inkOn(rgb(pal.ui[i]))}">${esc(ab[i])} ${p1(win[i])}</div>`;
   const rows = env.bets.filter(x => ['Spread', 'Total', 'ML'].includes(x.type)).map(x => {
-    const tot = x.type === 'Total', side = tot ? x.side.toLowerCase() : x.side === g.h ? 'home' : 'away', need = env.imp(x.odds); let p;
+    const tot = x.type === 'Total', side = tot ? x.side.toLowerCase() : x.side === g.h ? 'home' : 'away', need = env.need(x.odds); let p;
     if (tot) p = fairProb(b, 'Total', side, x.line, me.tgt.total);
     else if (x.type === 'Spread') p = fairProb(b, 'Spread', side, x.line, side === 'home' ? -me.tgt.margin : me.tgt.margin);
     else { const raw = side === 'home' ? win[1] : win[0], nv = me.nv == null ? raw : side === 'home' ? me.nv : 1 - me.nv; p = nv + 0.6 * (raw - nv); } // same pull toward the market the picks use
@@ -486,7 +486,7 @@ function results(me, env, g, T, ab, pal, k) {
   return `<section><h3>After 10,000 games</h3><div class="wb">${bar(0)}${bar(1)}</div>
   <div class="kv"><div><b>${avg[0]}–${avg[1]}</b><span>Average score, ${esc(ab[0])}–${esc(ab[1])}</span></div><div><b>${esc(by(sum.q1))} to ${esc(by(sum.q3))}</b><span>Where half the games land</span></div><div><b>${pct(close)}</b><span>${k === 'hk' ? 'Decided by one goal' : 'Decided by 8 or less'}</span></div></div>
   ${hist(b, size, g, ab, pal, k)}</section>
-  <section id="sbet"><h3>How to bet it</h3>${rows.length ? rows.join('') + '<p>The white tick is the win rate the price needs. A bet turns green only when the 10,000 games and WinStreak\'s own pick beat that, and Pinnacle\'s fair price does too when there is one.</p>' : '<p>No betting line is posted for this game yet, so there is no price to compare with.</p>'}${rows.length ? '<div class="mys" id="smy"></div>' : ''}</section>`;
+  <section id="sbet"><h3>How to bet it</h3>${rows.length ? rows.join('') + '<p>The white tick is the win rate the price needs after the exchange\'s fee. A bet turns green only when the 10,000 games and WinStreak\'s own pick beat that, and Pinnacle\'s fair price does too when there is one.</p>' : '<p>No betting line is posted for this game yet, so there is no price to compare with.</p>'}${rows.length ? '<div class="mys" id="smy"></div>' : ''}</section>`;
 }
 function hist(b, size, g, ab, pal, k) {
   let B = marginBins(b, size); const cut = b.n * 0.0015; while (B.length > 6 && B[0].n < cut) B.shift(); while (B.length > 6 && B[B.length - 1].n < cut) B.pop();

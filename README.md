@@ -10,6 +10,7 @@ Smarter bets. Every game.
 - `vercel.json` — serves pages without the .html ending
 - `api/espn.js` — backup proxy for live ESPN data
 - `api/scan.js` — bet-slip scanner (reads a photo of any slip so the Live tracker can follow it)
+- `fees.js` — what Novig and ProphetX charge, in one place. When either one changes its fees, edit this file only
 - `api/odds.js` — sharp odds feed (fair no-vig price, juice and best price at each book)
 - `api/sky.js` — the visitor's local weather (Vercel IP city + Open-Meteo, no key) so the day sky matches outside
 - `lib/fair.js` — the fair-odds math (`npm test` checks it)
