@@ -147,7 +147,8 @@ button{cursor:pointer}
 .ppsel i::after{content:"";position:absolute;right:2px;top:2px;bottom:2px;width:50px;border-radius:0 10px 10px 0;pointer-events:none;background:#ff5a1f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a0b05' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") center/24px no-repeat}
 .ppsel select:focus-visible{outline:3px solid #ffc531;outline-offset:2px}.ppsel option,.ppsel optgroup{background:#1b2558;color:#fff}
 :root[data-sky=day] .ppsel select{background:#0a5f86;border-color:#0a5f86;color:#fff;box-shadow:0 6px 18px rgba(11,42,58,.22)}:root[data-sky=day] .ppsel option,:root[data-sky=day] .ppsel optgroup{background:#fff;color:#0b2a3a}
-.simgo{grid-column:1/-1;justify-self:start;min-height:52px;font-size:17px;border-radius:26px;padding-right:22px}.simq{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px}.simq h3{grid-column:1/-1;margin:6px 0 0;font-size:16px}
+.lgt{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:640px}.lgb{grid-column:span 2;min-height:58px;padding:6px 8px;border-radius:12px;border:2px solid #8ea2ff;background:#1b2558;color:#fff;font:700 17px/1.15 Barlow,sans-serif;cursor:pointer}.lgb:nth-child(n+4),.lgt .lgb:nth-child(-n+2):nth-last-child(-n+2){grid-column:span 3}.lgb small{display:block;font-size:13px;font-weight:500;margin-top:2px}.lgb[aria-pressed=true]{background:#ff5a1f;border-color:#ff5a1f;color:#1a0b05}.lgb:disabled{opacity:.55;cursor:default}.lgb:focus-visible{outline:3px solid #ffc531;outline-offset:2px}:root[data-sky=day] .lgb{background:#fff;border-color:#0a5f86;color:#0a4a69}:root[data-sky=day] .lgb[aria-pressed=true]{background:#0a5f86;color:#fff}.simq .simmore{grid-column:1/-1;justify-content:center;font-weight:700}
+.simq{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px}.simq h3{grid-column:1/-1;margin:6px 0 0;font-size:16px}
 .simq .btn{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;text-align:left;white-space:normal}.simq .btn b{flex:none;display:grid;place-content:center;width:34px;height:34px;border-radius:50%;background:#ff5a1f;color:#1a0b05;font:italic 800 17px/1 "Barlow Condensed",sans-serif}.simq .btn span{display:grid;gap:2px;line-height:1.2}.simq small{font-weight:500;color:var(--mute);font-size:13px}
 .rfi{display:none}.strip .stat .simb,:root[data-sky=day] .strip .stat .simb{background:#ff5a1f;border-color:#ff5a1f;color:#1a0b05;font-weight:700}
 @media(max-width:600px){.strip .stat .btn{padding:0 10px}.rfw{display:none}.rfi{display:inline;font-size:20px;line-height:1;padding:0 3px}}
@@ -1117,24 +1118,25 @@ function render65(){
 }
 // The Simulations section: every open game in one picker, plus the next few as one-tap buttons.
 // Big leagues come first, so a pile of small college games can't bury the NFL.
-let SIMSEL=null,simHtml='';const SIMORD=['nfl','nba','ncaaf','nhl','ncaab'];
+let SIML=null,simAll=0,simHtml='';const SIMORD=['nfl','nba','nhl','ncaaf','ncaab'],LGB={nfl:'NFL',nba:'NBA',nhl:'NHL',ncaaf:'College football',ncaab:'College basketball'};
+// One button per league. Leagues with nothing to show stay visible but can't be pressed.
+const lgTabs=(attr,ls,on,n)=>`<div class="lgt" role="group" aria-label="League">${ls.map(l=>`<button class="lgb" ${attr}="${l}" aria-pressed="${l===on}" ${n(l)?'':'disabled'}>${LGB[l]}<small>${n(l)?`${n(l)} game${n(l)===1?'':'s'}`:'No games'}</small></button>`).join('')}</div>`;
 function renderSims(){
  const el=$('#simg');if(!el)return;
- const G=games().filter(g=>SIMLG[g.lg]&&isOpen(g)&&R[g.id]).sort((a,b)=>SIMORD.indexOf(a.lg)-SIMORD.indexOf(b.lg)||new Date(a.t)-new Date(b.t));
- // Quick picks: the next 24 hours first, then whatever is after that, both in league order.
- const soon=g=>new Date(g.t)-Date.now()<864e5,Q=[...G.filter(soon),...G.filter(g=>!soon(g))].slice(0,6);
- if(!G.some(g=>g.id===SIMSEL))SIMSEL=Q[0]?.id||null;
- const nm=g=>`${esc(g.an||g.a)} @ ${esc(g.hn||g.h)}`,lgs=[...new Set(G.map(g=>g.lg))];
+ const G=games().filter(g=>SIMLG[g.lg]&&isOpen(g)&&R[g.id]).sort((a,b)=>new Date(a.t)-new Date(b.t)),of=l=>G.filter(g=>g.lg===l);
+ // Open on the first league with a game in the next 24 hours, until a league is picked.
+ const soon=g=>new Date(g.t)-Date.now()<864e5,cur=SIML&&of(SIML).length?SIML:SIMORD.find(l=>of(l).some(soon))||SIMORD.find(l=>of(l).length);
+ const nm=g=>`${esc(g.an||g.a)} @ ${esc(g.hn||g.h)}`,L=of(cur),N=simAll?L.length:8;
  const h=!G.length?`<p class="gm">${LIVE?'No games to simulate right now. Check back when the next ones are posted.':'Games show up here as soon as they load.'}</p>`:
-  `<label class="ppsel"><span>Choose a game</span><i><select id="simgame">${lgs.map(l=>`<optgroup label="${LGN[l]}">${G.filter(g=>g.lg===l).map(g=>`<option value="${esc(g.id)}" ${g.id===SIMSEL?'selected':''}>${nm(g)} · ${esc(when(g.t))}</option>`).join('')}</optgroup>`).join('')}</select></i></label><button class="vsb simgo" id="simgo"><b>VS</b>Simulate this game</button><div class="simq"><h3>Coming up</h3>${Q.map(g=>`<button class="btn" data-sim="${esc(g.id)}" aria-label="Simulate ${esc(g.an||g.a)} at ${esc(g.hn||g.h)}"><b>VS</b><span>${nm(g)}<small>${LGN[g.lg]} · ${esc(when(g.t))}</small></span></button>`).join('')}</div>`;
- // Only redraw on a real change, so a live update can't close the picker while it's open.
+  `${lgTabs('data-siml',SIMORD,cur,l=>of(l).length)}<div class="simq"><h3>${LGB[cur]}: tap a game to play it</h3>${L.slice(0,N).map(g=>`<button class="btn" data-sim="${esc(g.id)}" aria-label="Simulate ${esc(g.an||g.a)} at ${esc(g.hn||g.h)}"><b>VS</b><span>${nm(g)}<small>${esc(when(g.t))}</small></span></button>`).join('')}${L.length>N?`<button class="btn simmore" data-simall="1">Show all ${L.length} ${LGB[cur]} games</button>`:''}</div>`;
+ // Only redraw on a real change, so a live update doesn't move things under a finger.
  if(h!==simHtml){simHtml=h;el.innerHTML=h}
 }
 function renderProps(){
  const el=$('#ppg'),G=ppOpen(games());if(!el)return;
  if(!G.length){el.innerHTML=`<p class="gm">${LIVE?'No NFL or NBA games on the board right now.':'Props show up here as soon as the games load.'}</p>`;return}
  if(!G.some(g=>g.id===PP.g))PP.g=G[0].id;
- const g=G.find(x=>x.id===PP.g),d=PPD[g.id],pick=`<label class="ppsel"><span>Choose a game</span><i><select id="ppgame">${G.map(x=>`<option value="${esc(x.id)}" ${x.id===g.id?'selected':''}>${esc(x.an||x.a)} @ ${esc(x.hn||x.h)} · ${esc(when(x.t))}</option>`).join('')}</select></i></label>`;
+ const g=G.find(x=>x.id===PP.g),d=PPD[g.id],pick=`${lgTabs('data-ppl',['nfl','nba'],g.lg,l=>G.filter(x=>x.lg===l).length)}<label class="ppsel"><span>Choose ${g.lg==='nba'?'an NBA':'an NFL'} game</span><i><select id="ppgame">${G.filter(x=>x.lg===g.lg).map(x=>`<option value="${esc(x.id)}" ${x.id===g.id?'selected':''}>${esc(x.an||x.a)} @ ${esc(x.hn||x.h)} · ${esc(when(x.t))}</option>`).join('')}</select></i></label>`;
  if(!d||!PM){el.innerHTML=pick+(PP.err===g.id?`<p class="gm">The props didn't load. <button class="btn" data-ppre="${esc(g.id)}">Try again</button></p>`:`<p class="gm">${PP.busy||LIVE?'Loading lines and game logs…':'Props show up here as soon as the games load.'}</p>`);return}
  if(!d.list.length){el.innerHTML=pick+`<p class="gm">No player props posted for this game yet. Books usually post NBA props the day of the game and NFL props a few days ahead.</p>`;return}
  const cost=x=>FEES.worst(x),rows=d.list.map(x=>{const td=x.stat==='anyTD',O=BETS[ppKey(g.id,x,'Over')],U=BETS[ppKey(g.id,x,'Under')],pO=x.pO??.5,over=td||pO>=.5,p=over?pO:1-pO,L=over?O:U,bt=[O,U].filter(b=>b&&!b.est).sort((a,b)=>b.edge-a.edge)[0],good=bt&&bt.tier!=='Pass'?bt:null;
@@ -1307,8 +1309,7 @@ async function goLive(){
 }
 
 // ---- events ----
-document.addEventListener('change',e=>{const t=e.target;if(t.id==='simgame')SIMSEL=t.value;
- else if(t.id==='ppgame'){PP={...PP,g:t.value,f:'all',all:0};renderProps();loadProps(t.value)}
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='ppgame'){PP={...PP,g:t.value,f:'all',all:0};renderProps();loadProps(t.value)}
  else if(t.dataset?.ppp){const raw=t.value.trim().replace('−','-'),v=/^even$/i.test(raw)?100:num(raw);if(raw&&(v==null||Math.abs(v)<100||Math.abs(v)>20000)){toast('Type an American price like -115 or +140.');return}
   if(raw)PPRICE[t.dataset.ppp]=Math.round(v);else delete PPRICE[t.dataset.ppp];store.set('eb-pprice',PPRICE);safeRender()}});
 document.addEventListener('click',e=>{
@@ -1323,7 +1324,9 @@ document.addEventListener('click',e=>{
  if(t.dataset.sim)simGame(t.dataset.sim);
  else if(t.dataset.pp)openProps(t.dataset.pp);
  else if(t.id==='simsbtn')jumpTo('#sims');
- else if(t.id==='simgo')simGame(SIMSEL);
+ else if(t.dataset.siml){SIML=t.dataset.siml;simAll=0;renderSims();$(`[data-siml="${SIML}"]`)?.focus({preventScroll:true})}
+ else if(t.dataset.simall){SIML=$('.lgb[data-siml][aria-pressed=true]')?.dataset.siml||SIML;simAll=1;renderSims()}
+ else if(t.dataset.ppl){const g=ppOpen(games()).find(x=>x.lg===t.dataset.ppl);if(g){PP={...PP,g:g.id,f:'all',all:0};renderProps();loadProps(g.id);$(`[data-ppl="${g.lg}"]`)?.focus({preventScroll:true})}}
  else if(t.id==='propsbtn')openProps(PP.g||ppOpen(games())[0]?.id);
  else if(t.dataset.ppre)loadProps(t.dataset.ppre,1);
  else if(t.dataset.ppf){PP.f=t.dataset.ppf;PP.all=0;renderProps()}
