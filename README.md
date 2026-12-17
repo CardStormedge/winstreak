@@ -81,3 +81,8 @@ Until then, "Get Pro" shows a note that every Pro feature is free during launch,
 - The Over chance starts from the two-sided price with the juice removed, then moves at most 6 points toward how often the player clears the line in his own games.
 - NBA lines come with prices. NFL lines don't, so a price is only judged after the user types the one in their app.
 - Props stay out of the automatic tickets and the launch log until they have a graded record.
+
+
+## Visitors
+
+`visits.js` loads Vercel Web Analytics on every page. Open `/?me=1` once on your own device to leave it out of the count.
