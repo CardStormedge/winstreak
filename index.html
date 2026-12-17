@@ -38,7 +38,7 @@ button{cursor:pointer}
 .btn{white-space:nowrap;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
 .strip .btn{background:#ffffff14;border-color:#ffffff40;color:#fff}
 .btn.red{background:var(--red);border-color:var(--red);color:#fff}
-.hero{padding-top:28px;padding-bottom:8px}
+.hero{padding-top:28px;padding-bottom:8px}.launch[hidden],.ctrl[hidden],.navb[hidden]{display:none}
 .hero h1{font-size:clamp(32px,5vw,50px);text-wrap:balance;max-width:20ch}
 .hero p{color:var(--mute);margin:8px 0 0;max-width:68ch}
 .railwrap{position:relative;margin-top:18px}
@@ -445,9 +445,13 @@ h1,h2{font-weight:800;font-style:italic}
 </div></div>
 
 <section class="wrap trk" id="trks" hidden><h2><i aria-hidden="true"></i>Live tracker <span class="trkb"><button class="btn" id="scanbtn2">📸 Scan slip</button><button class="btn" id="sendph">📲 Send to my phone</button><button class="btn" id="alerts">🔔 Alerts</button></span></h2><p id="trkn"></p><div class="trkg" id="trk"></div></section>
-<section class="wrap pt" id="lls" aria-labelledby="llt"><h2 id="llt">Launch log</h2><p>Every day WinStreak saves the five launch tickets it recommends, Liftoff through Moonshot, the first time the site loads that day. Each is graded at <b>$10</b> when its games end, before exchange fees, so you can see about what you would have won.</p><div id="ll"></div></section>
-<section class="wrap pt" id="pts" aria-labelledby="ptt"><h2 id="ptt">Paper test</h2><p>Every ticket you track is graded here when its games end, with no money involved and before exchange fees. Single legs tell you more than whole parlays: at standard odds, legs need to win about 52.4% of the time to break even.</p><div id="pt"></div></section>
-<section class="wrap slots" id="slots" aria-labelledby="slt"><h2 id="slt">Parlays by start time</h2><p class="slsub" id="slsub"></p><div class="sltabs" role="group" aria-label="Start time" id="sltabs"></div><div id="slbody"></div></section>
+<section class="wrap hero">
+ <h1 id="title">Scanning the board…</h1>
+ <p id="sub">Every game, every line, plus what the line might be missing: injuries, illness, rest, weather and model disagreement.</p>
+ <div class="railwrap"><div class="rail" id="rail"></div>
+ <div class="navb"><button id="prev" aria-label="Previous picks">‹</button><button id="next" aria-label="Next picks">›</button></div></div>
+</section>
+<section class="wrap pp" id="sims" aria-labelledby="smt"><h2 id="smt">Simulations</h2><p>Pick a game and WinStreak plays it 10,000 times, then shows you the most likely version. It counts home field, injuries, rest, weather and recent form.</p><div class="ppg" id="simg"></div></section>
 <section class="launch" aria-labelledby="ltitle"><svg class="orbits" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.07)"><ellipse cx="980" cy="120" rx="520" ry="150"/><ellipse cx="980" cy="120" rx="360" ry="104"/><ellipse cx="980" cy="120" rx="210" ry="62"/></g><circle cx="980" cy="120" r="26" fill="#fbbf24" opacity=".22"/><circle cx="980" cy="120" r="12" fill="#ffe7a3" opacity=".55"/><circle cx="770" cy="132" r="5" fill="#60a5fa" opacity=".7"/><circle cx="1288" cy="60" r="7" fill="#f472b6" opacity=".6"/><circle cx="525" cy="190" r="4" fill="#a78bfa" opacity=".6"/></svg><div class="wrap">
  <div class="lhd"><svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><defs><radialGradient id="hsS" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#fff7d6"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#b45309"/></radialGradient></defs><ellipse cx="29" cy="29" rx="27" ry="11" fill="none" stroke="rgba(255,255,255,.22)"/><ellipse cx="29" cy="29" rx="18" ry="7" fill="none" stroke="rgba(255,255,255,.3)"/><circle cx="29" cy="29" r="7.5" fill="url(#hsS)"/><circle cx="29" cy="29" r="12" fill="#fbbf24" opacity=".12"/><circle cx="47" cy="25" r="3" fill="#60a5fa"/><circle cx="6" cy="31" r="2.4" fill="#f472b6"/></svg>
  <div><h2 id="ltitle">Today's launch card</h2><p class="lsub" id="lsub">Four $10 tickets, built fresh from today's board.</p></div></div>
@@ -460,15 +464,9 @@ h1,h2{font-weight:800;font-style:italic}
  <div id="plan"></div>
  <p class="lnote">How tickets are built: every leg is one the model rates at fair value or better, and each ticket uses the combo most likely to reach its payout. Tonight mode can use two legs from one game (a side and a total), like a same-game parlay. Each ticket steers away from legs the tickets before it already used, so one bad leg doesn't sink every ticket. Big payouts are long shots by design: the "hits about 1 in…" number is the honest chance.</p>
 </div></section>
-<section class="wrap pp" id="sims" aria-labelledby="smt"><h2 id="smt">Simulations</h2><p>Pick a game and WinStreak plays it 10,000 times, then shows you the most likely version. It counts home field, injuries, rest, weather and recent form.</p><div class="ppg" id="simg"></div></section>
+<section class="wrap slots" id="slots" aria-labelledby="slt"><h2 id="slt">Parlays by start time</h2><p class="slsub" id="slsub"></p><div class="sltabs" role="group" aria-label="Start time" id="sltabs"></div><div id="slbody"></div></section>
 <section class="wrap pp" id="props" aria-labelledby="ppt"><h2 id="ppt">Player props</h2><p>Pick an NFL or NBA game. Each bar is one of the player's last 10 games, newest on the right, and the line across is the number to beat. Green bars went over.</p><div class="ppg" id="ppg"></div></section>
 <section class="wrap c65" aria-labelledby="c65t"><h2 id="c65t">65% Club</h2><p>Bets the model gives at least a 65% chance that still beat the price. They hit more often but pay less. Winning 65% only makes money when the price is right, so every bet here has passed that check.</p><div class="c65g" id="c65"></div></section>
-<section class="wrap hero">
- <h1 id="title">Scanning the board…</h1>
- <p id="sub">Every game, every line, plus what the line might be missing: injuries, illness, rest, weather and model disagreement.</p>
- <div class="railwrap"><div class="rail" id="rail"></div>
- <div class="navb"><button id="prev" aria-label="Previous picks">‹</button><button id="next" aria-label="Next picks">›</button></div></div>
-</section>
 
 <section class="wrap lab"><h2>Parlay Lab <small id="labsc" style="font-size:.5em;opacity:.7">· all week</small></h2>
  <p>Ready-made parlays, rebuilt from the model every time the board updates. One leg per game, no junk legs. Two or three legs is the sweet spot: every leg you add multiplies the payout but cuts your chances.</p>
@@ -482,7 +480,9 @@ h1,h2{font-weight:800;font-style:italic}
 
 <main class="wrap"><div class="slate" id="slate"></div></main>
 
-<section class="wrap rc" aria-labelledby="rct"><h2 id="rct">Model report card</h2><p>Every pick is logged and graded when its game ends, and the factor weights adjust to what actually wins. Grading is automatic once WinStreak is on your own site. Tonight (Dec 2) is the first entry.</p><div id="rc"></div></section>
+<section class="wrap rc" aria-labelledby="rct"><h2 id="rct">Model report card</h2><p>Every pick is logged and graded when its game ends, and the factor weights adjust to what actually wins. Grading is automatic. The first picks are from December 2, 2026.</p><div id="rc"></div></section>
+<section class="wrap pt" id="lls" aria-labelledby="llt"><h2 id="llt">Launch log</h2><p>Every day WinStreak saves the five launch tickets it recommends, Liftoff through Moonshot, the first time the site loads that day. Each is graded at <b>$10</b> when its games end, before exchange fees, so you can see about what you would have won.</p><div id="ll"></div></section>
+<section class="wrap pt" id="pts" aria-labelledby="ptt"><h2 id="ptt">Paper test</h2><p>Every ticket you track is graded here when its games end, with no money involved and before exchange fees. Single legs tell you more than whole parlays: at standard odds, legs need to win about 52.4% of the time to break even.</p><div id="pt"></div></section>
 <section class="how"><div class="wrap">
  <h2>How WinStreak picks</h2>
  <div><h3>Simulate it first</h3><p>Tap Simulations at the top, or VS on any game, to play it 10,000 times and watch the most likely version. It uses the same projection as the picks, with home field, injuries, rest, weather, time of day and recent form.</p></div>
@@ -566,6 +566,8 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e)
 
 // ---- state ----
 let BASE=SNAPSHOT, LIVE=false, UPDATED=SNAP, R={}, BETS={};
+// FEED: 'loading' until the first live board arrives, then 'live'. 'fail' only if the first try fails, so nobody sees the old stored games as if they were today's.
+let FEED='loading';
 let ov=store.get('eb-ov',{}), slip=new Set(store.get('eb-slip',[])), bank=store.get('eb-bank',500);
 let fLg='all', fQ='', sortBy='edge', playsOnly=false;
 
@@ -1085,7 +1087,7 @@ function renderTrack(){
  if(PD&&!pend)localStorage.removeItem('eb-pend');
  store.set('eb-trkst',TRK_ST);$('#trks').hidden=!(cards||pend);$('#trk').innerHTML=pend+cards;
  if(PDIRTY){PDIRTY=0;if(store.get('eb-track',null))store.set('eb-track',T)}renderPaper();renderLaunchLog();launchGrade().catch(e=>console.error(e));
- $('#trkn').textContent=LIVE?`Updates automatically every 2 minutes. ${live} ticket${live===1?'':'s'} in play.`:`Scores as of ${SCORES_AT}. Live updates every 2 minutes once WinStreak is on your own site.`;
+ $('#trkn').textContent=LIVE?`Updates automatically every 2 minutes. ${live} ticket${live===1?'':'s'} in play.`:`Scores as of ${SCORES_AT}. Live scores aren't loading right now. Tap Refresh to try again.`;
 }
 function logAndGrade(G){
  if(!LIVE)return;let ch=false;const today=new Date().toLocaleDateString('en-CA');
@@ -1121,17 +1123,17 @@ function renderSims(){
  const soon=g=>new Date(g.t)-Date.now()<864e5,Q=[...G.filter(soon),...G.filter(g=>!soon(g))].slice(0,6);
  if(!G.some(g=>g.id===SIMSEL))SIMSEL=Q[0]?.id||null;
  const nm=g=>`${esc(g.an||g.a)} @ ${esc(g.hn||g.h)}`,lgs=[...new Set(G.map(g=>g.lg))];
- const h=!G.length?`<p class="gm">${LIVE?'No games to simulate right now. Check back when the next ones are posted.':'Simulations load with the live board.'}</p>`:
+ const h=!G.length?`<p class="gm">${LIVE?'No games to simulate right now. Check back when the next ones are posted.':'Games show up here as soon as they load.'}</p>`:
   `<label class="ppsel"><span>Choose a game</span><i><select id="simgame">${lgs.map(l=>`<optgroup label="${LGN[l]}">${G.filter(g=>g.lg===l).map(g=>`<option value="${esc(g.id)}" ${g.id===SIMSEL?'selected':''}>${nm(g)} · ${esc(when(g.t))}</option>`).join('')}</optgroup>`).join('')}</select></i></label><button class="vsb simgo" id="simgo"><b>VS</b>Simulate this game</button><div class="simq"><h3>Coming up</h3>${Q.map(g=>`<button class="btn" data-sim="${esc(g.id)}" aria-label="Simulate ${esc(g.an||g.a)} at ${esc(g.hn||g.h)}"><b>VS</b><span>${nm(g)}<small>${LGN[g.lg]} · ${esc(when(g.t))}</small></span></button>`).join('')}</div>`;
  // Only redraw on a real change, so a live update can't close the picker while it's open.
  if(h!==simHtml){simHtml=h;el.innerHTML=h}
 }
 function renderProps(){
  const el=$('#ppg'),G=ppOpen(games());if(!el)return;
- if(!G.length){el.innerHTML=`<p class="gm">${LIVE?'No NFL or NBA games on the board right now.':'Player props load with the live board.'}</p>`;return}
+ if(!G.length){el.innerHTML=`<p class="gm">${LIVE?'No NFL or NBA games on the board right now.':'Props show up here as soon as the games load.'}</p>`;return}
  if(!G.some(g=>g.id===PP.g))PP.g=G[0].id;
  const g=G.find(x=>x.id===PP.g),d=PPD[g.id],pick=`<label class="ppsel"><span>Choose a game</span><i><select id="ppgame">${G.map(x=>`<option value="${esc(x.id)}" ${x.id===g.id?'selected':''}>${esc(x.an||x.a)} @ ${esc(x.hn||x.h)} · ${esc(when(x.t))}</option>`).join('')}</select></i></label>`;
- if(!d||!PM){el.innerHTML=pick+(PP.err===g.id?`<p class="gm">The props didn't load. <button class="btn" data-ppre="${esc(g.id)}">Try again</button></p>`:`<p class="gm">${PP.busy||LIVE?'Loading lines and game logs…':'Player props load with the live board.'}</p>`);return}
+ if(!d||!PM){el.innerHTML=pick+(PP.err===g.id?`<p class="gm">The props didn't load. <button class="btn" data-ppre="${esc(g.id)}">Try again</button></p>`:`<p class="gm">${PP.busy||LIVE?'Loading lines and game logs…':'Props show up here as soon as the games load.'}</p>`);return}
  if(!d.list.length){el.innerHTML=pick+`<p class="gm">No player props posted for this game yet. Books usually post NBA props the day of the game and NFL props a few days ahead.</p>`;return}
  const cost=x=>FEES.worst(x),rows=d.list.map(x=>{const td=x.stat==='anyTD',O=BETS[ppKey(g.id,x,'Over')],U=BETS[ppKey(g.id,x,'Under')],pO=x.pO??.5,over=td||pO>=.5,p=over?pO:1-pO,L=over?O:U,bt=[O,U].filter(b=>b&&!b.est).sort((a,b)=>b.edge-a.edge)[0],good=bt&&bt.tier!=='Pass'?bt:null;
   return{x,td,O,U,p,over,L,good,lean:!td&&p>=.53,worst:PM.worstPrice(p,cost)}});
@@ -1175,8 +1177,10 @@ function render(){
  BETS={};const G=games();G.forEach(g=>R[g.id]=analyze(g));propBets(G);logAndGrade(G);
  const openG=G.filter(isOpen);OPENIDS=new Set(openG.map(g=>g.id));const  picks=openG.map(g=>R[g.id].best).filter(b=>b&&b.tier!=='Pass').sort((a,b)=>b.edge-a.edge);
  const strong=picks.filter(b=>b.tier==='Strong').length;
- $('#title').textContent=picks.length?`${picks.length} plays clear the bar${strong?`, ${strong} rated ★★★`:''} — ${openG.length} games scanned`:`${openG.length} games scanned — no edges worth betting right now`;
- $('#rail').innerHTML=picks.length?picks.slice(0,10).map(ticket).join(''):'<p class="gm">Nothing clears the bar. Passing is a winning bet too.</p>';
+ const wait=FEED==='loading'?['Loading today\'s games…','Getting the latest lines, injuries and weather. This can take a few seconds.']:FEED==='fail'?['Today\'s games didn\'t load','Check your connection and tap Refresh at the top to try again.']:null;
+ $('#title').textContent=wait?wait[0]:picks.length?`${picks.length} play${picks.length===1?' clears':'s clear'} the bar${strong?`, ${strong} rated ★★★`:''} — ${openG.length} games scanned`:`${openG.length} games scanned — no edges worth betting right now`;
+ $('.navb').hidden=!!wait||!picks.length;$('.launch').hidden=$('.ctrl').hidden=!!wait;
+ $('#rail').innerHTML=wait?`<p class="gm">${wait[1]}</p>`:picks.length?picks.slice(0,10).map(ticket).join(''):'<p class="gm">Nothing clears the bar. Passing is a winning bet too.</p>';
  {const si=scopeIds();PARL=buildParlays(si.size?si:OPENIDS);$('#labsc').textContent=scopeSel==='tonight'&&si.size?'· tonight':'· all week'}
  PARL;$('#lvchips').innerHTML=[{k:'all',n:'All',s:''},...LV].map(l=>`<button class="chip ${labLv===l.k?'on':''}" data-lv="${l.k}">${l.n}${l.s?' '+l.s:''} <small>${l.k==='all'?PARL.length:PARL.filter(x=>x.lv===l.k).length}</small></button>`).join('');renderLaunch();renderSlots();renderTrack();renderCard();render65();renderSims();renderProps();
  $('#lab').innerHTML=PARL.length?LV.filter(l=>labLv==='all'||labLv===l.k).map(l=>{const cards=PARL.map((x,i)=>x.lv===l.k?parlayCard(x,i):'').join('');return cards?`<h3 class="lvh">${l.n} <span>${l.s} · ${l.d}</span></h3>${cards}`:''}).join(''):'<p class="gm">Not enough edges right now to build a parlay worth betting. Check back after the next refresh.</p>';
@@ -1186,9 +1190,9 @@ function render(){
  list.sort(sortBy==='time'?(a,b)=>new Date(a.t)-new Date(b.t):(a,b)=>(isOpen(b)-isOpen(a))||((R[b.id].best?.edge??-1)-(R[a.id].best?.edge??-1)));
  let html='',last='';
  list.forEach(g=>{if(sortBy==='time'){const d=dayOf(g.t);if(d!==last){html+=`<h2 class="day">${esc(d)}</h2>`;last=d}}html+=card(g)});
- $('#slate').innerHTML=html||'<p class="empty">No games match. Clear the search or switch leagues.</p>';
+ $('#slate').innerHTML=wait?'':html||'<p class="empty">No games match. Clear the search or switch leagues.</p>';
  $('#dot').className='dot'+(LIVE?' live':'');
- $('#mode').innerHTML=LIVE?`Live · <span class="lbl">ESPN + Open-Meteo · </span>${esc(UPDATED)}`:`Snapshot · ${esc(UPDATED)}`;
+ $('#mode').innerHTML=LIVE?`Live · <span class="lbl">ESPN + Open-Meteo · </span>${esc(UPDATED)}`:FEED==='loading'?'Loading…':'Not updated. Tap Refresh.';
  renderSlip();
 }
 function renderSlip(){
@@ -1293,9 +1297,9 @@ function logLines(G){const H=store.get('eb-lines',{}),N={};G.forEach(g=>{if(!isO
  // An empty injury list usually means the report didn't load, so keep the last good one.
  if(p&&!Object.keys(s).length)c.s=p.s;if(!p||p.hs!==c.hs||p.tot!==c.tot)L.push(c);N[g.id]=L.slice(-10)});store.set('eb-lines',N)}
 async function goLive(){
- $('#mode').textContent='Checking live feed…';
- try{BASE=await loadLive();try{await loadOdds(BASE)}catch(e){}LIVE=true;try{logLines(BASE)}catch(e){console.error(e)}UPDATED=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
- catch(e){LIVE=false}
+ $('#mode').textContent='Loading…';if(FEED==='fail'){FEED='loading';render()}
+ try{BASE=await loadLive();try{await loadOdds(BASE)}catch(e){}LIVE=true;FEED='live';try{logLines(BASE)}catch(e){console.error(e)}UPDATED=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
+ catch(e){LIVE=false;if(FEED==='loading')FEED='fail'}
  render();
  if(LIVE){const L=ppOpen(BASE);loadProps(L.some(g=>g.id===PP.g)?PP.g:L[0]?.id)}
 }
@@ -1346,7 +1350,7 @@ document.addEventListener('click',e=>{
  else if(t.id==='slipbar'){const o=$('#slip').classList.toggle('open');t.setAttribute('aria-expanded',o)}
  else if(t.id==='auto2')autoBuild(2);else if(t.id==='auto3')autoBuild(3);
  else if(t.id==='clear'){slip.clear();render()}
- else if(t.id==='refresh'){goLive().then(()=>{if(!LIVE)toast('Lines here were updated '+SNAP+'. Automatic refresh works once WinStreak is on your own website.')})}
+ else if(t.id==='refresh'){goLive().then(()=>{if(!LIVE)toast("Today's games didn't load. Check your connection and tap Refresh again.")})}
  else if(t.id==='prev'||t.id==='next'){const r=$('#rail');r.scrollBy({left:(t.id==='next'?1:-1)*r.clientWidth*.85,behavior:'smooth'})}
  else if(t.id==='copy'){const legs=[...slip].map(k=>BETS[k]).filter(Boolean);const D=legs.reduce((m,b)=>m*dec(b.odds),1);
   const txt=legs.map(b=>`${b.label} (${fA(b.odds)}) — ${gm(b)}`).join('\n')+`\nParlay ${amer(D)}`;
