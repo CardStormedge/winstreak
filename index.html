@@ -279,7 +279,7 @@ h1,h2{font-weight:800;font-style:italic}
 .duo .btn,.pl .duo .btn{width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;padding:0 12px}
 .ltc .btn[data-ltk]{background:linear-gradient(135deg,#ff5a1f,#ff2d75)!important;border:0!important;color:#fff!important}
 .bet{background:rgba(255,255,255,.08)!important;border:1px solid rgba(var(--c,255,197,49),.7)!important;color:#fff!important}
-.bookbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));gap:8px;width:100%;padding:0}.bookbtns .btn{margin:0;width:100%;min-width:0;white-space:nowrap;justify-content:center;text-align:center;padding-inline:10px}.acts .bookbtns{flex-basis:100%}
+.bookbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));gap:8px;width:100%;padding:0}.bookbtns .bk{display:grid;gap:4px;align-content:start;min-width:0}.bookbtns small{font-size:12px;line-height:1.25;text-align:center;opacity:.8}.bookbtns .btn{margin:0;width:100%;min-width:0;white-space:nowrap;justify-content:center;text-align:center;padding-inline:10px}.acts .bookbtns{flex-basis:100%}
 .duo:has(.bookbtns),.pl .duo:has(.bookbtns){grid-template-columns:minmax(0,1fr)!important}
 .tk .row2{flex-wrap:wrap}.tk .btn{white-space:nowrap}.tk .bet{width:100%;margin-top:6px}
 @media(min-width:900px){.pl .duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
@@ -424,8 +424,8 @@ h1,h2{font-weight:800;font-style:italic}
 </div></div>
 
 <section class="wrap trk" id="trks" hidden><h2><i aria-hidden="true"></i>Live tracker <span class="trkb"><button class="btn" id="scanbtn2">📸 Scan slip</button><button class="btn" id="sendph">📲 Send to my phone</button><button class="btn" id="alerts">🔔 Alerts</button></span></h2><p id="trkn"></p><div class="trkg" id="trk"></div></section>
-<section class="wrap pt" id="lls" aria-labelledby="llt"><h2 id="llt">Launch log</h2><p>Every day WinStreak saves the five launch tickets it recommends, Liftoff through Moonshot, the first time the site loads that day. Each is graded at <b>$10</b> when its games end, so you can see what you would have won.</p><div id="ll"></div></section>
-<section class="wrap pt" id="pts" aria-labelledby="ptt"><h2 id="ptt">Paper test</h2><p>Every ticket you track is graded here when its games end, with no money involved. Single legs tell you more than whole parlays: at standard odds, legs need to win about 52.4% of the time to break even.</p><div id="pt"></div></section>
+<section class="wrap pt" id="lls" aria-labelledby="llt"><h2 id="llt">Launch log</h2><p>Every day WinStreak saves the five launch tickets it recommends, Liftoff through Moonshot, the first time the site loads that day. Each is graded at <b>$10</b> when its games end, before exchange fees, so you can see about what you would have won.</p><div id="ll"></div></section>
+<section class="wrap pt" id="pts" aria-labelledby="ptt"><h2 id="ptt">Paper test</h2><p>Every ticket you track is graded here when its games end, with no money involved and before exchange fees. Single legs tell you more than whole parlays: at standard odds, legs need to win about 52.4% of the time to break even.</p><div id="pt"></div></section>
 <section class="wrap slots" id="slots" aria-labelledby="slt"><h2 id="slt">Parlays by start time</h2><p class="slsub" id="slsub"></p><div class="sltabs" role="group" aria-label="Start time" id="sltabs"></div><div id="slbody"></div></section>
 <section class="launch" aria-labelledby="ltitle"><svg class="orbits" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.07)"><ellipse cx="980" cy="120" rx="520" ry="150"/><ellipse cx="980" cy="120" rx="360" ry="104"/><ellipse cx="980" cy="120" rx="210" ry="62"/></g><circle cx="980" cy="120" r="26" fill="#fbbf24" opacity=".22"/><circle cx="980" cy="120" r="12" fill="#ffe7a3" opacity=".55"/><circle cx="770" cy="132" r="5" fill="#60a5fa" opacity=".7"/><circle cx="1288" cy="60" r="7" fill="#f472b6" opacity=".6"/><circle cx="525" cy="190" r="4" fill="#a78bfa" opacity=".6"/></svg><div class="wrap">
  <div class="lhd"><svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><defs><radialGradient id="hsS" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#fff7d6"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#b45309"/></radialGradient></defs><ellipse cx="29" cy="29" rx="27" ry="11" fill="none" stroke="rgba(255,255,255,.22)"/><ellipse cx="29" cy="29" rx="18" ry="7" fill="none" stroke="rgba(255,255,255,.3)"/><circle cx="29" cy="29" r="7.5" fill="url(#hsS)"/><circle cx="29" cy="29" r="12" fill="#fbbf24" opacity=".12"/><circle cx="47" cy="25" r="3" fill="#60a5fa"/><circle cx="6" cy="31" r="2.4" fill="#f472b6"/></svg>
@@ -469,7 +469,7 @@ h1,h2{font-weight:800;font-style:italic}
  <div><h3>Demand agreement</h3><p>A ★★ pick needs at least one independent reason (an injury, rest, weather) on its side. A ★★★ needs two. The power rating alone can never make a big pick.</p></div>
  <div><h3>Learn from results</h3><p>Every pick is logged and graded. Factors that keep losing get less weight and factors that win get more, slowly, so one bad night can't swing the model.</p></div>
  <div><h3>Price what's uncertain</h3><p>Players already ruled out are priced in. Questionable, doubtful, day-to-day and sick players are charged their value × the chance they sit. Back-to-backs cost 1.5 pts. Rain, wind and cold pull totals down in outdoor football.</p></div>
- <div><h3>Bet only real edges</h3><p>A −110 bet needs to win 52.4% to break even. ★ = 1–3% over that, ★★ = 3–5%, ★★★ = 5% or more. Stakes use quarter-Kelly, capped at 3% of bankroll. Shop lines: half a point matters.</p></div>
+ <div><h3>Bet only real edges</h3><p>A −110 bet needs to win 52.4% to break even, or about 53.1% once the exchange's fee is added. ★ = 1–3% over that, after fees, ★★ = 3–5%, ★★★ = 5% or more. Stakes use quarter-Kelly, capped at 3% of bankroll. Shop lines: half a point matters.</p></div>
 </div></section>
 <footer class="wrap foot"><p>For entertainment and research. No model wins every bet, and the snapshot lines change. Always confirm the number at your book before betting. Bet only what you can afford to lose. Problem gambling help: 1-800-522-4700 (National Problem Gambling Helpline, US).</p><p><a href="/pro">WinStreak Pro</a> · <a href="/partners">Partner with WinStreak</a></p></footer>
 
@@ -479,6 +479,7 @@ h1,h2{font-weight:800;font-style:italic}
 <input type="file" id="scanf" accept="image/*" hidden>
 <aside id="slip" aria-label="Parlay slip"><div class="wrap" id="slipbody"></div></aside>
 
+<script src="/fees.js"></script>
 <script>
 {
 const SNAP='Dec 3, 2026 · 1:35 PM CT';
@@ -529,6 +530,8 @@ const Phi=z=>{const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),p=d
 const probit=p=>{p=Math.min(.995,Math.max(.005,p));let lo=-4,hi=4;for(let i=0;i<50;i++){const m=(lo+hi)/2;Phi(m)<p?lo=m:hi=m}return(lo+hi)/2};
 const imp=ml=>ml<0?-ml/(-ml+100):100/(ml+100);
 const dec=ml=>ml<0?1+100/-ml:1+ml/100;
+// Exchange fees (fees.js): win rate a straight bet needs after the fee, and what a ticket really pays.
+const need=ml=>FEES.worst(imp(ml)),netD=(D,n)=>FEES.net(D,n>1);
 const amer=d=>d>=2?'+'+Math.round((d-1)*100):'−'+Math.round(100/(d-1));
 const fA=ml=>ml==null||isNaN(ml)?'—':(ml>0?'+'+ml:'−'+(-ml));
 const fS=x=>x==null||isNaN(x)?'—':x===0?'PK':(x>0?'+'+x:'−'+(-x));
@@ -589,8 +592,8 @@ function propBets(G){PROPS.forEach(pr=>{const g=G.find(x=>x.lg===pr.lg&&nAb(x.a)
   const b={k:'P'+pr.id,gid:g.id,type:'Prop',prop:pr,side:pr.side,line:pr.line,odds:pr.odds,p,lg:pr.lg,t:g.t,game:`${g.a} @ ${g.h}`,cats:[],conf:0};
   const last=pr.player.split(' ').slice(1).join(' ')||pr.player;
   b.label=pr.stat==='anyTD'?`${last} anytime TD ${fA(pr.odds)}`:`${last} ${pr.side} ${pr.line} ${S.u}`;
-  b.ev=b.p*dec(b.odds)-1;b.edge=b.p-imp(b.odds);const t=b.edge>=.03?2:b.edge>=.01?1:0;b.tier=['Pass','Lean','Play'][t];
-  const bb=dec(b.odds)-1,k=(bb*b.p-(1-b.p))/bb;b.stake=Math.max(0,Math.min(.02,k*.25));BETS[b.k]=b})}
+  b.edge0=b.p-imp(b.odds);b.ev=b.p/need(b.odds)-1;b.edge=b.p-need(b.odds);const t=b.edge>=.03?2:b.edge>=.01?1:0;b.tier=['Pass','Lean','Play'][t];
+  const bb=1/need(b.odds)-1,k=(bb*b.p-(1-b.p))/bb;b.stake=Math.max(0,Math.min(.02,k*.25));BETS[b.k]=b})}
 function propLive(b,g){const pr=b.prop,S=STAT[pr.stat],row=g.box?.[pr.player.toLowerCase()];
  const jersey=pr.jersey||row?.jersey||ROSTER[pr.player.toLowerCase()]||'';
  if(!g.state||g.state==='pre'||!row){const mean=pr.stat==='anyTD'?null:pr.line*(1+pr.adj);return{st:g.state&&g.state!=='pre'?'up':'pre',cur:0,mean,p:b.p,jersey,txt:g.state&&g.state!=='pre'?'Waiting on first stat':`Starts ${when(g.t)}`}}
@@ -645,14 +648,15 @@ function analyze(g){
   const homeSide=b.side===g.h;
   b.cats=[...new Set(F.filter(f=>!f.i).filter(f=>b.type==='Total'?(f.tt&&(b.side==='Over'?f.tt>0:f.tt<0)):(f.p&&(homeSide?f.p>0:f.p<0))).map(f=>catOf(f.k)))];
   b.conf=b.cats.filter(c=>c!=='Model').length;
-  b.ev=b.p*dec(b.odds)-1;b.edge=b.p-imp(b.odds);
-  if(b.type!=='ML'&&b.edge>.15){b.p=imp(b.odds);b.edge=0;b.ev=b.p*dec(b.odds)-1;b.bad=1}
+  // edge0 = over the listed price. edge = over the price plus the exchange fee, which is what earns stars.
+  b.edge0=b.p-imp(b.odds);b.ev=b.p/need(b.odds)-1;b.edge=b.p-need(b.odds);
+  if(b.type!=='ML'&&b.edge0>.15){b.p=imp(b.odds);b.edge0=0;b.edge=b.p-need(b.odds);b.ev=b.p/need(b.odds)-1;b.bad=1}
   let t=b.edge>=.05?3:b.edge>=.03?2:b.edge>=.01?1:0;
   if(t===3&&b.conf<2)t=2; if(t===2&&b.conf<1)t=1; if(risk>1.2&&t>0)t--; if(b.type==='ML'&&b.odds<-400&&t>0)t--;
   b.tier=['Pass','Lean','Play','Strong'][t];b.vol=risk>1.2;
   b.label=b.type==='Spread'?`${b.side} ${fS(b.line)}`:b.type==='Total'?`${b.side} ${b.line}`:`${b.side} ML ${fA(b.odds)}`;
   b.game=`${g.a} @ ${g.h}`;b.wet=!g.indoor&&!!g.wx&&g.wx.pr>=70;{const dt=new Date(g.t),wd=dt.getDay(),hr=dt.getHours();b.prime=g.lg==='nfl'&&(wd===4||wd===1||(wd===0&&hr>=19));}b.dog=b.type==='Spread'?b.line>0:b.type==='ML'?b.odds>100:false;{const sd2=b.side===g.h?'h':b.side===g.a?'a':null,op=sd2==='h'?'a':'h';b.fade=!!sd2&&(g.inj||[]).some(x=>x.tm===op&&x.s!=='O'&&(x.v||0)>=2&&(x.po??PO[x.s]??.3)>=.15);b.restEdge=!!sd2&&g.rest?.[op]==='b2b';}b.mvm=(mkt!=null&&ext!=null)?Math.abs(ext-mkt):0;b.t=g.t;b.lg=g.lg;
-  const bb=dec(b.odds)-1,k=(bb*b.p-(1-b.p))/bb;b.stake=Math.max(0,Math.min(.03,k*.25));
+  const bb=1/need(b.odds)-1,k=(bb*b.p-(1-b.p))/bb;b.stake=Math.max(0,Math.min(.03,k*.25));
   if(!b.bad)BETS[b.k]=b});
  const best=[...B].sort((x,y)=>y.edge-x.edge)[0]||null;
  const top=F.filter(f=>!f.i).sort((x,y)=>Math.abs(y.p||0)+Math.abs(y.tt||0)-Math.abs(x.p||0)-Math.abs(x.tt||0))[0];
@@ -664,8 +668,8 @@ let SIM=null;
 const SIMLG={nfl:1,ncaaf:1,nba:1,ncaab:1,nhl:1};
 async function simGame(id){const g=games().find(x=>x.id===id),r=R[id];if(!g||!r)return;
  try{const m=await import('./sim.js');
-  await m.openSim(g,r,{json:j,base:ESPN+LG[g.lg],lines:store.get('eb-lines',{})[g.id]||[],bets:r.B.filter(b=>BETS[b.k]),imp,label:fA,line:fS,tier:t=>TL[t]||'',inSlip:k=>slip.has(k),toggle:k=>{slip.has(k)?slip.delete(k):slip.add(k);render();return slip.has(k)},
-   slip:()=>{const L=[...slip].map(k=>BETS[k]).filter(Boolean).sort(byT),D=L.reduce((m,b)=>m*dec(b.odds),1),st=store.get('eb-stake',10);return{legs:L.map(b=>({k:b.k,gid:b.gid,label:b.label,game:gm(b),pass:b.tier==='Pass'})),stake:st,odds:L.length?amer(D):'—',pays:money(st*D),hit:pct(L.reduce((m,b)=>m*b.p,1))}},
+  await m.openSim(g,r,{json:j,base:ESPN+LG[g.lg],lines:store.get('eb-lines',{})[g.id]||[],bets:r.B.filter(b=>BETS[b.k]),imp,need,label:fA,line:fS,tier:t=>TL[t]||'',inSlip:k=>slip.has(k),toggle:k=>{slip.has(k)?slip.delete(k):slip.add(k);render();return slip.has(k)},
+   slip:()=>{const L=[...slip].map(k=>BETS[k]).filter(Boolean).sort(byT),D=L.reduce((m,b)=>m*dec(b.odds),1),st=store.get('eb-stake',10);return{legs:L.map(b=>({k:b.k,gid:b.gid,label:b.label,game:gm(b),pass:b.tier==='Pass'})),stake:st,odds:L.length?amer(D):'—',pays:money(st*netD(D,L.length)),hit:pct(L.reduce((m,b)=>m*b.p,1))}},
    setStake:v=>{store.set('eb-stake',Math.max(1,num(v)||10));renderSlip()},ticket:n=>{curTk=n;showTicket()}});SIM=m}
  catch(e){console.error(e);toast("The simulator didn't load. Check your connection and tap VS again.")}}
 
@@ -703,14 +707,14 @@ function card(g){
 function ticket(b){
  const r=R[b.gid];return `<div class="tk s-${b.tier.toLowerCase()}"><div class="stub">${TL[b.tier]}</div><div class="bd">
  <div class="gm">${b.lg.toUpperCase()} · ${esc(b.game)} · ${when(b.t)}</div><div class="pk">${esc(b.label)}</div>
- <div class="nums"><span class="big">${pct(b.p)}</span><span class="gm">to hit<br>needs ${pct(imp(b.odds))}</span></div>
+ <div class="nums"><span class="big">${pct(b.p)}</span><span class="gm">to hit<br>needs ${pct(need(b.odds))}<br>after fees</span></div>
  <div class="meter" aria-hidden="true"><i style="width:${Math.min(100,b.edge/.08*100)}%"></i></div>
  <div class="why">${esc(r.why)}</div>
  <div class="row2"><span class="gm">Stake $${Math.round(b.stake*bank)} of $${bank}</span><button class="btn ${slip.has(b.k)?'':'red'}" data-add="${esc(b.k)}">${slip.has(b.k)?'On slip':'+ Slip'}</button></div>${betLink([b])}</div></div>`;
 }
 let PARL=[],OPENIDS=new Set();
 function buildParlays(ids=OPENIDS){
- const open=Object.values(BETS).filter(b=>ids.has(b.gid)),swing=open.filter(b=>b.edge>=-.025&&b.p>=.25),byEff=(a,b)=>(-Math.log(a.p)/Math.log(dec(a.odds)))-(-Math.log(b.p)/Math.log(dec(b.odds))),fair=open.filter(b=>b.edge>=0),good=open.filter(b=>b.edge>=.01),byE=(a,b)=>b.edge-a.edge,byP=(a,b)=>b.p-a.p;
+ const open=Object.values(BETS).filter(b=>ids.has(b.gid)),swing=open.filter(b=>b.edge0>=-.025&&b.p>=.25),byEff=(a,b)=>(-Math.log(a.p)/Math.log(dec(a.odds)))-(-Math.log(b.p)/Math.log(dec(b.odds))),fair=open.filter(b=>b.edge0>=0),good=open.filter(b=>b.edge>=.01),byE=(a,b)=>b.edge-a.edge,byP=(a,b)=>b.p-a.p;
  const pickN=(arr,n)=>{const u=new Set(),o=[];for(const b of arr){if(o.length>=n)break;if(!u.has(b.gid)){o.push(b);u.add(b.gid)}}return o};
  const defs=[
   {lv:'easy',n:'Bankroll Builder',tag:'Most reachable',d:'The two likeliest winners on the board that still beat the price.',legs:pickN(fair.filter(b=>b.odds>=-300).sort(byP),2)},
@@ -742,7 +746,7 @@ function buildParlays(ids=OPENIDS){
  ];
  const seen=new Set();
  return defs.filter(x=>x.legs.length>=(x.lv==='moon'?5:2)).filter(x=>{const k=x.legs.map(b=>b.k).sort().join();if(seen.has(k))return false;seen.add(k);return true})
-  .map(x=>{x.legs=[...x.legs].sort(byT);const D=x.legs.reduce((m,b)=>m*dec(b.odds),1),P=x.legs.reduce((m,b)=>m*b.p,1);return{...x,D,P,ev:P*D-1}});
+  .map(x=>{x.legs=[...x.legs].sort(byT);const D=x.legs.reduce((m,b)=>m*dec(b.odds),1),P=x.legs.reduce((m,b)=>m*b.p,1);return{...x,D,P,ev:P*netD(D,x.legs.length)-1}});
 }
 const LAUNCH=[{n:'Liftoff',x:40,s:'★'},{n:'Over the Moon',x:100,s:'★★'},{n:'Jackpot',x:215,s:'$20 ticket',st:20},{n:'Shooting Star',x:500,s:'★★★'},{n:'Moonshot',x:1000,s:'☾'}];
 // ---- Parlays by start time: daytime, early evening, prime time, late night (visitor's own clock) ----
@@ -755,11 +759,11 @@ function slotDay(){const G=games().filter(g=>OPENIDS.has(g.id)).sort((a,b)=>new 
 function slotIds(k){const S=slotDay();return new Set(S?S.G.filter(g=>slotOf(g.t)===k).map(g=>g.id):[])}
 // Best leg per game: edges first, then fair-price legs (within 3%) so a small window still gets an idea.
 function quickLegs(ids,n){const seen=new Set(),out=[];
- for(const floor of [0,-.03])Object.values(BETS).filter(b=>ids.has(b.gid)&&b.edge>=floor&&b.p>=.3).sort((a,b)=>(b.tier!=='Pass')-(a.tier!=='Pass')||b.edge-a.edge).forEach(b=>{if(out.length<n&&!seen.has(b.gid)){out.push(b);seen.add(b.gid)}});
+ for(const floor of [0,-.03])Object.values(BETS).filter(b=>ids.has(b.gid)&&b.edge0>=floor&&b.p>=.3).sort((a,b)=>(b.tier!=='Pass')-(a.tier!=='Pass')||b.edge-a.edge).forEach(b=>{if(out.length<n&&!seen.has(b.gid)){out.push(b);seen.add(b.gid)}});
  return out.length===n?out:null}
 // One game in the window: pair its best side with its best total or prop (a same-game 2-leg).
 function sameGame(ids){const kk=b=>b.type==='Total'?'T':b.type==='Prop'?'P':'S',seen=new Set(),out=[];
- Object.values(BETS).filter(b=>ids.has(b.gid)&&b.edge>=-.03&&b.p>=.3).sort((a,b)=>b.edge-a.edge).forEach(b=>{if(out.length<2&&!seen.has(kk(b))){out.push(b);seen.add(kk(b))}});
+ Object.values(BETS).filter(b=>ids.has(b.gid)&&b.edge0>=-.03&&b.p>=.3).sort((a,b)=>b.edge-a.edge).forEach(b=>{if(out.length<2&&!seen.has(kk(b))){out.push(b);seen.add(kk(b))}});
  return out.length===2?out:null}
 function renderSlots(){const S=slotDay(),sec=$('#slots');if(!sec)return;sec.hidden=!S;if(!S)return;
  const cnt=Object.fromEntries(SLOTS.map(x=>[x.k,S.G.filter(g=>slotOf(g.t)===x.k).length]));
@@ -771,7 +775,7 @@ function renderSlots(){const S=slotDay(),sec=$('#slots');if(!sec)return;sec.hidd
  let ls=buildTarget(30,0,ids,true,{k:{},g:{}},false);ls=ls&&ls.legs.length>=4?mk('Longshot',`${X.n} longshot`,ls.legs):null;
  SLOTP=[q2,q3,ls].filter(Boolean);
  const card=(x,i)=>`<article class="slp"><span class="sk">${x.kind} · ${esc(X.n.toLowerCase())}</span><ol>${x.legs.map(b=>`<li><b>${esc(b.label)}</b>${b.label.includes(fA(b.odds))?'':` (${fA(b.odds)})`}<small>${esc(gm(b))} · ${esc(new Date(b.t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))}</small></li>`).join('')}</ol>
-  <div class="pay"><b>${money(10*x.D)}</b><span>$10 pays · hits about 1 in ${Math.max(1,Math.round(1/x.P)).toLocaleString()}</span></div><button class="btn" data-slotp="${i}">Add to slip</button>${betLink(x.legs,x.name)}</article>`;
+  <div class="pay"><b>${money(10*netD(x.D,x.legs.length))}</b><span>$10 pays after fees · hits about 1 in ${Math.max(1,Math.round(1/x.P)).toLocaleString()}</span></div><button class="btn" data-slotp="${i}">Add to slip</button>${betLink(x.legs,x.name)}</article>`;
  $('#slbody').innerHTML=(SLOTP.length?`<div class="slgrid">${SLOTP.map(card).join('')}</div>`:`<p class="slempty">No legs in this window are worth betting right now. Try another window.</p>`)
   +`<button class="btn slmore" data-slotgames="${slotSel}">See all ${ids.size} ${esc(X.n.toLowerCase())} game${ids.size===1?'':'s'}</button>`}
 
@@ -781,23 +785,23 @@ function scopeIds(){const all=[...OPENIDS];if(scopeSel==='week')return new Set(a
 const money=v=>'$'+Math.round(v).toLocaleString();
 function buildTarget(T,me=0,ids=OPENIDS,multi=false,used={k:{},g:{}},strict=false){
  const cost=b=>-Math.log(b.p)/Math.log(dec(b.odds)),eff=b=>cost(b)+.8*(used.k[b.k]||0)+.5*(used.g[b.gid]||0),per={},slot=b=>b.gid+(multi?(b.type==='Total'?'T':b.type==='Prop'?'P':'S'):'');
- Object.values(BETS).filter(b=>ids.has(b.gid)&&b.edge>=me&&b.p>=.25&&!(strict&&used.g[b.gid])).forEach(b=>{const k=slot(b);if(!per[k]||eff(b)<eff(per[k]))per[k]=b});
+ Object.values(BETS).filter(b=>ids.has(b.gid)&&b.edge0>=me&&b.p>=.25&&!(strict&&used.g[b.gid])).forEach(b=>{const k=slot(b);if(!per[k]||eff(b)<eff(per[k]))per[k]=b});
  // Mix sports: each extra leg from the same sport costs a little, and tonight's football leg goes in first.
  const legs=[],cnt={};let D=1,left=Object.values(per),seed=null;
  const nfl=left.filter(b=>b.lg==='nfl'||b.lg==='ncaaf').sort((a,b)=>eff(a)-eff(b))[0];
  if(nfl&&new Set(left.map(b=>b.lg)).size>1&&(used.g[nfl.gid]||0)<2){seed=nfl;legs.push(nfl);D*=dec(nfl.odds);cnt[nfl.lg]=1;left=left.filter(b=>b!==nfl)}
- while(D<T&&left.length){left.sort((a,b)=>(eff(a)+.12*(cnt[a.lg]||0))-(eff(b)+.12*(cnt[b.lg]||0)));const b=left.shift();legs.push(b);D*=dec(b.odds);cnt[b.lg]=(cnt[b.lg]||0)+1}
- if(D<T)return null;
- for(let i=legs.length-1;i>=0;i--){if(legs[i]===seed)continue;const d2=D/dec(legs[i].odds);if(d2>=T){D=d2;legs.splice(i,1)}}
+ while(netD(D,legs.length)<T&&left.length){left.sort((a,b)=>(eff(a)+.12*(cnt[a.lg]||0))-(eff(b)+.12*(cnt[b.lg]||0)));const b=left.shift();legs.push(b);D*=dec(b.odds);cnt[b.lg]=(cnt[b.lg]||0)+1}
+ if(netD(D,legs.length)<T)return null;
+ for(let i=legs.length-1;i>=0;i--){if(legs[i]===seed)continue;const d2=D/dec(legs[i].odds);if(netD(d2,legs.length-1)>=T){D=d2;legs.splice(i,1)}}
  return{legs,D,P:legs.reduce((m,b)=>m*b.p,1)};
 }
 function buildPlans(ids){
  const singles=Object.values(BETS).filter(b=>ids.has(b.gid)&&b.tier!=='Pass').sort((a,b)=>b.edge-a.edge),seen=new Set(),top=[];
  singles.forEach(b=>{if(top.length<4&&!seen.has(b.gid)){top.push(b);seen.add(b.gid)}});
- const S=b=>b&&{label:`${b.label} — straight bet`,D:dec(b.odds),P:b.p};
- const L=n=>{const x=LT.find(t=>t.n===n);return x&&{label:`${n} parlay (${x.legs.length} legs)`,D:x.D,P:x.P}};
- const mini=(n,arr,k)=>{const u=new Set(),legs=[];for(const b of arr){if(legs.length>=k)break;if(!u.has(b.gid)){legs.push(b);u.add(b.gid)}}return legs.length>=2&&{label:`${n} parlay (${legs.map(b=>b.label).join(' + ')})`,D:legs.reduce((m,b)=>m*dec(b.odds),1),P:legs.reduce((m,b)=>m*b.p,1)}};
- const pool=Object.values(BETS).filter(b=>ids.has(b.gid)&&b.edge>=0);
+ const S=b=>b&&{label:`${b.label} — straight bet`,D:netD(dec(b.odds),1),P:b.p};
+ const L=n=>{const x=LT.find(t=>t.n===n);return x&&{label:`${n} parlay (${x.legs.length} legs)`,D:netD(x.D,x.legs.length),P:x.P}};
+ const mini=(n,arr,k)=>{const u=new Set(),legs=[];for(const b of arr){if(legs.length>=k)break;if(!u.has(b.gid)){legs.push(b);u.add(b.gid)}}return legs.length>=2&&{label:`${n} parlay (${legs.map(b=>b.label).join(' + ')})`,D:netD(legs.reduce((m,b)=>m*dec(b.odds),1),legs.length),P:legs.reduce((m,b)=>m*b.p,1)}};
+ const pool=Object.values(BETS).filter(b=>ids.has(b.gid)&&b.edge0>=0);
  const Pp=n=>n==='Bankroll Builder'?mini(n,pool.filter(b=>b.odds>=-300).sort((a,b)=>b.p-a.p),2):mini(n,pool.filter(b=>b.edge>=.01).sort((a,b)=>b.edge-a.edge),3);
  const mk=(n,sub,items)=>({n,sub,items:items.filter(i=>i[0]).map(([it,st])=>({...it,st}))});
  return{
@@ -830,7 +834,7 @@ function renderLaunch(){
  else if(scopeSel==='tonight'&&todayG.length&&LT.length<LAUNCH.length)$('#lsub').textContent+=` The biggest payouts need more games than today has. Tap "This week" for those.`;
  document.querySelectorAll('[data-scope]').forEach(b=>{b.classList.toggle('on',b.dataset.scope===scopeSel);b.setAttribute('aria-pressed',b.dataset.scope===scopeSel)});
  $('#lt').innerHTML=LT.map((t,i)=>`<div class="ltc lt-${t.n.toLowerCase().replace(/\s+/g,'')}">${orb(t.n)}<div class="ltn">${esc(t.n)}</div>
-  <div class="ltk">Bet $${t.st||10} to win</div><div class="ltx">${money((t.st||10)*t.D)}</div>${t.loose?'<div class="ltm" style="color:#ffc531">Big swing: includes fair-price legs, not just edges</div>':''}
+  <div class="ltk">Bet $${t.st||10} to win</div><div class="ltx">${money((t.st||10)*netD(t.D,t.legs.length))}</div>${t.loose?'<div class="ltm" style="color:#ffc531">Big swing: includes fair-price legs, not just edges</div>':''}
   <div class="ltm">${esc([...new Set(t.legs.map(b=>({nfl:'NFL',nba:'NBA',ncaab:'College hoops',ncaaf:'College football',nhl:'NHL',mlb:'MLB'}[b.lg]||b.lg)))].join(' + '))}</div><div class="ltm">${t.sharedG?`⚠ Shares ${t.sharedG} game${t.sharedG>1?'s':''} with other tickets`:'✓ No games shared with the other tickets'}</div><div class="ltm">${t.legs.length} legs · ${amer(t.D)} · hits about 1 in ${Math.max(1,Math.round(1/t.P)).toLocaleString()}</div>
   <details><summary>See the ${t.legs.length} legs</summary><ol>${t.legs.map(b=>`<li>${esc(b.label)}${b.type!=='ML'?' ('+fA(b.odds)+')':''} <small>· ${esc(gm(b))} · ${when(b.t)}</small><div class="win1">${esc(toWin(b))}</div><div class="why1">${esc(whyLeg(b))}</div></li>`).join('')}</ol></details>
   <div class="duo"><button class="btn" data-ltk="${i}">Show ticket</button>${betLink(t.legs,t.n)}</div></div>`).join('');
@@ -841,7 +845,7 @@ function renderLaunch(){
  $('#plan').innerHTML=`<div class="plan"><ul>${P.items.map(i=>`<li><span><b>${money(i.st)}</b> on ${esc(i.label)}</span><span>pays ${money(i.st*i.D)} · ${pct(i.P)}</span></li>`).join('')}</ul>
  <div class="psum"><div><b>${money(spend)}</b><span>You spend</span></div><div><b>${money(best)}</b><span>If everything hits</span></div><div><b>${money(exp)}</b><span>Model's estimated return</span></div></div></div>`;
 }
-// Peer-to-peer sports exchanges: users trade against each other, so there's no house juice baked into the price.
+// Peer-to-peer sports exchanges: users trade against each other, so there's no house margin, but each charges a fee (fees.js).
 const BOOKS={novig:{n:'Novig',home:'https://www.novig.us'},px:{n:'ProphetX',home:'https://www.prophetx.co',
  // ProphetX's website refuses phone screens, so phones go to the app: the App Store page (tap Open) on iPhone,
  // straight into the installed app on Android (Play Store if it isn't installed).
@@ -851,11 +855,12 @@ let book=store.get('eb-book','novig');if(!BOOKS[book])book='novig';
 // Sport name on every leg, so a printed or copied ticket says where to find it.
 const LGN={nfl:'NFL',nba:'NBA',ncaaf:'NCAAF',ncaab:'NCAAB',nhl:'NHL',mlb:'MLB'};
 const gm=b=>(LGN[b.lg]||String(b.lg||'').toUpperCase())?`${LGN[b.lg]||String(b.lg).toUpperCase()} · ${b.game}`:b.game;
-function slipText(legs){const D=legs.reduce((m,b)=>m*dec(b.odds),1);return legs.map((b,i)=>`${i+1}. ${b.label}${b.type!=='ML'?' ('+fA(b.odds)+')':''} — ${gm(b)}, ${when(b.t)}`).join('\n')+(legs.length>1?`\n${legs.length}-leg parlay ${amer(D)} · $10 pays ${money(10*D)}`:'')+'\nvia WinStreak'}
+function slipText(legs){const D=legs.reduce((m,b)=>m*dec(b.odds),1);return legs.map((b,i)=>`${i+1}. ${b.label}${b.type!=='ML'?' ('+fA(b.odds)+')':''} — ${gm(b)}, ${when(b.t)}`).join('\n')+(legs.length>1?`\n${legs.length}-leg parlay ${amer(D)} · $10 pays ${money(10*netD(D,legs.length))} after fees`:'')+'\nvia WinStreak'}
 // One button per exchange, side by side, so the user picks right on the ticket.
-function betLink(legs,name){const lgs=[...new Set(legs.map(b=>b.lg))],copy=esc(slipText(legs)),keys=esc(legs.map(b=>b.k).join(',')),n=esc(name||'My ticket');
+function betLink(legs,name){const lgs=[...new Set(legs.map(b=>b.lg))],copy=esc(slipText(legs)),keys=esc(legs.map(b=>b.k).join(',')),n=esc(name||'My ticket'),D=legs.reduce((m,b)=>m*dec(b.odds??-110),1);
  return `<span class="bookbtns">${Object.entries(BOOKS).map(([k,B])=>{const url=DEV&&B[DEV]?B[DEV]:lgs.length===1&&B[lgs[0]]?B[lgs[0]]:B.home;
-  return `<a class="btn bet" href="${url}" target="_blank" rel="noopener" data-bk="${k}" data-copy="${copy}" data-legs="${keys}" data-n="${n}">Bet on ${esc(B.n)} ↗</a>`}).join('')}</span>`}
+  const pay=10*FEES.net(D,legs.length>1,k),pt=pay>=1000?money(pay):'$'+pay.toFixed(2);
+  return `<span class="bk"><a class="btn bet" href="${url}" target="_blank" rel="noopener" data-bk="${k}" data-copy="${copy}" data-legs="${keys}" data-n="${n}">Bet on ${esc(B.n)} ↗</a><small>$10 pays about ${pt} after fees</small></span>`}).join('')}</span>`}
 // Tapping "Bet on …" also tracks the ticket, so nothing has to be written down.
 function autoTrack(keys,name,bk){
  keys=keys.filter(k=>BETS[k]);if(!keys.length)return false;
@@ -881,7 +886,7 @@ function toWin(b){
  return '';
 }
 function whyLeg(b){
- const pm=imp(b.odds),edge=b.p-pm,math=`Model ${pct(b.p)} vs the price's ${pct(pm)} → ${edge>=0?'+':''}${(edge*100).toFixed(1)}% edge.`;
+ const pm=need(b.odds),edge=b.p-pm,math=`Model ${pct(b.p)} vs ${pct(pm)} needed after fees → ${edge>=0?'+':''}${(edge*100).toFixed(1)}% edge.`;
  if(b.type==='Prop')return `${b.prop.note} ${math}${edge<0?' Fair-price leg added to reach the payout.':''}`;
  const r=R[b.gid];if(!r)return math;const g=games().find(x=>x.id===b.gid)||{},home=b.side===g.h;
  const agree=r.F.filter(f=>!f.i).filter(f=>b.type==='Total'?(f.tt&&(b.side==='Over'?f.tt>0:f.tt<0)):(f.p&&(home?f.p>0:f.p<0))).sort((x,y)=>Math.abs(y.p||y.tt||0)-Math.abs(x.p||x.tt||0));
@@ -910,7 +915,7 @@ function showTicket(){
  $('#kbox').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>My ticket</h2><span class="lg">${legs.length>1?legs.length+'-LEG PARLAY':'STRAIGHT BET'}</span></div>
  <p class="gm" style="margin:0">Screenshot this or save it as one picture, open your app, and add each leg.${legs.length>2?` <b>Scroll down to see all ${legs.length} legs ↓</b>`:''}</p>
  <ol style="list-style:none;margin:0;padding:0">${legs.map(row).join('')}</ol>
- <div class="kv"><div><b>${amer(D)}</b><span>Odds</span></div><div><b>$${stake}</b><span>Stake</span></div><div><b>${money(stake*D)}</b><span>Pays</span></div></div>
+ <div class="kv"><div><b>${amer(D)}</b><span>Odds</span></div><div><b>$${stake}</b><span>Stake</span></div><div><b>${money(stake*netD(D,legs.length))}</b><span>Pays after fees</span></div></div>
  <p class="gm" style="margin:0;font-size:13px">${foot}</p>
  <div class="acts"><button class="btn red" id="trackit">Track this ticket</button><button class="btn" id="slippic">Save as one picture</button>${betLink(legs,curTk)}<button class="btn" data-kclose="1">Close</button></div>`;
  $('#km').classList.add('on');
@@ -1079,7 +1084,7 @@ function renderCard(){
 }
 function render65(){
  const seen=new Set(),L=Object.values(BETS).filter(b=>OPENIDS.has(b.gid)&&b.p>=.65&&b.edge>=0).sort((a,b)=>b.p-a.p).filter(b=>!seen.has(b.gid)&&seen.add(b.gid)).slice(0,8);
- $('#c65').innerHTML=L.length?L.map(b=>`<div class="c65c"><b>${esc(b.label)}</b><span>${esc(gm(b))} · ${when(b.t)}</span><span><b style="font-size:18px;color:#0e9c78">${pct(b.p)}</b> to hit · $10 pays ${money(10*dec(b.odds))}</span><button class="btn" data-add="${esc(b.k)}">${slip.has(b.k)?'On slip':'+ Slip'}</button></div>`).join(''):'<p class="gm">Nothing clears 65% with value right now. When none qualify, the honest move is to wait.</p>';
+ $('#c65').innerHTML=L.length?L.map(b=>`<div class="c65c"><b>${esc(b.label)}</b><span>${esc(gm(b))} · ${when(b.t)}</span><span><b style="font-size:18px;color:#0e9c78">${pct(b.p)}</b> to hit · $10 pays ${money(10*netD(dec(b.odds),1))} after fees</span><button class="btn" data-add="${esc(b.k)}">${slip.has(b.k)?'On slip':'+ Slip'}</button></div>`).join(''):'<p class="gm">Nothing clears 65% with value right now. When none qualify, the honest move is to wait.</p>';
 }
 function renderProps(){
  const G=games(),L=Object.values(BETS).filter(b=>b.type==='Prop');if(!L.length){$('#ppg').innerHTML='<p class="gm">No props loaded for upcoming games yet.</p>';return}
@@ -1107,7 +1112,7 @@ function orb(n){const k=n.toLowerCase().replace(/\s+/g,''),id='o'+k;
 function parlayCard(x,i){
  return `<div class="pl ${i===0?'hero':''}"><div class="plh"><span class="tag ${x.g?'g':''}">${esc(x.tag)}</span><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p></div>
  <ol>${x.legs.map(b=>`<li><b>${esc(b.label)}</b>${b.type!=='ML'?`<span class="gm">(${fA(b.odds)})</span>`:''}<small>${esc(gm(b))} · ${when(b.t)} · ${pct(b.p)} model${b.vol?' · injury watch':''}</small></li>`).join('')}</ol>
- <div class="plf"><div><b>${amer(x.D)}</b><span>Odds</span></div><div><b>$${Math.round(10*x.D)}</b><span>$10 pays</span></div><div><b>${pct(x.P)}</b><span>Hits ~1 in ${Math.max(1,Math.round(1/x.P))}</span></div></div>
+ <div class="plf"><div><b>${amer(x.D)}</b><span>Odds</span></div><div><b>${money(10*netD(x.D,x.legs.length))}</b><span>$10 pays after fees</span></div><div><b>${pct(x.P)}</b><span>Hits ~1 in ${Math.max(1,Math.round(1/x.P))}</span></div></div>
  <div class="duo"><button class="btn red" data-tk="${i}">Show ticket</button>${betLink(x.legs,x.n)}</div></div>`;
 }
 function render(){
@@ -1134,17 +1139,17 @@ function renderSlip(){
  const legs=[...slip].map(k=>BETS[k]).filter(Boolean).sort(byT);
  store.set('eb-slip',legs.map(b=>b.k));
  $('#slipn').textContent=legs.length;
- const D=legs.reduce((m,b)=>m*dec(b.odds),1),P=legs.reduce((m,b)=>m*b.p,1),stake=store.get('eb-stake',10);
+ const D=legs.reduce((m,b)=>m*dec(b.odds),1),ND=legs.length?netD(D,legs.length):1,P=legs.reduce((m,b)=>m*b.p,1),stake=store.get('eb-stake',10);
  $('#slipodds').textContent=legs.length?`${legs.length>1?'Parlay ':''}${amer(D)}`:'Tap + on any bet';
  const same=legs.length!==new Set(legs.map(b=>b.gid)).size, vol=legs.some(b=>b.vol), weak=legs.filter(b=>b.tier==='Pass').length;
  $('#slipbody').innerHTML=`<h2 style="font-size:28px">Parlay slip</h2>
  ${legs.length?legs.map(b=>`<div class="leg"><span><b>${esc(b.label)}</b><small>${when(b.t)} · ${esc(gm(b))} · ${TL[b.tier]} · ${pct(b.p)} model</small></span><b>${fA(b.odds)}</b><button data-rm="${esc(b.k)}" aria-label="Remove leg">✕</button></div>`).join(''):'<p class="gm">Empty. Add bets from any game, or let WinStreak build one.</p>'}
- ${legs.length?`<div class="sum"><div><span>Odds</span><b>${amer(D)}</b></div><div><span>Pays on $${stake}</span><b>$${(stake*D).toFixed(2)}</b></div><div><span>Model hit chance</span><b>${pct(P)}</b></div><div><span>Book implies</span><b>${pct(1/D)}</b></div><div><span>Expected value</span><b style="color:${P*D-1>=0?'var(--pos)':'var(--neg)'}">${P*D-1>=0?'+':''}${Math.round((P*D-1)*100)}%</b></div></div>`:''}
+ ${legs.length?`<div class="sum"><div><span>Odds</span><b>${amer(D)}</b></div><div><span>Pays on $${stake} after fees</span><b>$${(stake*ND).toFixed(2)}</b></div><div><span>Model hit chance</span><b>${pct(P)}</b></div><div><span>Needs after fees</span><b>${pct(1/ND)}</b></div><div><span>Expected value</span><b style="color:${P*ND-1>=0?'var(--pos)':'var(--neg)'}">${P*ND-1>=0?'+':''}${Math.round((P*ND-1)*100)}%</b></div></div>`:''}
  ${same?'<p class="warn">Two legs from the same game. Many books block or reprice same-game legs, and they move together.</p>':''}
  ${weak?`<p class="warn">${weak} leg${weak>1?'s are':' is'} a Pass. Each weak leg drags the whole parlay toward the book's edge.</p>`:''}
  ${vol?'<p class="warn">A leg depends on a game-time injury decision. Wait for the final status if you can.</p>':''}
  ${legs.length>4?'<p class="warn">5+ legs: even good picks rarely all hit. Two or three strong legs is the sweet spot.</p>':''}
- ${legs.length?`<div class="acts">${betLink(legs)}</div><p class="gm" style="margin:0;font-size:13px">Pick Novig or ProphetX. Tapping copies every leg and opens the app. Find each game, tap the lines, and you're set. Prices can differ a little between the two.</p>`:''}
+ ${legs.length?`<div class="acts">${betLink(legs)}</div><p class="gm" style="margin:0;font-size:13px">Pick Novig or ProphetX. Tapping copies every leg and opens the app. Find each game, tap the lines, and you're set. Payouts here assume the app has the same odds shown above. Its price may be better or worse, so check it before you confirm.</p>`:''}
  ${legs.length?`<button class="btn red" id="ticket" style="width:100%;min-height:54px;font-size:18px">Show my ticket (to screenshot)</button>`:''}
  <div class="acts"><button class="btn red" id="auto2">Build best 2-leg</button><button class="btn" id="auto3">Build best 3-leg</button><button class="btn" id="copy">Copy slip</button>${legs.length?'<button class="btn" id="slippic">One picture</button>':''}<button class="btn" id="clear">Clear</button>
  <label class="gm">Stake $ <input id="stake" inputmode="decimal" value="${stake}"></label><label class="gm">Bankroll $ <input id="bank" inputmode="decimal" value="${bank}"></label></div>`;
@@ -1346,7 +1351,7 @@ async function slipPicture(){
  x.fillStyle=NAVY;x.fillRect(0,0,W,headH);
  x.textBaseline='alphabetic';x.font=`italic 800 54px ${BC}`;x.fillStyle='#fff';x.fillText('WIN',pad,78);const ww=x.measureText('WIN').width;x.fillStyle=ORANGE;x.fillText('STREAK',pad+ww,78);
  x.font=`700 30px ${BC}`;x.fillStyle='#ffd27a';x.textAlign='right';x.fillText(n>1?`${n}-LEG PARLAY`:'STRAIGHT BET',W-pad,74);x.textAlign='left';
- const stats=[[bigOdds(D),'Odds'],['$'+stake,'Stake'],[bigMoney(stake*D),'Pays'],[chance(P),'Model hit chance']],sw=(W-pad*2)/4;
+ const stats=[[bigOdds(D),'Odds'],['$'+stake,'Stake'],[bigMoney(stake*(legs.some(b=>b.scan)?D:netD(D,n))),'Pays'],[chance(P),'Model hit chance']],sw=(W-pad*2)/4;
  stats.forEach(([v,l],i)=>{const sx=pad+i*sw;x.fillStyle='#ffffff14';x.fillRect(sx,112,sw-12,116);x.fillStyle='#fff';x.fillText(fitFont(x,v,sw-36,700,44,26,BC),sx+16,178);x.fillStyle='#b9c3d6';x.font=`500 17px ${BR}`;x.fillText(l,sx+16,210)});
  // legs, filled down each column
  legs.forEach((b,i)=>{const col=Math.floor(i/rows),r=i%rows,lx=pad+col*(cw+gap),ly=headH+12+r*rowH,g=G.find(y=>y.id===b.gid)||{};
