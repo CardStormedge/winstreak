@@ -1112,14 +1112,17 @@ function render65(){
  $('#c65').innerHTML=L.length?L.map(b=>`<div class="c65c"><b>${esc(b.label)}</b><span>${esc(gm(b))} · ${when(b.t)}</span><span><b style="font-size:18px;color:#0e9c78">${pct(b.p)}</b> to hit · $10 pays ${money(10*netD(dec(b.odds),1))} after fees</span><button class="btn" data-add="${esc(b.k)}">${slip.has(b.k)?'On slip':'+ Slip'}</button></div>`).join(''):'<p class="gm">Nothing clears 65% with value right now. When none qualify, the honest move is to wait.</p>';
 }
 // The Simulations section: every open game in one picker, plus the next few as one-tap buttons.
-let SIMSEL=null,simHtml='';
+// Big leagues come first, so a pile of small college games can't bury the NFL.
+let SIMSEL=null,simHtml='';const SIMORD=['nfl','nba','ncaaf','nhl','ncaab'];
 function renderSims(){
  const el=$('#simg');if(!el)return;
- const G=games().filter(g=>SIMLG[g.lg]&&isOpen(g)&&R[g.id]).sort((a,b)=>new Date(a.t)-new Date(b.t));
- if(!G.some(g=>g.id===SIMSEL))SIMSEL=G[0]?.id||null;
+ const G=games().filter(g=>SIMLG[g.lg]&&isOpen(g)&&R[g.id]).sort((a,b)=>SIMORD.indexOf(a.lg)-SIMORD.indexOf(b.lg)||new Date(a.t)-new Date(b.t));
+ // Quick picks: the next 24 hours first, then whatever is after that, both in league order.
+ const soon=g=>new Date(g.t)-Date.now()<864e5,Q=[...G.filter(soon),...G.filter(g=>!soon(g))].slice(0,6);
+ if(!G.some(g=>g.id===SIMSEL))SIMSEL=Q[0]?.id||null;
  const nm=g=>`${esc(g.an||g.a)} @ ${esc(g.hn||g.h)}`,lgs=[...new Set(G.map(g=>g.lg))];
  const h=!G.length?`<p class="gm">${LIVE?'No games to simulate right now. Check back when the next ones are posted.':'Simulations load with the live board.'}</p>`:
-  `<label class="ppsel"><span>Choose a game</span><i><select id="simgame">${lgs.map(l=>`<optgroup label="${LGN[l]}">${G.filter(g=>g.lg===l).map(g=>`<option value="${esc(g.id)}" ${g.id===SIMSEL?'selected':''}>${nm(g)} · ${esc(when(g.t))}</option>`).join('')}</optgroup>`).join('')}</select></i></label><button class="vsb simgo" id="simgo"><b>VS</b>Simulate this game</button><div class="simq"><h3>Starting soonest</h3>${G.slice(0,6).map(g=>`<button class="btn" data-sim="${esc(g.id)}" aria-label="Simulate ${esc(g.an||g.a)} at ${esc(g.hn||g.h)}"><b>VS</b><span>${nm(g)}<small>${LGN[g.lg]} · ${esc(when(g.t))}</small></span></button>`).join('')}</div>`;
+  `<label class="ppsel"><span>Choose a game</span><i><select id="simgame">${lgs.map(l=>`<optgroup label="${LGN[l]}">${G.filter(g=>g.lg===l).map(g=>`<option value="${esc(g.id)}" ${g.id===SIMSEL?'selected':''}>${nm(g)} · ${esc(when(g.t))}</option>`).join('')}</optgroup>`).join('')}</select></i></label><button class="vsb simgo" id="simgo"><b>VS</b>Simulate this game</button><div class="simq"><h3>Coming up</h3>${Q.map(g=>`<button class="btn" data-sim="${esc(g.id)}" aria-label="Simulate ${esc(g.an||g.a)} at ${esc(g.hn||g.h)}"><b>VS</b><span>${nm(g)}<small>${LGN[g.lg]} · ${esc(when(g.t))}</small></span></button>`).join('')}</div>`;
  // Only redraw on a real change, so a live update can't close the picker while it's open.
  if(h!==simHtml){simHtml=h;el.innerHTML=h}
 }
