@@ -73,3 +73,11 @@ Without the key, the site works exactly as before.
    (or whatever pro.html shows), then create a Payment Link for each.
 2. Vercel → Environment Variables: `PRO_MONTHLY_URL` and `PRO_YEARLY_URL` = those two links. Redeploy.
 Until then, "Get Pro" shows a note that every Pro feature is free during launch, with a way to email you.
+
+## Player props
+
+`api/props.js` gathers one NFL or NBA game's prop lines, rosters and game logs from ESPN. It uses no Odds API credits. `lib/props.js` does the math.
+
+- The Over chance starts from the two-sided price with the juice removed, then moves at most 6 points toward how often the player clears the line in his own games.
+- NBA lines come with prices. NFL lines don't, so a price is only judged after the user types the one in their app.
+- Props stay out of the automatic tickets and the launch log until they have a graded record.
