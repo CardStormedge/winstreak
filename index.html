@@ -830,7 +830,7 @@ function renderLaunch(){
  // Every ticket uses only games no other ticket has touched, so one bad game can sink at most one ticket.
  // If a ticket can't reach its payout from the games left, it may stack legs within one of those games; if that still isn't enough, the ticket is skipped.
  const skipped=[];
- LT=LAUNCH.map(t=>{let r=null,loose=0;for(const [me,mu] of [[0,multi],[0,true],[-.025,multi],[-.025,true]]){r=buildTarget(t.x,me,ids,mu,used,true);if(r){loose=me<0?1:0;break}}if(!r){skipped.push(t.n);return null}
+ LT=LAUNCH.map(t=>{let r=null,loose=0;for(const [me,mu] of [[0,multi],[0,true],[-.025,multi],[-.025,true],...(t.x>=500?[[-.05,multi],[-.05,true]]:[])]){r=buildTarget(t.x,me,ids,mu,used,true);if(r){loose=me<0?1:0;break}}if(!r){skipped.push(t.n);return null}
   r.legs.sort(byT);r.legs.forEach(b=>{used.k[b.k]=(used.k[b.k]||0)+1;used.g[b.gid]=(used.g[b.gid]||0)+1});return{...t,...r,loose}}).filter(Boolean);
  if(LIVE&&tn&&LT.length)try{launchSave(LT)}catch(e){console.error(e)}
  LT.forEach(t=>{t.sharedG=new Set(t.legs.filter(b=>LT.some(o=>o!==t&&o.legs.some(x=>x.gid===b.gid))).map(b=>b.gid)).size});
