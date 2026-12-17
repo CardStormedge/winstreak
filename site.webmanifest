@@ -1,0 +1,14 @@
+{
+  "name": "WinStreak",
+  "short_name": "WinStreak",
+  "description": "Smarter bets. Every game.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#120b3a",
+  "theme_color": "#120b3a",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
