@@ -401,7 +401,7 @@ h1,h2{font-weight:800;font-style:italic}
 @keyframes bolt{0%,93%,100%{opacity:0}94%{opacity:.35}95%{opacity:.05}96.5%{opacity:.28}98%{opacity:0}}
 :root[data-sky=day]:is([data-wx=rain],[data-wx=storm]) .rain,:root[data-sky=day][data-wx=snow] .snow,:root[data-sky=day][data-wx=fog] .haze,:root[data-sky=day][data-wx=storm] .flash{display:block}
 .wx{display:inline-flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap}.wx b{font-weight:700}
-.wx svg{width:20px;height:20px;flex:none}@media(max-width:1500px){.wx .wc,.wx .wl{display:none}.skyb span{display:none}.skyb{padding:0 12px}}@media(max-width:600px){.skyb span{display:inline}}@media(max-width:600px){.wx{font-size:13px}}
+.wx svg{width:20px;height:20px;flex:none}@media(max-width:1500px){.wx .wc,.wx .wl{display:none}.skyb{padding:0 12px}}@media(max-width:600px){.skyb span{display:inline}}@media(max-width:600px){.wx{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.cloud,.rain,.snow{animation:none}.flash{display:none!important}.k1{transform:translateX(5vw)}.k2{transform:translateX(55vw)}.k3{transform:translateX(20vw)}.k4{transform:translateX(65vw)}.k5{transform:translateX(35vw)}.k6{transform:translateX(-10vw)}.k7{transform:translateX(45vw)}.k8{transform:translateX(10vw)}}
 /* parlays by start time */
 .slots{padding-top:26px}.slots h2{font-size:clamp(26px,3.4vw,34px)}.slsub{color:var(--mute);margin:6px 0 14px}
@@ -421,6 +421,9 @@ h1,h2{font-weight:800;font-style:italic}
 :root[data-sky=day] .slp{box-shadow:0 8px 24px rgba(10,95,134,.12)}
 @media(max-width:600px){.sltabs{grid-template-columns:1fr 1fr}}
 .skyb{display:inline-flex;align-items:center;gap:8px}.skyb svg{width:20px;height:20px;flex:none}
+/* The button shows the mode it switches to: night sky on the light page, bright sky on the dark page. */
+.strip .stat .skyb{background:linear-gradient(180deg,#e3f5ff,#a9defa);border-color:#fff;color:#0b2a3a;font-weight:700}.skyb svg{width:22px;height:22px}.strip .skyb svg *{stroke:#b45309;fill:#fbbf24}
+:root[data-sky=day] .strip .stat .skyb{background:linear-gradient(180deg,#1b2458,#0a0f2c);border-color:#0a0f2c;color:#fff}:root[data-sky=day] .strip .skyb svg *{stroke:#ffe27a;fill:#ffe27a}
 .warp{position:fixed;inset:0;z-index:100;pointer-events:none;opacity:0;overflow:hidden}
 .warp.up{background:linear-gradient(180deg,#04050d 0%,#0b1033 35%,#4aa3d8 70%,#bfe7f7 100%);background-size:100% 300%;animation:warpfade 1.5s ease forwards,climb 1.5s ease-in forwards}
 .warp.down{background:linear-gradient(180deg,#bfe7f7 0%,#4aa3d8 30%,#0b1033 65%,#04050d 100%);background-size:100% 300%;animation:warpfade 1.5s ease forwards,fall 1.5s ease-in forwards}
