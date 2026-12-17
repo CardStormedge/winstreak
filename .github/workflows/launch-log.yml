@@ -2,9 +2,12 @@ name: Launch log
 # Every day: save today's five launch tickets and grade earlier days, then commit data/launch-log.*
 on:
   schedule:
-    - cron: '0 16 * * *'   # 10 AM Central (11 AM during daylight time): before the first kickoff or tip
-    - cron: '30 11 * * *'  # 5:30 AM Central: grades last night's late games
+    - cron: '17 15 * * *'  # 9:17 AM Central (10:17 during daylight time): before the first kickoff or tip. Off the hour, since GitHub delays :00 runs
+    - cron: '37 11 * * *'  # 5:37 AM Central: grades last night's late games
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/launch-log.yml', 'scripts/launch-log.mjs']
 permissions:
   contents: write
 jobs:
@@ -18,7 +21,7 @@ jobs:
       - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
       - run: node scripts/launch-log.mjs
         env:
-          GRADE_ONLY: ${{ github.event.schedule == '30 11 * * *' && '1' || '' }}
+          GRADE_ONLY: ${{ github.event.schedule == '37 11 * * *' && '1' || '' }}
       - name: Commit results
         run: |
           git config user.name "winstreak-bot"
