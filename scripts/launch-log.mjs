@@ -1,3 +1,4 @@
+// Daily launch-ticket logger for WinStreak.
 // Saves WinStreak's daily launch tickets (Liftoff → Moonshot) and grades past days at $10 each.
 // Runs in GitHub Actions (see .github/workflows/launch-log.yml): opens winstreak.now in a headless
 // browser on Central time, lets the page build and grade the tickets, and writes the result to
