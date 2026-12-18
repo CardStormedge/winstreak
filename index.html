@@ -1436,9 +1436,34 @@ const b64u={to:u=>{let s='';u.forEach(c=>s+=String.fromCharCode(c));return btoa(
 async function zip(str,inv){const data=inv?str:new TextEncoder().encode(str);if(!window.CompressionStream)return inv?new TextDecoder().decode(data):data;
  const cs=inv?new DecompressionStream('deflate-raw'):new CompressionStream('deflate-raw');const out=new Response(new Blob([data]).stream().pipeThrough(cs));const buf=new Uint8Array(await out.arrayBuffer());return inv?new TextDecoder().decode(buf):buf}
 const slim=b=>{const o={};['k','gid','t','lg','type','side','line','odds','label','missing','scan','man'].forEach(f=>{if(b[f]!=null)o[f]=b[f]});o.p=Math.round((b.p||.5)*1000)/1000;if(b.prop){const{player,jersey,stat,line,side,odds,adj,team,pos}=b.prop;o.prop={player,jersey,stat,line,side,odds,adj:adj||0,team,pos,note:''}}return o};
-async function syncLink(){const T=tracked().map(t=>({n:t.n,st:t.st,pay:t.pay,legs:t.legs,snap:Object.fromEntries(t.legs.map(k=>[k,BETS[k]||t.snap?.[k]]).filter(x=>x[1]).map(([k,b])=>[k,slim(b)]))}));
- const z=window.CompressionStream?'z':'p';return `${location.origin}${location.pathname}#sync=${z}${b64u.to(await zip(JSON.stringify(T)))}`}
-async function importSync(){const m=location.hash.match(/^#sync=([zp])(.+)$/);if(!m)return;
+
+// ---- Auto-sync: tracked tickets follow the person across their own devices ----
+// Each browser gets a random sync id; the "Send to my phone" link carries it, so once two devices share
+// one id, every track, untrack and grade is saved to /api/sync and pulled by the other device.
+const SYNC={id:store.get('eb-sid',null),on:true,t:0,busy:0};
+const newSid=()=>{const a=new Uint8Array(18);crypto.getRandomValues(a);return b64u.to(a)};
+const tkey=t=>t.id||(t.n+'|'+(t.legs||[]).join(','));
+function syncDel(){return store.get('eb-trkdel',{})}
+(function(){const set0=store.set;store.set=function(k,v){if(k==='eb-track'){try{const before=(store.get('eb-track',null)||[]).map(tkey),after=new Set((v||[]).map(tkey)),del=syncDel();let ch=0;before.forEach(x=>{if(!after.has(x)){del[x]=Date.now();ch=1}});if(ch)set0.call(store,'eb-trkdel',del)}catch(e){}set0.call(store,k,v);syncPush()}else set0.call(store,k,v)}})();
+function syncPush(){if(!SYNC.on)return;clearTimeout(SYNC.t);SYNC.t=setTimeout(async()=>{
+ if(!SYNC.id){SYNC.id=newSid();store.set('eb-sid',SYNC.id)}
+ const T=(store.get('eb-track',null)||[]).map(t=>{const{img,...rest}=t;return rest});
+ try{const r=await fetch('/api/sync?id='+SYNC.id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({tickets:T,del:syncDel()})});if(r.status===501)SYNC.on=false}catch(e){}},1200)}
+async function syncPull(){if(!SYNC.on||!SYNC.id||SYNC.busy||location.protocol==='file:')return;SYNC.busy=1;
+ try{const r=await fetch('/api/sync?id='+SYNC.id,{cache:'no-store'});if(r.status===501){SYNC.on=false;return}if(!r.ok)return;
+  const R=await r.json(),del={...syncDel(),...(R.del||{})},L=store.get('eb-track',null)||[],have=new Set(L.map(tkey));
+  let ch=0;const merged=L.filter(t=>{if(del[tkey(t)]){ch=1;return false}return true});
+  (R.tickets||[]).forEach(t=>{const k=tkey(t);if(!have.has(k)&&!del[k]){merged.push(t);ch=1}});
+  localStorage.setItem('eb-trkdel',JSON.stringify(del));
+  if(ch){localStorage.setItem('eb-track',JSON.stringify(merged));render()}
+  // Anything this device has that the server doesn't: send it up.
+  const srv=new Set((R.tickets||[]).map(tkey));if(merged.some(t=>!srv.has(tkey(t))))syncPush();
+ }catch(e){}finally{SYNC.busy=0}}
+setInterval(syncPull,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncPull()});
+async function syncLink(){if(!SYNC.id){SYNC.id=newSid();store.set('eb-sid',SYNC.id);syncPush()}const T=tracked().map(t=>({n:t.n,st:t.st,pay:t.pay,legs:t.legs,snap:Object.fromEntries(t.legs.map(k=>[k,BETS[k]||t.snap?.[k]]).filter(x=>x[1]).map(([k,b])=>[k,slim(b)]))}));
+ const z=window.CompressionStream?'z':'p';return `${location.origin}${location.pathname}#sync=${z}${b64u.to(await zip(JSON.stringify(T)))}&sid=${SYNC.id}`}
+async function importSync(){const m=location.hash.match(/^#sync=([zp])([^&]+)(?:&sid=([A-Za-z0-9_-]{20,64}))?$/);if(!m)return;
+ if(m[3]&&m[3]!==SYNC.id){SYNC.id=m[3];store.set('eb-sid',m[3]);setTimeout(()=>{syncPull();toast('This device is now linked. Tickets you track on either one show up on both.')},1500)}
  try{const raw=b64u.from(m[2]),json=m[1]==='z'?await zip(raw,1):new TextDecoder().decode(raw),inc=JSON.parse(json),T=store.get('eb-track',null)||[];
   if(!confirm(`This link has ${inc.length} tracked ticket${inc.length>1?'s':''} from another device. Add ${inc.length>1?'them':'it'} to this phone's Live tracker?\n\nTap Cancel if these aren't your bets.`)){history.replaceState(null,'',location.pathname);return}
   let add=0;inc.forEach(t=>{const sig=t.n+'|'+t.legs.join(',');if(!T.some(x=>x.n+'|'+x.legs.join(',')===sig)){T.push(t);add++}});
@@ -1581,6 +1606,7 @@ document.addEventListener('change',e=>{if(e.target.id==='scanf')scanFile(e.targe
 
 render();
 importSync();
+setTimeout(syncPull,2500);
 goLive();
 let lastFull=Date.now();setInterval(()=>{if(!LIVE)return;const inPlay=BASE.some(g=>g.state==='in');if(inPlay||Date.now()-lastFull>180000){lastFull=Date.now();goLive()}},60*1000);
 // ---- Real local weather for the day sky ----
