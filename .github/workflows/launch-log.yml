@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/launch-log.yml', 'scripts/launch-log.mjs']
+    paths: ['.github/workflows/launch-log.yml', 'scripts/launch-log.mjs', 'data/run-now.txt']
 permissions:
   contents: write
 jobs:
