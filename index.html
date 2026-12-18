@@ -849,6 +849,11 @@ function buildPlans(ids){
   full:mk('Full send','Moonshot',[[S(top[0]),15],[S(top[1]),15],[S(top[2]),10],[S(top[3]),10],[Pp('Best Value 3'),15],[L('Liftoff'),10],[L('Over the Moon'),10],[L('Shooting Star'),5],[L('Moonshot'),10]])
  };
 }
+const LOCKB={};
+function lockSt(b){const g=games().find(x=>x.id===b.gid)||OLDG[b.gid];if(b.res)return{st:b.res,x:{}};if(!g)return{st:'pre',x:{}};try{return{st:legLive(b,g).st,x:legLive(b,g)}}catch(e){return{st:'pre',x:{}}}}
+const lockIc=b=>({won:'✅',lost:'❌',push:'➖',up:'🟢',down:'🟠'}[lockSt(b).st]||'⏳');
+function lockSum(t){const S=t.legs.map(b=>lockSt(b).st),w=S.filter(x=>x==='won'||x==='push').length,l=S.filter(x=>x==='lost').length,lv=S.filter(x=>x==='up'||x==='down').length;
+ return `<div class="ltm" style="font-weight:700;color:${l?'var(--neg)':w===S.length?'var(--pos)':'inherit'}">${l?'❌ Busted · ':w===S.length?'💰 Cashed · ':''}✅ ${w} won · ❌ ${l} lost · ${lv?`🟢 ${lv} live · `:''}⏳ ${S.length-w-l-lv} to go</div>`}
 function renderLaunch(){
  const G=games(),todayG=G.filter(g=>OPENIDS.has(g.id)&&isToday(g.t)),liveG=G.filter(g=>g.state==='in'&&isToday(g.t));
  let ids=scopeIds(),note='';
@@ -861,6 +866,13 @@ function renderLaunch(){
  LT=LAUNCH.map(t=>{let r=null,loose=0;for(const [me,mu] of [[0,multi],[0,true],[-.025,multi],[-.025,true],...(t.x>=500?[[-.05,multi],[-.05,true]]:[])]){r=buildTarget(t.x,me,ids,mu,used,true);if(r){loose=me<0?1:0;break}}if(!r){skipped.push(t.n);return null}
   r.legs.sort(byT);r.legs.forEach(b=>{used.k[b.k]=(used.k[b.k]||0)+1;used.g[b.gid]=(used.g[b.gid]||0)+1});return{...t,...r,loose}}).filter(Boolean);
  if(LIVE&&tn&&LT.length)try{launchSave(LT)}catch(e){console.error(e)}
+ // Lock: once today's five are saved, show those same tickets all day, even after their games start.
+ const lockD=scopeSel==='tonight'&&store.get('eb-launch',{})[llDay()];let locked=null;
+ if(lockD&&lockD.tickets?.length){
+  locked=lockD.at;skipped.length=0;
+  LT=lockD.tickets.map(s=>{const t=LAUNCH.find(x=>x.n===s.n)||{n:s.n},legs=s.legs.map(b=>({...b})).sort(byT);legs.forEach(b=>{if(!BETS[b.k])LOCKB[b.k]=b});
+   return{...t,legs,D:legs.reduce((m,b)=>m*dec(b.odds),1),P:legs.reduce((m,b)=>m*(b.p||.5),1),loose:0}});
+ }
  LT.forEach(t=>{t.sharedG=new Set(t.legs.filter(b=>LT.some(o=>o!==t&&o.legs.some(x=>x.gid===b.gid))).map(b=>b.gid)).size});
  const day=new Date().toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'}),nm={nfl:'NFL',nba:'NBA',ncaaf:'college football',ncaab:'college hoops',nhl:'NHL',mlb:'MLB'};
  const cnt={};todayG.forEach(g=>cnt[g.lg]=(cnt[g.lg]||0)+1);
@@ -868,6 +880,7 @@ function renderLaunch(){
  const first=todayG.map(g=>new Date(g.t)).sort((a,b)=>a-b)[0];
  $('#tonite').innerHTML=todayG.length?`🚀 You've got <b>${todayG.length} game${todayG.length>1?'s':''} today</b> to win some: ${esc(list)}.${first?` First one starts ${esc(first.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))}.`:''}${liveG.length?` ${liveG.length} already live.`:''} Let's go to the moon.`:'';
  $('#ltitle').innerHTML=scopeSel==='tonight'&&todayG.length?`Tonight's the night: <b>${esc(day)}</b>`:`This week's launch card <b>${esc(day)}</b>`;
+ if(locked)note=`Locked in at ${locked} today. These are the same ${LT.length} tickets all day, so they match what you bet. Scores update on each leg.`;
  $('#lsub').textContent=note||(LT.length?`${LT.length} ticket${LT.length>1?'s':''} built from ${ids.size} ${scopeSel==='tonight'&&todayG.length?"of today's":'open'} games, from Liftoff to Moonshot. Pick one ticket or a few.`:'Not enough value on the board right now to build a launch card. Check back after the next refresh.');
  if(skipped.length&&LT.length)$('#lsub').textContent+=` ${skipped.join(', ')} ${skipped.length>1?'were':'was'} left off: every ticket gets its own games, and there aren't enough games left to build ${skipped.length>1?'them':'it'} without sharing.`;
  else if(scopeSel==='tonight'&&todayG.length&&LT.length<LAUNCH.length)$('#lsub').textContent+=` The biggest payouts need more games than today has. Tap "This week" for those.`;
@@ -875,7 +888,7 @@ function renderLaunch(){
  $('#lt').innerHTML=LT.map((t,i)=>`<div class="ltc lt-${t.n.toLowerCase().replace(/\s+/g,'')}">${orb(t.n)}<div class="ltn">${esc(t.n)}</div>
   <div class="ltk">Bet $${t.st||10} to win</div><div class="ltx">${money((t.st||10)*netD(t.D,t.legs.length))}</div>${t.loose?'<div class="ltm" style="color:#ffc531">Big swing: includes fair-price legs, not just edges</div>':''}
   <div class="ltm">${esc([...new Set(t.legs.map(b=>({nfl:'NFL',nba:'NBA',ncaab:'College hoops',ncaaf:'College football',nhl:'NHL',mlb:'MLB'}[b.lg]||b.lg)))].join(' + '))}</div><div class="ltm">${t.sharedG?`⚠ Shares ${t.sharedG} game${t.sharedG>1?'s':''} with other tickets`:'✓ No games shared with the other tickets'}</div><div class="ltm">${t.legs.length} legs · ${amer(t.D)} · hits about 1 in ${Math.max(1,Math.round(1/t.P)).toLocaleString()}</div>
-  <details><summary>See the ${t.legs.length} legs</summary><ol>${t.legs.map(b=>`<li>${esc(b.label)}${b.type!=='ML'?' ('+fA(b.odds)+')':''} <small>· ${esc(gm(b))} · ${when(b.t)}</small><div class="win1">${esc(toWin(b))}</div><div class="why1">${esc(whyLeg(b))}</div></li>`).join('')}</ol></details>
+  ${locked?lockSum(t):''}<details><summary>See the ${t.legs.length} legs</summary><ol>${t.legs.map(b=>`<li>${locked?lockIc(b)+' ':''}${esc(b.label)}${b.type!=='ML'?' ('+fA(b.odds)+')':''} <small>· ${esc(gm(b))} · ${when(b.t)}</small>${locked&&lockSt(b).x.score?`<div class="win1"><b>${esc(lockSt(b).x.clk||'')}</b> ${esc(lockSt(b).x.score)} · ${esc(lockSt(b).x.txt)}</div>`:''}<div class="win1">${esc(toWin(b))}</div><div class="why1">${esc(whyLeg(b))}</div></li>`).join('')}</ol></details>
   <div class="duo"><button class="btn" data-ltk="${i}">Show ticket</button>${betLink(t.legs,t.n)}</div></div>`).join('');
  const P=buildPlans(ids)[planSel];
  document.querySelectorAll('[data-plan]').forEach(b=>{b.classList.toggle('on',b.dataset.plan===planSel);b.setAttribute('aria-pressed',b.dataset.plan===planSel)});
@@ -938,10 +951,10 @@ function whyLeg(b){
 }
 function safeRender(){try{render()}catch(e){console.error('render failed',e)}}
 function showTicket(){
- const legs=[...slip].map(k=>BETS[k]).filter(Boolean).sort(byT);if(!legs.length){toast('Add bets to your slip first');return}
+ const legs=[...slip].map(k=>BETS[k]||LOCKB[k]).filter(Boolean).sort(byT);if(!legs.length){toast('Add bets to your slip first');return}
  const G=games(),D=legs.reduce((m,b)=>m*dec(b.odds),1),stake=store.get('eb-stake',10);
  const hl=t=>`<b style="background:var(--gold);color:#2b1700;padding:2px 8px;border-radius:6px;white-space:nowrap">${esc(t)}</b>`;
- const row=(b,i)=>{const g=G.find(x=>x.id===b.gid)||{},A=g.an||g.a,H=g.hn||g.h,nm=c=>c===g.h?H:c===g.a?A:c,team=nm(b.side);
+ const row=(b,i)=>{const g=G.find(x=>x.id===b.gid)||{},gp=String(b.game||'').split(' @ '),A=g.an||g.a||gp[0]||'',H=g.hn||g.h||gp[1]||'',nm=c=>c===g.h?H:c===g.a?A:c,team=nm(b.side);
   let how;
   if(b.type==='Prop'){const pr=b.prop,S=STAT[pr.stat];how=`Under <b>PLAYER PROPS</b> → ${esc(pr.player)} ${S.l} → tap ${hl(pr.stat==='anyTD'?'Anytime TD '+fA(pr.odds):pr.side+' '+pr.line+(b.est?'':' ('+fA(pr.odds)+')'))}`}
   else{const col=b.type==='Spread'?'SPREAD':b.type==='Total'?'TOTAL':'MONEYLINE';
@@ -951,7 +964,7 @@ function showTicket(){
   return `${head}<li style="padding:12px 0;border-bottom:1px solid var(--line)"><div style="font:700 22px/1.1 'Barlow Condensed',sans-serif">${i+1}. ${esc(A)} @ ${esc(H)}</div><div class="gm">${esc(g.lg?.toUpperCase()||'')} · ${when(b.t)}</div><div style="margin-top:6px;font-size:17px">${how}</div><div class="win1"><b>To win:</b> ${esc(toWin(b))}</div><div class="why1"><b>Why:</b> ${esc(whyLeg(b))}</div></li>`};
  const sameG=new Set(legs.map(b=>b.gid)).size<legs.length;
  const foot=`${sameG?'Some legs are from the same game, so your app may pay less than shown here. ':''}Find each game in the app and add every leg${legs.length>1?' to one parlay (some apps call it a combo)':''}, enter $${stake}, then review the price before you confirm. Prices move, so take the leg only if it's still at or better than the number here.`;
- $('#kbox').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>My ticket</h2><span class="lg">${legs.length>1?legs.length+'-LEG PARLAY':'STRAIGHT BET'}</span></div>
+ $('#kbox').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>${esc(curTk)}</h2><span class="lg">${legs.length>1?legs.length+'-LEG PARLAY':'STRAIGHT BET'}</span></div>
  <p class="gm" style="margin:0">Screenshot this or save it as one picture, open your app, and add each leg.${legs.length>2?` <b>Scroll down to see all ${legs.length} legs ↓</b>`:''}</p>
  <ol style="list-style:none;margin:0;padding:0">${legs.map(row).join('')}</ol>
  <div class="kv"><div><b>${amer(D)}</b><span>Odds</span></div><div><b>$${stake}</b><span>Stake</span></div><div><b>${money(stake*netD(D,legs.length))}</b><span>Pays after fees</span></div></div>
@@ -1029,6 +1042,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  else if(t.id==='ptreset'){if(!PRESET){PRESET=1;renderPaper();setTimeout(()=>{PRESET=0;renderPaper()},4000)}else{PRESET=0;store.set('eb-paper',[]);const T=tracked();T.forEach(x=>{delete x.res;delete x.done});if(store.get('eb-track',null))store.set('eb-track',T);renderPaper();toast('Paper test cleared.')}}});
 // ---- Launch log: save each day's five launch tickets once, grade them at $10 each ----
 const LL_STAKE=10,llDay=()=>new Date().toLocaleDateString('en-CA'),OLDG={},LLFETCH=new Set();let LLBUSY=0;
+async function launchPull(){try{const r=await fetch('/data/launch-log.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const S=await r.json(),D=store.get('eb-launch',{});let ch=0;
+ Object.entries(S).forEach(([d,v])=>{if(v&&v.tickets?.length&&(!D[d]||JSON.stringify(D[d].tickets.map(t=>t.legs.map(b=>b.k)))!==JSON.stringify(v.tickets.map(t=>t.legs.map(b=>b.k))))){D[d]=v;ch=1}});
+ if(ch){store.set('eb-launch',D);try{renderLaunch();renderLaunchLog()}catch(e){}}}catch(e){}}
 function launchSave(LT){
  const D=store.get('eb-launch',{}),day=llDay();if(D[day])return;
  D[day]={at:new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}),tickets:LT.map(t=>({n:t.n,legs:t.legs.map(b=>JSON.parse(JSON.stringify(b)))}))};
@@ -1398,7 +1414,7 @@ document.addEventListener('click',e=>{
  else if(t.dataset.scope){scopeSel=t.dataset.scope;store.set('eb-scope',scopeSel);render()}
  else if(t.dataset.kclose){$('#km').classList.remove('on')}
  else if(t.id==='ticket'){curTk='My ticket';showTicket()}
- else if(t.id==='trackit'){const T=tracked();T.unshift({id:'t'+Date.now(),n:curTk,legs:[...slip],st:store.get('eb-stake',10),snap:Object.fromEntries([...slip].filter(k=>BETS[k]).map(k=>[k,JSON.parse(JSON.stringify(BETS[k]))]))});store.set('eb-track',T);if(SIM?.current())slip.clear();render();$('#km').classList.remove('on');SIM?.close();toast('Tracking it. See Live tracker at the top.');scrollTo({top:0,behavior:'smooth'})}
+ else if(t.id==='trackit'){const T=tracked();T.unshift({id:'t'+Date.now(),n:curTk,legs:[...slip],st:store.get('eb-stake',10),snap:Object.fromEntries([...slip].filter(k=>BETS[k]||LOCKB[k]).map(k=>[k,JSON.parse(JSON.stringify(BETS[k]||LOCKB[k]))]))});store.set('eb-track',T);if(SIM?.current())slip.clear();render();$('#km').classList.remove('on');SIM?.close();toast('Tracking it. See Live tracker at the top.');scrollTo({top:0,behavior:'smooth'})}
  else if(t.id==='alerts'){try{if(!window.Notification){toast('This browser can\'t do pop-up alerts. You\'ll still see flashes and banners here.')}else Notification.requestPermission().then(r=>toast(r==='granted'?'Alerts on. You\'ll get a pop-up when a leg wins or loses.':'Alerts blocked. Flashes and banners still show on this page.'))}catch(e){}}
  else if(t.dataset.pend){const P=store.get('eb-pend',null);localStorage.removeItem('eb-pend');if(P&&t.dataset.pend==='yes'){const r=autoTrack(P.keys,P.n,P.bk);toast(r===true?'Tracking it. Good luck.':'Already in your Live tracker.')}render()}
  else if(t.dataset.untrack){const T=tracked();T.splice(+t.dataset.untrack,1);store.set('eb-track',T);render()}
@@ -1606,7 +1622,7 @@ document.addEventListener('change',e=>{if(e.target.id==='scanf')scanFile(e.targe
 
 render();
 importSync();
-setTimeout(syncPull,2500);
+setTimeout(syncPull,2500);launchPull();setInterval(launchPull,10*60e3);
 goLive();
 let lastFull=Date.now();setInterval(()=>{if(!LIVE)return;const inPlay=BASE.some(g=>g.state==='in');if(inPlay||Date.now()-lastFull>180000){lastFull=Date.now();goLive()}},60*1000);
 // ---- Real local weather for the day sky ----
