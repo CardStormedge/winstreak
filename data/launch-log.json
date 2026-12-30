@@ -9720,7 +9720,8 @@
       "mvm": 10.136155204535669,
       "t": "2026-12-29T22:30Z",
       "lg": "ncaaf",
-      "stake": 0.005953491324787215
+      "stake": 0.005953491324787215,
+      "res": "won"
      },
      {
       "type": "ML",
@@ -9750,7 +9751,8 @@
       "mvm": 0,
       "t": "2026-12-30T01:00Z",
       "lg": "nhl",
-      "stake": 0.03
+      "stake": 0.03,
+      "res": "won"
      },
      {
       "type": "ML",
@@ -9780,7 +9782,8 @@
       "mvm": 0,
       "t": "2026-12-30T01:00Z",
       "lg": "nhl",
-      "stake": 0.03
+      "stake": 0.03,
+      "res": "lost"
      },
      {
       "type": "ML",
@@ -9809,7 +9812,8 @@
       "mvm": 0.45818729682936343,
       "t": "2026-12-30T03:00Z",
       "lg": "nba",
-      "stake": 0.0009086476597466018
+      "stake": 0.0009086476597466018,
+      "res": "lost"
      }
     ]
    },
@@ -9844,7 +9848,8 @@
       "mvm": 12.165855707035302,
       "t": "2026-12-29T23:00Z",
       "lg": "ncaab",
-      "stake": 0.006395206974639188
+      "stake": 0.006395206974639188,
+      "res": "won"
      },
      {
       "type": "ML",
@@ -9873,7 +9878,8 @@
       "mvm": 0,
       "t": "2026-12-30T00:00Z",
       "lg": "nhl",
-      "stake": 0.03
+      "stake": 0.03,
+      "res": "lost"
      },
      {
       "type": "ML",
@@ -9903,7 +9909,8 @@
       "mvm": 0,
       "t": "2026-12-30T00:00Z",
       "lg": "nhl",
-      "stake": 0.03
+      "stake": 0.03,
+      "res": "won"
      },
      {
       "type": "Spread",
@@ -9933,7 +9940,8 @@
       "mvm": 20.165855707035302,
       "t": "2026-12-30T01:00Z",
       "lg": "ncaab",
-      "stake": 0.006395206974639188
+      "stake": 0.006395206974639188,
+      "res": "won"
      },
      {
       "type": "Spread",
@@ -9963,7 +9971,8 @@
       "mvm": 9.165855707035302,
       "t": "2026-12-30T01:00Z",
       "lg": "ncaab",
-      "stake": 0.0056438539581612195
+      "stake": 0.0056438539581612195,
+      "res": "won"
      },
      {
       "type": "Spread",
@@ -9993,7 +10002,8 @@
       "mvm": 10.00193201840175,
       "t": "2026-12-30T01:00Z",
       "lg": "ncaab",
-      "stake": 0.006395206974639188
+      "stake": 0.006395206974639188,
+      "res": "lost"
      },
      {
       "type": "Spread",
@@ -10023,7 +10033,8 @@
       "mvm": 12.165855707035302,
       "t": "2026-12-30T01:30Z",
       "lg": "ncaab",
-      "stake": 0.006395206974639188
+      "stake": 0.006395206974639188,
+      "res": "lost"
      }
     ]
    },
@@ -10055,7 +10066,8 @@
       "mvm": 0,
       "t": "2026-12-30T00:00Z",
       "lg": "nhl",
-      "stake": 0
+      "stake": 0,
+      "res": "won"
      },
      {
       "type": "Total",
@@ -10083,7 +10095,8 @@
       "mvm": 0,
       "t": "2026-12-30T00:00Z",
       "lg": "nhl",
-      "stake": 0
+      "stake": 0,
+      "res": "lost"
      },
      {
       "type": "ML",
@@ -10113,7 +10126,8 @@
       "mvm": 2.230910458574934,
       "t": "2026-12-30T00:00Z",
       "lg": "nba",
-      "stake": 0
+      "stake": 0,
+      "res": "lost"
      },
      {
       "type": "Spread",
@@ -10143,7 +10157,8 @@
       "mvm": 8.165855707035302,
       "t": "2026-12-30T00:00Z",
       "lg": "ncaab",
-      "stake": 0.0032282213095828614
+      "stake": 0.0032282213095828614,
+      "res": "lost"
      },
      {
       "type": "Spread",
@@ -10173,7 +10188,8 @@
       "mvm": 8.165855707035302,
       "t": "2026-12-30T01:00Z",
       "lg": "ncaab",
-      "stake": 0.0032282213095828614
+      "stake": 0.0032282213095828614,
+      "res": "won"
      },
      {
       "type": "Total",
@@ -10203,7 +10219,8 @@
       "mvm": 0.1219962535434913,
       "t": "2026-12-30T01:00Z",
       "lg": "nba",
-      "stake": 0
+      "stake": 0,
+      "res": "lost"
      },
      {
       "type": "ML",
@@ -10230,7 +10247,8 @@
       "mvm": 0.09325976070743991,
       "t": "2026-12-30T02:00Z",
       "lg": "ncaaf",
-      "stake": 0
+      "stake": 0,
+      "res": "lost"
      }
     ]
    },
@@ -10265,7 +10283,8 @@
       "mvm": 5.894806600207023,
       "t": "2026-12-29T23:30Z",
       "lg": "ncaab",
-      "stake": 0
+      "stake": 0,
+      "res": "won"
      },
      {
       "type": "Spread",
@@ -10295,7 +10314,8 @@
       "mvm": 7.3048104950872705,
       "t": "2026-12-30T00:00Z",
       "lg": "ncaab",
-      "stake": 0.001142395007774443
+      "stake": 0.001142395007774443,
+      "res": "won"
      },
      {
       "type": "Spread",
@@ -10326,7 +10346,8 @@
       "mvm": 1.6879985830297581,
       "t": "2026-12-30T00:00Z",
       "lg": "nba",
-      "stake": 0
+      "stake": 0,
+      "res": "lost"
      },
      {
       "type": "Spread",
@@ -10356,7 +10377,8 @@
       "mvm": 8.165855707035302,
       "t": "2026-12-30T01:00Z",
       "lg": "ncaab",
-      "stake": 0.0032282213095828614
+      "stake": 0.0032282213095828614,
+      "res": "lost"
      },
      {
       "type": "Spread",
@@ -10386,7 +10408,8 @@
       "mvm": 5.7107773666180215,
       "t": "2026-12-30T02:00Z",
       "lg": "ncaab",
-      "stake": 0
+      "stake": 0,
+      "res": "won"
      },
      {
       "type": "Total",
@@ -10414,7 +10437,8 @@
       "mvm": 0,
       "t": "2026-12-30T02:00Z",
       "lg": "nhl",
-      "stake": 0
+      "stake": 0,
+      "res": "lost"
      },
      {
       "type": "Total",
@@ -10442,7 +10466,8 @@
       "mvm": 0,
       "t": "2026-12-30T02:00Z",
       "lg": "nhl",
-      "stake": 0
+      "stake": 0,
+      "res": "lost"
      },
      {
       "type": "Total",
@@ -10470,7 +10495,8 @@
       "mvm": 0,
       "t": "2026-12-30T02:40Z",
       "lg": "nhl",
-      "stake": 0
+      "stake": 0,
+      "res": "won"
      },
      {
       "type": "Spread",
@@ -10501,7 +10527,8 @@
       "mvm": 1.4581872968293634,
       "t": "2026-12-30T03:00Z",
       "lg": "nba",
-      "stake": 0
+      "stake": 0,
+      "res": "lost"
      },
      {
       "type": "ML",
@@ -10531,7 +10558,8 @@
       "mvm": 1.9589190065633435,
       "t": "2026-12-30T03:30Z",
       "lg": "nba",
-      "stake": 0
+      "stake": 0,
+      "res": "lost"
      }
     ]
    },
@@ -10566,7 +10594,8 @@
       "mvm": 5.125542053009664,
       "t": "2026-12-29T23:00Z",
       "lg": "ncaab",
-      "stake": 0
+      "stake": 0,
+      "res": "lost"
      },
      {
       "type": "ML",
@@ -10593,7 +10622,8 @@
       "mvm": 1.533712311139734,
       "t": "2026-12-29T23:00Z",
       "lg": "ncaab",
-      "stake": 0
+      "stake": 0,
+      "res": "lost"
      },
      {
       "type": "Total",
@@ -10623,7 +10653,8 @@
       "mvm": 0.10265142045888176,
       "t": "2026-12-30T00:00Z",
       "lg": "nba",
-      "stake": 0
+      "stake": 0,
+      "res": "won"
      },
      {
       "type": "ML",
@@ -10653,7 +10684,8 @@
       "mvm": 0,
       "t": "2026-12-30T00:00Z",
       "lg": "nhl",
-      "stake": 0
+      "stake": 0,
+      "res": "lost"
      },
      {
       "type": "Spread",
@@ -10683,7 +10715,8 @@
       "mvm": 4.329865530991324,
       "t": "2026-12-30T00:00Z",
       "lg": "ncaab",
-      "stake": 0
+      "stake": 0,
+      "res": "won"
      },
      {
       "type": "Spread",
@@ -10713,7 +10746,8 @@
       "mvm": 4.134522882846337,
       "t": "2026-12-30T00:00Z",
       "lg": "ncaab",
-      "stake": 0
+      "stake": 0,
+      "res": "lost"
      },
      {
       "type": "ML",
@@ -10742,7 +10776,8 @@
       "mvm": 1.8095608092633562,
       "t": "2026-12-30T00:00Z",
       "lg": "ncaab",
-      "stake": 0
+      "stake": 0,
+      "res": "lost"
      },
      {
       "type": "Spread",
@@ -10772,7 +10807,8 @@
       "mvm": 2.5351597795165812,
       "t": "2026-12-30T01:00Z",
       "lg": "nba",
-      "stake": 0
+      "stake": 0,
+      "res": "won"
      },
      {
       "type": "Spread",
@@ -10802,7 +10838,8 @@
       "mvm": 1.1737176040213182,
       "t": "2026-12-30T01:00Z",
       "lg": "nba",
-      "stake": 0
+      "stake": 0,
+      "res": "lost"
      },
      {
       "type": "Spread",
@@ -10832,7 +10869,8 @@
       "mvm": 5.124432924174069,
       "t": "2026-12-30T02:00Z",
       "lg": "ncaab",
-      "stake": 0
+      "stake": 0,
+      "res": "lost"
      },
      {
       "type": "Spread",
@@ -10862,7 +10900,8 @@
       "mvm": 4.811281537562056,
       "t": "2026-12-30T03:00Z",
       "lg": "ncaab",
-      "stake": 0
+      "stake": 0,
+      "res": "won"
      },
      {
       "type": "Total",
@@ -10890,6 +10929,1020 @@
       "mvm": 0,
       "t": "2026-12-30T03:00Z",
       "lg": "nhl",
+      "stake": 0,
+      "res": "lost"
+     }
+    ]
+   }
+  ]
+ },
+ "2026-12-30": {
+  "at": "5:12 PM",
+  "tickets": [
+   {
+    "n": "Liftoff",
+    "legs": [
+     {
+      "type": "ML",
+      "side": "COLG",
+      "odds": -170,
+      "p": 0.6317244559540429,
+      "k": "ncaab401920780ML",
+      "gid": "ncaab401920780",
+      "praw": 0.6510301424941469,
+      "cats": [
+       "Model"
+      ],
+      "conf": 0,
+      "edge0": 0.002094826324413268,
+      "ev": -0.0076984951723825246,
+      "edge": -0.004901058449249263,
+      "tier": "Pass",
+      "vol": false,
+      "label": "COLG ML −170",
+      "game": "COLG @ BUCK",
+      "wet": false,
+      "prime": false,
+      "dog": false,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 3.6447552309607865,
+      "t": "2026-12-31T00:00Z",
+      "lg": "ncaab",
+      "stake": 0
+     },
+     {
+      "type": "ML",
+      "side": "NKU",
+      "odds": -140,
+      "p": 0.5866854439834507,
+      "k": "ncaab401919217ML",
+      "gid": "ncaab401919217",
+      "praw": 0.6061276573765476,
+      "cats": [
+       "Model"
+      ],
+      "conf": 0,
+      "edge0": 0.0033521106501173126,
+      "ev": -0.006670147752887878,
+      "edge": -0.003939556016549384,
+      "tier": "Pass",
+      "vol": false,
+      "label": "NKU ML −140",
+      "game": "IUIN @ NKU",
+      "wet": false,
+      "prime": false,
+      "dog": false,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 2.1876265129183814,
+      "t": "2026-12-31T00:00Z",
+      "lg": "ncaab",
+      "stake": 0
+     },
+     {
+      "type": "ML",
+      "side": "PFW",
+      "odds": -124,
+      "p": 0.5588161230678099,
+      "k": "ncaab401919219ML",
+      "gid": "ncaab401919219",
+      "praw": 0.5794240504454506,
+      "cats": [
+       "Model"
+      ],
+      "conf": 0,
+      "edge0": 0.005244694496381319,
+      "ev": -0.0038667830378559254,
+      "edge": -0.0021692085648431503,
+      "tier": "Pass",
+      "vol": false,
+      "label": "PFW ML −124",
+      "game": "RMU @ PFW",
+      "wet": false,
+      "prime": false,
+      "dog": false,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 3.3390430826669437,
+      "t": "2026-12-31T00:00Z",
+      "lg": "ncaab",
+      "stake": 0
+     },
+     {
+      "type": "Spread",
+      "side": "BOS",
+      "line": -12.5,
+      "odds": -110,
+      "p": 0.5321753733477907,
+      "k": "nba401910222Spread",
+      "gid": "nba401910222",
+      "praw": 0.5536256222463178,
+      "cats": [
+       "Injury",
+       "Rest"
+      ],
+      "conf": 2,
+      "edge0": 0.008365849538266912,
+      "ev": 0.001661714239759693,
+      "edge": 0.0008828563409879475,
+      "tier": "Pass",
+      "vol": false,
+      "label": "BOS −12.5",
+      "game": "BOS @ CHI",
+      "wet": false,
+      "prime": false,
+      "dog": false,
+      "fade": false,
+      "restEdge": true,
+      "mvm": 1.4338730396482813,
+      "t": "2026-12-31T01:00Z",
+      "lg": "nba",
+      "stake": 0.00047089942715976794
+     },
+     {
+      "type": "ML",
+      "side": "VAN",
+      "odds": -102,
+      "p": 0.6214975525718112,
+      "k": "nhl401893033ML",
+      "gid": "nhl401893033",
+      "praw": 0.7140720047638653,
+      "cats": [
+       "Rest"
+      ],
+      "conf": 1,
+      "edge0": 0.11654705752230621,
+      "ev": 0.21279704137447086,
+      "edge": 0.10904779274434329,
+      "tier": "Play",
+      "vol": false,
+      "label": "VAN ML −102",
+      "game": "SEA @ VAN",
+      "wet": false,
+      "prime": false,
+      "dog": false,
+      "fade": false,
+      "restEdge": true,
+      "mvm": 0,
+      "t": "2026-12-31T02:30Z",
+      "lg": "nhl",
+      "stake": 0.03
+     },
+     {
+      "type": "Total",
+      "side": "Under",
+      "line": 219.5,
+      "odds": -110,
+      "p": 0.5353741663724996,
+      "k": "nba401910225Total",
+      "gid": "nba401910225",
+      "praw": 0.558956943954166,
+      "cats": [
+       "Injury",
+       "Rest"
+      ],
+      "conf": 2,
+      "edge0": 0.011564642562975735,
+      "ev": 0.007682489843244822,
+      "edge": 0.004081649365696771,
+      "tier": "Pass",
+      "vol": true,
+      "label": "Under 219.5",
+      "game": "HOU @ GS",
+      "wet": false,
+      "prime": false,
+      "dog": false,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 3.8526112109086004,
+      "t": "2026-12-31T03:00Z",
+      "lg": "nba",
+      "stake": 0.0021770771290182487
+     },
+     {
+      "type": "ML",
+      "side": "LA",
+      "odds": -155,
+      "p": 0.7115504705483503,
+      "k": "nhl401893034ML",
+      "gid": "nhl401893034",
+      "praw": 0.7972556902161794,
+      "cats": [
+       "Rest"
+      ],
+      "conf": 1,
+      "edge0": 0.10370733329344839,
+      "ev": 0.1570034845563013,
+      "edge": 0.09655623756103782,
+      "tier": "Play",
+      "vol": false,
+      "label": "LA ML −155",
+      "game": "TOR @ LA",
+      "wet": false,
+      "prime": false,
+      "dog": false,
+      "fade": false,
+      "restEdge": true,
+      "mvm": 0,
+      "t": "2026-12-31T03:00Z",
+      "lg": "nhl",
+      "stake": 0.03
+     }
+    ]
+   },
+   {
+    "n": "Over the Moon",
+    "legs": [
+     {
+      "type": "Total",
+      "side": "Under",
+      "line": 6.5,
+      "odds": -110,
+      "p": 0.500000089940294,
+      "k": "nhl401893031Total",
+      "gid": "nhl401893031",
+      "praw": 0.50000014990049,
+      "cats": [],
+      "conf": 0,
+      "edge0": -0.023809433869229846,
+      "ev": -0.05889867834541351,
+      "edge": -0.03129242706650881,
+      "tier": "Pass",
+      "vol": false,
+      "label": "Under 6.5",
+      "game": "BUF @ FLA",
+      "wet": false,
+      "prime": false,
+      "dog": false,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 0,
+      "t": "2026-12-31T00:00Z",
+      "lg": "nhl",
+      "stake": 0
+     },
+     {
+      "type": "ML",
+      "side": "DAV",
+      "odds": -190,
+      "p": 0.6557828317953823,
+      "k": "ncaab401927334ML",
+      "gid": "ncaab401927334",
+      "praw": 0.6753172561521871,
+      "cats": [
+       "Model"
+      ],
+      "conf": 0,
+      "edge0": 0.0006104180022789008,
+      "ev": -0.009316756709328966,
+      "edge": -0.006167227657649765,
+      "tier": "Pass",
+      "vol": false,
+      "label": "DAV ML −190",
+      "game": "DAV @ DUQ",
+      "wet": false,
+      "prime": false,
+      "dog": false,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 2.374510805066169,
+      "t": "2026-12-31T00:00Z",
+      "lg": "ncaab",
+      "stake": 0
+     },
+     {
+      "type": "ML",
+      "side": "MILW",
+      "odds": -156,
+      "p": 0.6095895850485049,
+      "k": "ncaab401919215ML",
+      "gid": "ncaab401919215",
+      "praw": 0.6276191951360673,
+      "cats": [],
+      "conf": 0,
+      "edge0": 0.00021458504850491167,
+      "ev": -0.011234950852915149,
+      "edge": -0.006926528232745088,
+      "tier": "Pass",
+      "vol": false,
+      "label": "MILW ML −156",
+      "game": "MILW @ DETM",
+      "wet": false,
+      "prime": false,
+      "dog": false,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 0.38429668685447993,
+      "t": "2026-12-31T00:00Z",
+      "lg": "ncaab",
+      "stake": 0
+     },
+     {
+      "type": "Spread",
+      "side": "NO",
+      "line": 10.5,
+      "odds": -110,
+      "p": 0.5089490560192643,
+      "k": "nba401910220Spread",
+      "gid": "nba401910220",
+      "praw": 0.5149150933654405,
+      "cats": [
+       "Injury"
+      ],
+      "conf": 1,
+      "edge0": -0.014860467790259513,
+      "ev": -0.04205491376655768,
+      "edge": -0.022343460987538477,
+      "tier": "Pass",
+      "vol": false,
+      "label": "NO +10.5",
+      "game": "NO @ DET",
+      "wet": false,
+      "prime": false,
+      "dog": true,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 3.0602896057725797,
+      "t": "2026-12-31T00:00Z",
+      "lg": "nba",
+      "stake": 0
+     },
+     {
+      "type": "Total",
+      "side": "Under",
+      "line": 6.5,
+      "odds": -110,
+      "p": 0.500000089940294,
+      "k": "nhl401893032Total",
+      "gid": "nhl401893032",
+      "praw": 0.50000014990049,
+      "cats": [],
+      "conf": 0,
+      "edge0": -0.023809433869229846,
+      "ev": -0.05889867834541351,
+      "edge": -0.03129242706650881,
+      "tier": "Pass",
+      "vol": false,
+      "label": "Under 6.5",
+      "game": "EDM @ BOS",
+      "wet": false,
+      "prime": false,
+      "dog": false,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 0,
+      "t": "2026-12-31T00:30Z",
+      "lg": "nhl",
+      "stake": 0
+     },
+     {
+      "type": "ML",
+      "side": "UTAH",
+      "odds": -110,
+      "p": 0.5180677633047115,
+      "k": "ncaaf401874299ML",
+      "gid": "ncaaf401874299",
+      "praw": 0.5301129388411858,
+      "cats": [],
+      "conf": 0,
+      "edge0": -0.005741760504812343,
+      "ev": -0.02489166189766223,
+      "edge": -0.013224753702091308,
+      "tier": "Pass",
+      "vol": false,
+      "label": "UTAH ML −110",
+      "game": "MIA @ UTAH",
+      "wet": false,
+      "prime": false,
+      "dog": false,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 1.3796873759133064,
+      "t": "2026-12-31T00:30Z",
+      "lg": "ncaaf",
+      "stake": 0
+     },
+     {
+      "type": "ML",
+      "side": "VCU",
+      "odds": -258,
+      "p": 0.7205555352657107,
+      "k": "ncaab401927340ML",
+      "gid": "ncaab401927340",
+      "praw": 0.7403973034068058,
+      "cats": [
+       "Model"
+      ],
+      "conf": 0,
+      "edge0": -0.00011485579574177507,
+      "ev": -0.008468298419607945,
+      "edge": -0.006153993151005288,
+      "tier": "Pass",
+      "vol": false,
+      "label": "VCU ML −258",
+      "game": "VCU @ SBU",
+      "wet": false,
+      "prime": false,
+      "dog": false,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 2.797180133689725,
+      "t": "2026-12-31T01:00Z",
+      "lg": "ncaab",
+      "stake": 0
+     },
+     {
+      "type": "Total",
+      "side": "Under",
+      "line": 224.5,
+      "odds": -110,
+      "p": 0.5088803867274205,
+      "k": "nba401910224Total",
+      "gid": "nba401910224",
+      "praw": 0.514800644545701,
+      "cats": [
+       "Injury"
+      ],
+      "conf": 1,
+      "edge0": -0.014929137082103305,
+      "ev": -0.042184163265930774,
+      "edge": -0.02241213027938227,
+      "tier": "Pass",
+      "vol": false,
+      "label": "Under 224.5",
+      "game": "NY @ UTAH",
+      "wet": false,
+      "prime": false,
+      "dog": false,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 0.5820939853469493,
+      "t": "2026-12-31T02:00Z",
+      "lg": "nba",
+      "stake": 0
+     },
+     {
+      "type": "ML",
+      "side": "PHX",
+      "odds": -172,
+      "p": 0.6309602047094038,
+      "k": "nba401910223ML",
+      "gid": "nba401910223",
+      "praw": 0.6464469905429782,
+      "cats": [
+       "Rest"
+      ],
+      "conf": 1,
+      "edge0": -0.0013927364670667242,
+      "ev": -0.013087530967853311,
+      "edge": -0.008367217435924834,
+      "tier": "Pass",
+      "vol": false,
+      "label": "PHX ML −172",
+      "game": "PHI @ PHX",
+      "wet": false,
+      "prime": false,
+      "dog": false,
+      "fade": false,
+      "restEdge": true,
+      "mvm": 5.849926293605863,
+      "t": "2026-12-31T02:00Z",
+      "lg": "nba",
+      "stake": 0
+     }
+    ]
+   },
+   {
+    "n": "Jackpot",
+    "legs": [
+     {
+      "type": "Spread",
+      "side": "GB",
+      "line": 3.5,
+      "odds": -110,
+      "p": 0.5142906790816172,
+      "k": "ncaab401919214Spread",
+      "gid": "ncaab401919214",
+      "praw": 0.5238177984693619,
+      "cats": [
+       "Model"
+      ],
+      "conf": 0,
+      "edge0": -0.00951884472790665,
+      "ev": -0.03200089852755805,
+      "edge": -0.017001837925185614,
+      "tier": "Pass",
+      "vol": false,
+      "label": "GB +3.5",
+      "game": "GB @ OAK",
+      "wet": false,
+      "prime": false,
+      "dog": true,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 3.1139055569232674,
+      "t": "2026-12-31T00:00Z",
+      "lg": "ncaab",
+      "stake": 0
+     },
+     {
+      "type": "Spread",
+      "side": "DAY",
+      "line": -9.5,
+      "odds": -110,
+      "p": 0.5175167191401829,
+      "k": "ncaab401927336Spread",
+      "gid": "ncaab401927336",
+      "praw": 0.5291945319003049,
+      "cats": [
+       "Model"
+      ],
+      "conf": 0,
+      "edge0": -0.006292804669340901,
+      "ev": -0.025928838494150064,
+      "edge": -0.013775797866619865,
+      "tier": "Pass",
+      "vol": false,
+      "label": "DAY −9.5",
+      "game": "LAS @ DAY",
+      "wet": false,
+      "prime": false,
+      "dog": false,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 3.818000861203206,
+      "t": "2026-12-31T00:00Z",
+      "lg": "ncaab",
+      "stake": 0
+     },
+     {
+      "type": "ML",
+      "side": "UAB",
+      "odds": -189,
+      "p": 0.6467267014494744,
+      "k": "ncaab401927748ML",
+      "gid": "ncaab401927748",
+      "praw": 0.6605081343879109,
+      "cats": [],
+      "conf": 0,
+      "edge0": -0.00725253730485087,
+      "ev": -0.021249894329173902,
+      "edge": -0.014041249125830046,
+      "tier": "Pass",
+      "vol": false,
+      "label": "UAB ML −189",
+      "game": "TULN @ UAB",
+      "wet": false,
+      "prime": false,
+      "dog": false,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 0.24808499505860127,
+      "t": "2026-12-31T00:30Z",
+      "lg": "ncaab",
+      "stake": 0
+     },
+     {
+      "type": "Total",
+      "side": "Under",
+      "line": 217.5,
+      "odds": -110,
+      "p": 0.504441007402225,
+      "k": "nba401910221Total",
+      "gid": "nba401910221",
+      "praw": 0.5074016790037084,
+      "cats": [
+       "Injury"
+      ],
+      "conf": 1,
+      "edge0": -0.019368516407298864,
+      "ev": -0.05053997326341797,
+      "edge": -0.026851509604577828,
+      "tier": "Pass",
+      "vol": false,
+      "label": "Under 217.5",
+      "game": "WSH @ TOR",
+      "wet": false,
+      "prime": false,
+      "dog": false,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 3.648648646835566,
+      "t": "2026-12-31T00:30Z",
+      "lg": "nba",
+      "stake": 0
+     },
+     {
+      "type": "ML",
+      "side": "STET",
+      "odds": 281,
+      "p": 0.25855204200308257,
+      "k": "ncaab401922245ML",
+      "gid": "ncaab401922245",
+      "praw": 0.26294912564134143,
+      "cats": [
+       "Model"
+      ],
+      "conf": 0,
+      "edge0": -0.0039151495979672934,
+      "ev": -0.03624083996586103,
+      "edge": -0.009722494545990501,
+      "tier": "Pass",
+      "vol": false,
+      "label": "STET ML +281",
+      "game": "STET @ LR",
+      "wet": false,
+      "prime": false,
+      "dog": true,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 2.478035734211364,
+      "t": "2026-12-31T01:00Z",
+      "lg": "ncaab",
+      "stake": 0
+     },
+     {
+      "type": "ML",
+      "side": "TLSA",
+      "odds": -188,
+      "p": 0.649969892154325,
+      "k": "ncaab401927751ML",
+      "gid": "ncaab401927751",
+      "praw": 0.6674263939152012,
+      "cats": [
+       "Model"
+      ],
+      "conf": 0,
+      "edge0": -0.0028078856234527994,
+      "ev": -0.014566375395767883,
+      "edge": -0.009607654141971289,
+      "tier": "Pass",
+      "vol": false,
+      "label": "TLSA ML −188",
+      "game": "USF @ TLSA",
+      "wet": false,
+      "prime": false,
+      "dog": false,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 1.2367894093409824,
+      "t": "2026-12-31T01:00Z",
+      "lg": "ncaab",
+      "stake": 0
+     },
+     {
+      "type": "ML",
+      "side": "XAV",
+      "odds": -123,
+      "p": 0.549701199379535,
+      "k": "ncaab401920579ML",
+      "gid": "ncaab401920579",
+      "praw": 0.5648345121518812,
+      "cats": [
+       "Model"
+      ],
+      "conf": 0,
+      "edge0": -0.0018683073469224487,
+      "ev": -0.016616629111990244,
+      "edge": -0.009288524926202135,
+      "tier": "Pass",
+      "vol": false,
+      "label": "XAV ML −123",
+      "game": "XAV @ GTWN",
+      "wet": false,
+      "prime": false,
+      "dog": false,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 1.4008569451598838,
+      "t": "2026-12-31T01:00Z",
+      "lg": "ncaab",
+      "stake": 0
+     },
+     {
+      "type": "ML",
+      "side": "LIN",
+      "odds": 206,
+      "p": 0.31604518084065975,
+      "k": "ncaab401911563ML",
+      "gid": "ncaab401911563",
+      "praw": 0.31812133937712583,
+      "cats": [
+       "Model"
+      ],
+      "conf": 0,
+      "edge0": -0.010752204780255292,
+      "ev": -0.0520466861042983,
+      "edge": -0.01735223041142281,
+      "tier": "Pass",
+      "vol": false,
+      "label": "LIN ML +206",
+      "game": "LIN @ SIUE",
+      "wet": false,
+      "prime": false,
+      "dog": true,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 1.409584104775373,
+      "t": "2026-12-31T02:00Z",
+      "lg": "ncaab",
+      "stake": 0
+     }
+    ]
+   },
+   {
+    "n": "Shooting Star",
+    "legs": [
+     {
+      "type": "Spread",
+      "side": "USC",
+      "line": 2.5,
+      "odds": -110,
+      "p": 0.5093246850197825,
+      "k": "ncaab401921892Spread",
+      "gid": "ncaab401921892",
+      "praw": 0.5155411416996375,
+      "cats": [
+       "Model"
+      ],
+      "conf": 0,
+      "edge0": -0.014484838789741383,
+      "ev": -0.04134790399605626,
+      "edge": -0.021967831987020348,
+      "tier": "Pass",
+      "vol": false,
+      "label": "USC +2.5",
+      "game": "USC @ PUR",
+      "wet": false,
+      "prime": false,
+      "dog": true,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 2.03112426167856,
+      "t": "2026-12-30T23:00Z",
+      "lg": "ncaab",
+      "stake": 0
+     },
+     {
+      "type": "ML",
+      "side": "UNCG",
+      "odds": -305,
+      "p": 0.7399320330276504,
+      "k": "ncaab401911834ML",
+      "gid": "ncaab401911834",
+      "praw": 0.7518338824607349,
+      "cats": [],
+      "conf": 0,
+      "edge0": -0.013154386725436007,
+      "ev": -0.024691805549981072,
+      "edge": -0.018732804649532975,
+      "tier": "Pass",
+      "vol": false,
+      "label": "UNCG ML −305",
+      "game": "CIT @ UNCG",
+      "wet": false,
+      "prime": false,
+      "dog": false,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 0.08061720812262152,
+      "t": "2026-12-31T00:00Z",
+      "lg": "ncaab",
+      "stake": 0
+     },
+     {
+      "type": "Spread",
+      "side": "SLU",
+      "line": -4.5,
+      "odds": -110,
+      "p": 0.5023969222420437,
+      "k": "ncaab401927339Spread",
+      "gid": "ncaab401927339",
+      "praw": 0.5039948704034062,
+      "cats": [
+       "Model"
+      ],
+      "conf": 0,
+      "edge0": -0.02141260156748015,
+      "ev": -0.05438735506299086,
+      "edge": -0.028895594764759114,
+      "tier": "Pass",
+      "vol": false,
+      "label": "SLU −4.5",
+      "game": "SLU @ FOR",
+      "wet": false,
+      "prime": false,
+      "dog": false,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 0.5219642657886361,
+      "t": "2026-12-31T00:00Z",
+      "lg": "ncaab",
+      "stake": 0
+     },
+     {
+      "type": "ML",
+      "side": "URI",
+      "odds": 211,
+      "p": 0.3081879999536231,
+      "k": "ncaab401927337ML",
+      "gid": "ncaab401927337",
+      "praw": 0.30842400568713124,
+      "cats": [],
+      "conf": 0,
+      "edge0": -0.013355408406505509,
+      "ev": -0.0606544750413015,
+      "edge": -0.019900005753513916,
+      "tier": "Pass",
+      "vol": false,
+      "label": "URI ML +211",
+      "game": "URI @ JOES",
+      "wet": false,
+      "prime": false,
+      "dog": true,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 0.016798796454057907,
+      "t": "2026-12-31T00:00Z",
+      "lg": "ncaab",
+      "stake": 0
+     },
+     {
+      "type": "Spread",
+      "side": "WRST",
+      "line": -11.5,
+      "odds": -110,
+      "p": 0.5038500722258504,
+      "k": "ncaab401919218Spread",
+      "gid": "ncaab401919218",
+      "praw": 0.506416787043084,
+      "cats": [
+       "Model"
+      ],
+      "conf": 0,
+      "edge0": -0.019959451583673404,
+      "ev": -0.051652232814340504,
+      "edge": -0.02744244478095237,
+      "tier": "Pass",
+      "vol": false,
+      "label": "WRST −11.5",
+      "game": "WRST @ CLE",
+      "wet": false,
+      "prime": false,
+      "dog": false,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 0.8384429130436395,
+      "t": "2026-12-31T00:00Z",
+      "lg": "ncaab",
+      "stake": 0
+     },
+     {
+      "type": "Spread",
+      "side": "CSU",
+      "line": 11.5,
+      "odds": -110,
+      "p": 0.5065703827800788,
+      "k": "ncaab401920899Spread",
+      "gid": "ncaab401920899",
+      "praw": 0.5109506379667981,
+      "cats": [
+       "Model"
+      ],
+      "conf": 0,
+      "edge0": -0.017239141029445015,
+      "ev": -0.046532058019570055,
+      "edge": -0.02472213422672398,
+      "tier": "Pass",
+      "vol": false,
+      "label": "CSU +11.5",
+      "game": "CSU @ WIS",
+      "wet": false,
+      "prime": false,
+      "dog": true,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 1.4309867697422298,
+      "t": "2026-12-31T01:00Z",
+      "lg": "ncaab",
+      "stake": 0
+     },
+     {
+      "type": "Spread",
+      "side": "LUC",
+      "line": 4.5,
+      "odds": -110,
+      "p": 0.5081268150469999,
+      "k": "ncaab401927335Spread",
+      "gid": "ncaab401927335",
+      "praw": 0.5135446917449997,
+      "cats": [
+       "Model"
+      ],
+      "conf": 0,
+      "edge0": -0.015682708762523978,
+      "ev": -0.04360253761960353,
+      "edge": -0.023165701959802942,
+      "tier": "Pass",
+      "vol": false,
+      "label": "LUC +4.5",
+      "game": "GW @ LUC",
+      "wet": false,
+      "prime": false,
+      "dog": true,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 1.7700907635597183,
+      "t": "2026-12-31T01:00Z",
+      "lg": "ncaab",
+      "stake": 0
+     },
+     {
+      "type": "ML",
+      "side": "LOU",
+      "odds": -121,
+      "p": 0.5361589544125793,
+      "k": "ncaab401918099ML",
+      "gid": "ncaab401918099",
+      "praw": 0.5451461335242054,
+      "cats": [],
+      "conf": 0,
+      "edge0": -0.011352357804615298,
+      "ev": -0.033849635018270985,
+      "edge": -0.018784638060957315,
+      "tier": "Pass",
+      "vol": false,
+      "label": "LOU ML −121",
+      "game": "LOU @ VT",
+      "wet": false,
+      "prime": false,
+      "dog": false,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 1.1966649333127286,
+      "t": "2026-12-31T01:00Z",
+      "lg": "ncaab",
+      "stake": 0
+     },
+     {
+      "type": "Spread",
+      "side": "UTM",
+      "line": -10.5,
+      "odds": -110,
+      "p": 0.5026427734019266,
+      "k": "ncaab401911577Spread",
+      "gid": "ncaab401911577",
+      "praw": 0.5044046223365444,
+      "cats": [
+       "Model"
+      ],
+      "conf": 0,
+      "edge0": -0.02116675040759719,
+      "ev": -0.053924613443236846,
+      "edge": -0.028649743604876154,
+      "tier": "Pass",
+      "vol": false,
+      "label": "UTM −10.5",
+      "game": "MORE @ UTM",
+      "wet": false,
+      "prime": false,
+      "dog": false,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 0.575506012487363,
+      "t": "2026-12-31T02:00Z",
+      "lg": "ncaab",
+      "stake": 0
+     },
+     {
+      "type": "Spread",
+      "side": "MEM",
+      "line": -17.5,
+      "odds": -110,
+      "p": 0.5063626902709792,
+      "k": "ncaab401927749Spread",
+      "gid": "ncaab401927749",
+      "praw": 0.5106044837849654,
+      "cats": [
+       "Model"
+      ],
+      "conf": 0,
+      "edge0": -0.017446833538544593,
+      "ev": -0.04692297733887407,
+      "edge": -0.024929826735823557,
+      "tier": "Pass",
+      "vol": false,
+      "label": "MEM −17.5",
+      "game": "ECU @ MEM",
+      "wet": false,
+      "prime": false,
+      "dog": false,
+      "fade": false,
+      "restEdge": false,
+      "mvm": 1.3857411659651255,
+      "t": "2026-12-31T02:30Z",
+      "lg": "ncaab",
       "stake": 0
      }
     ]
